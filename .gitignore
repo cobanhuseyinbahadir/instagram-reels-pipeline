@@ -30,3 +30,7 @@ tasarim/**/kareler/
 Thumbs.db
 desktop.ini
 .claude/settings.local.json
+
+# Dokümantasyon görselleri (README için seçilmiş)
+!docs/
+!docs/**
