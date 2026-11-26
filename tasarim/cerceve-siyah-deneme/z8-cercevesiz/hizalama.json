@@ -1,0 +1,543 @@
+{
+ "toplamSure": 45.584,
+ "lufs": -16.4,
+ "truePeak": -1.5,
+ "cumleler": [
+  {
+   "no": 1,
+   "metin": "Birini çok sevdiğin için hiç ısırmak istedin mi?",
+   "etiket": "[curious, warm]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 0.416,
+   "son": 3.304,
+   "kelimeler": [
+    {
+     "k": "Birini",
+     "bas": 0.416,
+     "son": 0.616
+    },
+    {
+     "k": "çok",
+     "bas": 0.696,
+     "son": 0.856
+    },
+    {
+     "k": "sevdiğin",
+     "bas": 0.936,
+     "son": 1.336
+    },
+    {
+     "k": "için",
+     "bas": 1.416,
+     "son": 1.896
+    },
+    {
+     "k": "hiç",
+     "bas": 1.976,
+     "son": 2.136
+    },
+    {
+     "k": "ısırmak",
+     "bas": 2.256,
+     "son": 2.536
+    },
+    {
+     "k": "istedin",
+     "bas": 2.616,
+     "son": 3.016
+    },
+    {
+     "k": "mi?",
+     "bas": 3.096,
+     "son": 3.304
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "metin": "Bunun bir adı var: cute aggression.",
+   "etiket": "[warm, playful, slowly]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 3.694,
+   "son": 6.759,
+   "kelimeler": [
+    {
+     "k": "Bunun",
+     "bas": 3.694,
+     "son": 3.879
+    },
+    {
+     "k": "bir",
+     "bas": 3.959,
+     "son": 4.039
+    },
+    {
+     "k": "adı",
+     "bas": 4.119,
+     "son": 4.319
+    },
+    {
+     "k": "var:",
+     "bas": 4.359,
+     "son": 5.039
+    },
+    {
+     "k": "kyut",
+     "bas": 5.319,
+     "son": 5.719
+    },
+    {
+     "k": "agreşın.",
+     "bas": 5.879,
+     "son": 6.759
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "metin": "Sevimli saldırganlık.",
+   "etiket": "[warmly, smiling]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 7.258,
+   "son": 8.7,
+   "kelimeler": [
+    {
+     "k": "Sevimli",
+     "bas": 7.258,
+     "son": 7.618
+    },
+    {
+     "k": "saldırganlık.",
+     "bas": 7.698,
+     "son": 8.7
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "metin": "Sevdiğinin yanağı.",
+   "etiket": "[warm, fond]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 9.09,
+   "son": 10.391,
+   "kelimeler": [
+    {
+     "k": "Sevdiğinin",
+     "bas": 9.09,
+     "son": 9.73
+    },
+    {
+     "k": "yanağı.",
+     "bas": 9.81,
+     "son": 10.391
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "metin": "Dişlerin birbirine kenetleniyor.",
+   "etiket": "[warm, amused]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 10.581,
+   "son": 12.552,
+   "kelimeler": [
+    {
+     "k": "Dişlerin",
+     "bas": 10.581,
+     "son": 11.061
+    },
+    {
+     "k": "birbirine",
+     "bas": 11.181,
+     "son": 11.621
+    },
+    {
+     "k": "kenetleniyor.",
+     "bas": 11.701,
+     "son": 12.552
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "metin": "Baktıkça içinde bir şey kabarıyor.",
+   "etiket": "[warm, building]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 12.829,
+   "son": 15.229,
+   "kelimeler": [
+    {
+     "k": "Baktıkça",
+     "bas": 12.829,
+     "son": 13.469
+    },
+    {
+     "k": "içinde",
+     "bas": 13.709,
+     "son": 14.029
+    },
+    {
+     "k": "bir",
+     "bas": 14.109,
+     "son": 14.269
+    },
+    {
+     "k": "şey",
+     "bas": 14.309,
+     "son": 14.429
+    },
+    {
+     "k": "kabarıyor.",
+     "bas": 14.509,
+     "son": 15.229
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "metin": "Bir bebeğe bakarken de öyle. Yavru kediye de.",
+   "etiket": "[warm, fond]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 15.516,
+   "son": 18.481,
+   "kelimeler": [
+    {
+     "k": "Bir",
+     "bas": 15.516,
+     "son": 15.596
+    },
+    {
+     "k": "bebeğe",
+     "bas": 15.676,
+     "son": 15.916
+    },
+    {
+     "k": "bakarken",
+     "bas": 15.996,
+     "son": 16.556
+    },
+    {
+     "k": "de",
+     "bas": 16.636,
+     "son": 16.716
+    },
+    {
+     "k": "öyle.",
+     "bas": 17.036,
+     "son": 17.396
+    },
+    {
+     "k": "Yavru",
+     "bas": 17.436,
+     "son": 17.756
+    },
+    {
+     "k": "kediye",
+     "bas": 17.796,
+     "son": 18.156
+    },
+    {
+     "k": "de.",
+     "bas": 18.236,
+     "son": 18.481
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "metin": "\"Kıyamam sana\" diyorsun.",
+   "etiket": "[warm, smiling, cheerful]",
+   "model": "eleven_v4",
+   "surum": 2,
+   "bas": 18.871,
+   "son": 21.042,
+   "kelimeler": [
+    {
+     "k": "\"Kıyamam",
+     "bas": 18.871,
+     "son": 19.442
+    },
+    {
+     "k": "sana\"",
+     "bas": 19.522,
+     "son": 20.002
+    },
+    {
+     "k": "diyorsun.",
+     "bas": 20.162,
+     "son": 21.042
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "metin": "Parmakların yanağı bırakmıyor.",
+   "etiket": "[warm, tender]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 21.192,
+   "son": 23.071,
+   "kelimeler": [
+    {
+     "k": "Parmakların",
+     "bas": 21.192,
+     "son": 21.832
+    },
+    {
+     "k": "yanağı",
+     "bas": 21.912,
+     "son": 22.232
+    },
+    {
+     "k": "bırakmıyor.",
+     "bas": 22.312,
+     "son": 23.071
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "metin": "Sevgi yüzüne, ellerine, sesine sığmıyor.",
+   "etiket": "[warm, thoughtful]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 23.568,
+   "son": 27.137,
+   "kelimeler": [
+    {
+     "k": "Sevgi",
+     "bas": 23.568,
+     "son": 23.968
+    },
+    {
+     "k": "yüzüne,",
+     "bas": 24.048,
+     "son": 24.768
+    },
+    {
+     "k": "ellerine,",
+     "bas": 24.928,
+     "son": 25.768
+    },
+    {
+     "k": "sesine",
+     "bas": 25.808,
+     "son": 26.288
+    },
+    {
+     "k": "sığmıyor.",
+     "bas": 26.368,
+     "son": 27.137
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "metin": "Ve ağzından o tanıdık cümle çıkıyor:",
+   "etiket": "[warm, amused]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 27.527,
+   "son": 30.048,
+   "kelimeler": [
+    {
+     "k": "Ve",
+     "bas": 27.527,
+     "son": 27.687
+    },
+    {
+     "k": "ağzından",
+     "bas": 27.767,
+     "son": 28.327
+    },
+    {
+     "k": "o",
+     "bas": 28.407,
+     "son": 28.567
+    },
+    {
+     "k": "tanıdık",
+     "bas": 28.687,
+     "son": 29.127
+    },
+    {
+     "k": "cümle",
+     "bas": 29.18,
+     "son": 29.447
+    },
+    {
+     "k": "çıkıyor:",
+     "bas": 29.487,
+     "son": 30.048
+    }
+   ]
+  },
+  {
+   "no": 12,
+   "metin": "\"Seni yerim.\"",
+   "etiket": "[smiling, playful, clearly]",
+   "model": "eleven_v4",
+   "surum": 4,
+   "bas": 31.233,
+   "son": 32.433,
+   "kelimeler": [
+    {
+     "k": "\"Seni",
+     "bas": 31.233,
+     "son": 31.553
+    },
+    {
+     "k": "yerim.\"",
+     "bas": 31.713,
+     "son": 32.433
+    }
+   ]
+  },
+  {
+   "no": 13,
+   "metin": "Kıyamadığın şeyi yemek istiyorsun.",
+   "etiket": "[thoughtful, warm]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 32.775,
+   "son": 35.175,
+   "kelimeler": [
+    {
+     "k": "Kıyamadığın",
+     "bas": 32.775,
+     "son": 33.495
+    },
+    {
+     "k": "şeyi",
+     "bas": 33.535,
+     "son": 33.735
+    },
+    {
+     "k": "yemek",
+     "bas": 33.815,
+     "son": 34.135
+    },
+    {
+     "k": "istiyorsun.",
+     "bas": 34.255,
+     "son": 35.175
+    }
+   ]
+  },
+  {
+   "no": 14,
+   "metin": "Isırmıyorsun elbette.",
+   "etiket": "[smiling, confessing]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 36.022,
+   "son": 37.532,
+   "kelimeler": [
+    {
+     "k": "Isırmıyorsun",
+     "bas": 36.022,
+     "son": 36.822
+    },
+    {
+     "k": "elbette.",
+     "bas": 36.902,
+     "son": 37.532
+    }
+   ]
+  },
+  {
+   "no": 15,
+   "metin": "Sadece yanağı bir kez daha sıkıyorsun.",
+   "etiket": "[warm, gently]",
+   "model": "eleven_v4",
+   "surum": 1,
+   "bas": 37.853,
+   "son": 40.413,
+   "kelimeler": [
+    {
+     "k": "Sadece",
+     "bas": 37.853,
+     "son": 38.333
+    },
+    {
+     "k": "yanağı",
+     "bas": 38.373,
+     "son": 38.733
+    },
+    {
+     "k": "bir",
+     "bas": 38.893,
+     "son": 39.053
+    },
+    {
+     "k": "kez",
+     "bas": 39.133,
+     "son": 39.293
+    },
+    {
+     "k": "daha",
+     "bas": 39.333,
+     "son": 39.533
+    },
+    {
+     "k": "sıkıyorsun.",
+     "bas": 39.613,
+     "son": 40.413
+    }
+   ]
+  },
+  {
+   "no": 16,
+   "metin": "\"Seni seviyorum\" yetmediğinde, bedenin hangi dili konuşuyor?",
+   "etiket": "[warm, cheerful, then thoughtful, open question]",
+   "model": "eleven_v4",
+   "surum": 2,
+   "bas": 41.108,
+   "son": 44.984,
+   "kelimeler": [
+    {
+     "k": "\"Seni",
+     "bas": 41.108,
+     "son": 41.203
+    },
+    {
+     "k": "seviyorum\"",
+     "bas": 41.283,
+     "son": 41.923
+    },
+    {
+     "k": "yetmediğinde,",
+     "bas": 42.083,
+     "son": 43.083
+    },
+    {
+     "k": "bedenin",
+     "bas": 43.283,
+     "son": 43.683
+    },
+    {
+     "k": "hangi",
+     "bas": 43.763,
+     "son": 44.003
+    },
+    {
+     "k": "dili",
+     "bas": 44.083,
+     "son": 44.243
+    },
+    {
+     "k": "konuşuyor?",
+     "bas": 44.323,
+     "son": 44.984
+    }
+   ]
+  }
+ ]
+}

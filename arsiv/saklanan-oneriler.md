@@ -5,4 +5,5 @@
 | Kayıt tarihi | Kod (o günkü) | Başlık | Sav | Kaynak dosya | Ne zaman önerilsin | Durum |
 |---|---|---|---|---|---|---|
 | 2026-11-16 | Z3 | Kendi düşen | "Kendi düşen ağlamaz." (atasözü, TDK) | gunluk/2026-11-16/01-konular.md → Z3 | 2026-11-17 | bekliyor |
+| 2026-11-23 | v2 havuzu | Hemdem v2 — 10 öncelikli + 7 beklemede konu | (söz yok; danışman–konuk formatı) | arsiv/hemdem-v2-konular.md | 2026-11-24 (yeni stil gösterilince) | bekliyor |
 | 2026-11-16 | K1 | Aynı nefesi paylaşan | **hemdem** (Farsça hem + dem; TDK) | gunluk/2026-11-16/01-konular.md → K1 | 2026-11-16 (öğleden sonra, ilk paylaşım) | seçildi — içerik sahibinin örnek metni: gunluk/2026-11-16/durum.md |

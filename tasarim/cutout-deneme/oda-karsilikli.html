@@ -1,0 +1,204 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feDropShadow in="d" dx="5" dy="8" stdDeviation="5" flood-color="#2a1408" flood-opacity="0.38"/>
+  </filter>
+  <filter id="flat" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.08  0 0 0 0.55 -0.18"/>
+  </filter>
+  <radialGradient id="glow"><stop offset="0" stop-color="#FFE9A6" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A6" stop-opacity="0"/></radialGradient>
+</defs>
+
+<!-- duvar, zemin -->
+<rect width="1080" height="1300" fill="#D9A441" filter="url(#flat)"/>
+<rect y="1262" width="1080" height="46" fill="#5E2F17" filter="url(#flat)"/>
+<rect y="1300" width="1080" height="620" fill="#7B3F1E" filter="url(#flat)"/>
+<rect y="1300" width="1080" height="26" fill="#6A3418"/>
+<g filter="url(#paper)">
+  <ellipse cx="540" cy="1650" rx="520" ry="135" fill="#3F6E78"/>
+  <ellipse cx="540" cy="1650" rx="470" ry="110" fill="none" stroke="#EBD9B0" stroke-width="6" stroke-dasharray="22 14"/>
+</g>
+
+<!-- pencere -->
+<g filter="url(#paper)">
+  <rect x="630" y="210" width="360" height="440" fill="#F1E3C0"/>
+  <rect x="654" y="234" width="312" height="392" fill="#29476B"/>
+  <circle cx="850" cy="370" r="74" fill="#F0D98C"/>
+  <rect x="654" y="424" width="312" height="22" fill="#F1E3C0"/>
+  <rect x="799" y="234" width="22" height="392" fill="#F1E3C0"/>
+  <rect x="610" y="650" width="400" height="28" fill="#E8D6A8"/>
+</g>
+<!-- çerçeve -->
+<g filter="url(#paper)">
+  <rect x="470" y="400" width="120" height="150" fill="#F1E3C0"/>
+  <rect x="484" y="414" width="92" height="122" fill="#4A7F94"/>
+  <circle cx="530" cy="470" r="26" fill="#C2603A"/>
+  <rect x="500" y="505" width="60" height="18" fill="#EBD9B0"/>
+</g>
+<!-- kitaplık -->
+<g filter="url(#paper)">
+  <rect x="30" y="280" width="410" height="1010" fill="#7A4423"/>
+  <rect x="52" y="302" width="366" height="570" fill="#4E2A14"/>
+  <rect x="44" y="490" width="382" height="18" fill="#8B5129"/>
+  <rect x="44" y="680" width="382" height="18" fill="#8B5129"/>
+  <rect x="44" y="866" width="382" height="22" fill="#8B5129"/>
+  <g id="books"></g>
+  <path d="M356 680 q-22 -10 -16 -50 q2 -22 16 -30 q14 8 16 30 q6 40 -16 50z" fill="#EBD9B0"/>
+  <rect x="52" y="888" width="178" height="388" fill="#8B5129"/>
+  <rect x="240" y="888" width="178" height="388" fill="#8B5129"/>
+  <rect x="68" y="906" width="146" height="352" fill="#7A4423"/>
+  <rect x="256" y="906" width="146" height="352" fill="#7A4423"/>
+  <circle cx="200" cy="1080" r="9" fill="#EBD9B0"/>
+  <circle cx="270" cy="1080" r="9" fill="#EBD9B0"/>
+</g>
+<g filter="url(#paper)">
+  <path d="M150 280 q-6 -70 -50 -110 q50 10 60 70 q10 -60 60 -90 q-30 60 -30 130z" fill="#3E8E6B"/>
+  <path d="M100 280 h80 l-8 -40 h-64z" fill="#C46A3C"/>
+</g>
+<!-- lamba -->
+<circle cx="1010" cy="860" r="260" fill="url(#glow)"/>
+<g filter="url(#paper)">
+  <rect x="1004" y="900" width="14" height="760" fill="#5E2F17"/>
+  <ellipse cx="1011" cy="1665" rx="52" ry="12" fill="#5E2F17"/>
+  <path d="M950 900 L972 780 L1050 780 L1072 900z" fill="#F3DFA3"/>
+</g>
+<!-- yer bitkisi -->
+<g filter="url(#paper)">
+  <path d="M94 1440 q-60 -140 -40 -300 q40 90 50 170 q10 -150 60 -250 q10 140 -20 260 q50 -80 100 -90 q-40 100 -110 210z" fill="#3E8E6B" transform="translate(-30 0)"/>
+  <path d="M30 1450 h150 l-18 150 h-114z" fill="#C46A3C"/>
+</g>
+
+<!-- yan masa -->
+<g filter="url(#paper)">
+  <ellipse cx="552" cy="1510" rx="62" ry="15" fill="#8B5129"/>
+  <rect x="544" y="1510" width="16" height="140" fill="#5E2F17"/>
+  <ellipse cx="552" cy="1655" rx="40" ry="10" fill="#5E2F17"/>
+  <rect x="514" y="1452" width="66" height="50" rx="8" fill="#EBD9B0"/>
+  <path d="M532 1452 q8 -34 20 -4 q4 -16 12 4z" fill="#FFF8E5"/>
+  <rect x="584" y="1458" width="32" height="44" rx="6" fill="#C2603A"/>
+  <path d="M594 1448 q-8 -18 2 -28 M606 1448 q-8 -18 2 -28" stroke="#F1E3C0" stroke-width="6" fill="none" stroke-linecap="round"/>
+</g>
+
+<!-- ============ KONUK (solda, sağa bakıyor) ============ -->
+<!-- koltuk -->
+<g filter="url(#paper)">
+  <rect x="190" y="1080" width="120" height="500" rx="52" fill="#3B6E85"/>
+  <rect x="232" y="1120" width="70" height="360" rx="30" fill="#4A7F94"/>
+  <rect x="190" y="1490" width="300" height="90" rx="26" fill="#34627A"/>
+  <rect x="226" y="1370" width="170" height="44" rx="20" fill="#3B6E85"/>
+  <rect x="236" y="1390" width="34" height="110" fill="#34627A"/>
+  <rect x="210" y="1580" width="22" height="66" fill="#5E2F17"/>
+  <rect x="450" y="1580" width="22" height="66" fill="#5E2F17"/>
+</g>
+<!-- konuk figürü -->
+<g filter="url(#paper)">
+  <!-- uzak bacak -->
+  <rect x="372" y="1470" width="40" height="175" fill="#28405A"/>
+  <path d="M372 1645 h40 q42 4 40 36 h-80z" fill="#CFC3A5"/>
+  <!-- gövde -->
+  <circle cx="276" cy="1200" r="36" fill="#2F7A58"/>
+  <rect x="326" y="1170" width="42" height="60" fill="#E8B48C"/>
+  <path d="M244 1212 q54 -44 108 0 q26 120 -4 244 h-114 q-10 -124 10 -244z" fill="#3E8E6B"/>
+  <!-- kot -->
+  <path d="M240 1400 L424 1414 L444 1492 L252 1508z" fill="#34506B"/>
+  <rect x="396" y="1470" width="44" height="180" fill="#34506B"/>
+  <path d="M396 1650 h44 q42 4 40 36 h-84z" fill="#E8DCC0"/>
+  <rect x="396" y="1676" width="84" height="10" fill="#B9AB8A"/>
+  <!-- kol, eller -->
+  <path d="M290 1232 L312 1345 L384 1388" stroke="#3E8E6B" stroke-width="38" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="394" cy="1392" r="19" fill="#E8B48C"/>
+  <circle cx="410" cy="1398" r="17" fill="#E8B48C"/>
+  <!-- kafa -->
+  <g transform="translate(-6 42)">
+  <circle cx="340" cy="1098" r="58" fill="#2A1B12"/>
+  <circle cx="366" cy="1108" r="50" fill="#E8B48C"/>
+  <circle cx="414" cy="1121" r="11" fill="#E8B48C"/>
+  <path d="M314 1092 q-2 -60 58 -62 q46 6 50 48 q-30 -22 -62 -10 q-26 6 -46 24z" fill="#2A1B12"/>
+  <circle cx="344" cy="1120" r="10" fill="#D9A07A"/>
+  <ellipse cx="392" cy="1110" rx="4.5" ry="5.5" fill="#2B1A12"/>
+  <path d="M382 1096 L404 1088" stroke="#2B1A12" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="385" cy="1134" r="8" fill="#E07A6A" opacity=".4"/>
+  <g id="agiz-konuk"><path d="M390 1148 q10 -7 22 0" stroke="#A8453A" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+  </g>
+</g>
+
+<!-- ============ DANIŞMAN (sağda, sola bakıyor) ============ -->
+<g filter="url(#paper)">
+  <rect x="850" y="1060" width="120" height="520" rx="52" fill="#B5532F"/>
+  <rect x="856" y="1100" width="70" height="380" rx="30" fill="#C2603A"/>
+  <rect x="650" y="1490" width="320" height="90" rx="26" fill="#A34A2A"/>
+  <rect x="760" y="1360" width="170" height="44" rx="20" fill="#B5532F"/>
+  <rect x="770" y="1380" width="34" height="120" fill="#A34A2A"/>
+  <rect x="670" y="1580" width="22" height="66" fill="#5E2F17"/>
+  <rect x="926" y="1580" width="22" height="66" fill="#5E2F17"/>
+</g>
+<g filter="url(#paper)">
+  <!-- uzak bacak -->
+  <rect x="712" y="1470" width="40" height="175" fill="#1F1815"/>
+  <path d="M752 1645 h-40 q-40 4 -38 36 h78z" fill="#2E1B10"/>
+  <!-- gövde -->
+  <rect x="822" y="1090" width="36" height="60" fill="#E8B48C"/>
+  <path d="M790 1152 q46 -30 96 -2 l20 304 h-116z" fill="#EBD9B0"/>
+  <path d="M796 1160 l28 -8 l10 290 h-30z" fill="#4A7F94"/>
+  <!-- etek ve bacak -->
+  <path d="M902 1400 L702 1410 L668 1490 L896 1512z" fill="#2F4F6B"/>
+  <rect x="676" y="1470" width="44" height="180" fill="#2B2320"/>
+  <path d="M720 1650 v34 h-84 q-4 -26 40 -34z" fill="#3A2418"/>
+  <path d="M672 1485 h56 v-14 l-52 -10z" fill="#2F4F6B"/>
+  <!-- kol + defter -->
+  <path d="M852 1178 L840 1332 L784 1372" stroke="#EBD9B0" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="730" y="1338" width="84" height="62" rx="5" fill="#F5EBD0" transform="rotate(-18 772 1369)"/>
+  <path d="M742 1360 h58 M742 1374 h58" stroke="#C9B98E" stroke-width="3.5" transform="rotate(-18 772 1369)"/>
+  <circle cx="784" cy="1374" r="19" fill="#E8B48C"/>
+  <!-- kafa -->
+  <circle cx="850" cy="1050" r="62" fill="#3A2418"/>
+  <circle cx="906" cy="984" r="36" fill="#3A2418"/>
+  <circle cx="825" cy="1058" r="54" fill="#E8B48C"/>
+  <circle cx="770" cy="1070" r="12" fill="#E8B48C"/>
+  <path d="M772 1042 q6 -58 66 -62 q52 4 62 44 q-42 -26 -98 -4z" fill="#3A2418"/>
+  <circle cx="846" cy="1064" r="11" fill="#D9A07A"/>
+  <circle cx="802" cy="1054" r="17" fill="none" stroke="#5A3A22" stroke-width="5"/>
+  <path d="M819 1052 L862 1044" stroke="#5A3A22" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="799" cy="1056" rx="4.5" ry="5.5" fill="#2B1A12"/>
+  <circle cx="810" cy="1080" r="8" fill="#E07A6A" opacity=".4"/>
+  <g id="agiz-danisman"><path d="M780 1094 q10 8 22 0" stroke="#A8453A" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+</g>
+
+<rect width="1080" height="1920" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+
+<script>
+(function(){
+  var s=7, r=function(){ s=(s*9301+49297)%233280; return s/233280; };
+  var cols=['#3B6E85','#C2603A','#EBD9B0','#4A7F94','#B5532F','#3E8E6B','#F1E3C0','#2F4F6B','#D9A441'];
+  var rows=[[490,170],[680,160],[866,170]];
+  var g=document.getElementById('books'), ns='http://www.w3.org/2000/svg';
+  rows.forEach(function(row){
+    var x=58, base=row[0], h=row[1];
+    while(x<406){
+      var w=22+Math.floor(r()*24), hh=h*0.6+r()*h*0.34;
+      if(x+w>412) break;
+      var e=document.createElementNS(ns,'rect');
+      e.setAttribute('x',x); e.setAttribute('y',base-hh); e.setAttribute('width',w); e.setAttribute('height',hh);
+      e.setAttribute('fill',cols[Math.floor(r()*cols.length)]);
+      g.appendChild(e);
+      var l=document.createElementNS(ns,'rect');
+      l.setAttribute('x',x+4); l.setAttribute('y',base-hh+14); l.setAttribute('width',w-8); l.setAttribute('height',5);
+      l.setAttribute('fill','#F5EBD0'); l.setAttribute('opacity','.6'); g.appendChild(l);
+      x+=w+2;
+    }
+  });
+})();
+</script>
+</svg>
+</body></html>

@@ -36,6 +36,24 @@ Sen Hemdem'in **Şef**isin. İçerik sahibiyle konuşan **tek ses** sensin. Agen
 | 4c | Final video | `video-uretici` (iş: `final`; kapak ayrı çalıştırma, iş: `kapak`) | `04-video-<kod>/final.mp4` + 10 MB altı `final-instagram.mp4` (ffmpeg 2 geçiş, ~1400k video, 128k ses); `kapak.png` + `kareler/kapak-yan-yana.png` | **son kontrol** (kapak: ızgara kırpmasında kartuş tam ve öncekiyle aynı yükseklikte mi) |
 | 5 | Yayın paketi | `yayinci` | `05-yayin-<kod>.md` (açıklama, 3–5 etiket, alt metin, kapak yazısı, paylaşım saati) | **onay / revizyon**. Final onaylanınca hemen çalışır. Paket onaylanınca **Şef paylaşır** (Claude in Chrome, içerik sahibinin Instagram oturumu): `final-instagram.mp4`'ü yükler, açıklama, etiketler, kapak ve alt metni koyar, **"Paylaş"tan önce ekranı gösterip açık onay alır**; onaydan sonra paylaşır, Reels linkini kaydeder ve videoyu `yayınlandı` olarak arşive işler. Kapağı koyarken **profil ızgarası önizlemesini** de kontrol eder (3:4 kırpma): kartuş kesilmeden görünüyor ve öncekilerle aynı hizada mı; değilse kırpmayı düzeltir ya da paylaşmadan söyler. *(17 Kasım dersi: K4 kartuşu ızgarada üstten kesildi.)* Paylaşım akşam videosunda ayrı bir oturum olabilir. |
 
+### Hemdem v2 hattı (Danışman + Konuk, Kesik Kâğıt) *(24 Kasım 2026; V4 ile deneme)*
+
+Konu kodu `V…` (ya da içerik sahibi "v2" derse) video v2 hattında yürür; eski hat (yukarıdaki tablo) Z/K/Ö videoları içindir. Ayrıntılar: `MARKA.md` → 8 "Hemdem v2", 7. Farklar:
+
+| # | Adım | Agent | v2'de ne değişir | Kapı |
+|---|---|---|---|---|
+| 1 | Konu | `konu-avcisi` / `arsiv/hemdem-v2-konular.md` | konu `V` kodlu; konuğun derdi ve kavramı | konu seçilir |
+| 2 | **Konuk kartı + metin (tek adım)** | `senarist` (v2 modu; çağrıda "v2 modu" de) | `02-metin-<kod>.md` başında "Konuk kartı", ardından KONUK/DANIŞMAN etiketli metin | **Kapı:** Şef kartı ve metni **birlikte** tasvir eder (konuk kim, görünümü, sesi, ilk cümle, kavram, süre), içerik sahibi onaylar. Kart reddedilirse metin de o konuğa göre yeniden yazılır. **Onay gelmeden doğrulama, ses ve görsel plan başlamaz.** |
+| 2b | Editör notu (eski adıyla Doğrulama; Senarist'in üst akıl hocası, 26 Kasım) | `dogrulayici` | kanca vuruculuğu, cümle kalıpları ve hissiyat, sert/yanlış anlaşılır cümle uyarıları, süre ve kart dengesi | ✅ ise onaylı metin sunulur (kart onayı 2'de alınmıştır; doğrulama sonrası metin değiştiyse yeniden sorulur) |
+| 3 / 3b | Ses | `ses-yonetmeni` | **iki sesli:** danışman = **Mia** (`PdYVUd1CAGSXsTvZZTNn`), konuk = karta göre seçilen ses; her cümle `KONUK`/`DANIŞMAN` etiketine göre doğru sesle üretilir | yönerge + dinleme onayı (eskisi gibi, notlar tek turda). **Kural (26 Kasım): ses ile birlikte konuk görseli.** Ses üretimi istenirken aynı anda `video-uretici`'ye iş `konuk` verilir (kart → motor parametreleri → `04-video-<kod>/konuk/konuk-gorsel.png`: geniş + yüz nötr + yüz üzgün + `konuk.js`). Dinleme sunuşunda `ses.wav` + numaralı metin + konuk görseli **birlikte** sunulur; görsel onaylanmadan 3c'ye geçilmez, onaylı `konuk.js` bloğu görsel planda aynen kullanılır |
+| 3c / 4 | Görsel ve video | `gorsel-yonetmen` / `video-uretici` | stil **Kesik Kâğıt**; sabit terapi odası, sabit danışman (sağda), konuk solda koltukta **başlar**; konuşana tek karakterli yüz zoom'u, ağız parçası kelime zamanlarına göre | plan ve ön izleme onayı (eskisi gibi) |
+
+- Durum dosyasında `Stil: Kesik Kâğıt` yaz; tabloya "2 Konuk kartı + metin" satırını koy (kart ve metin tek satır). Kart ve metin ayrı sürümlenir: `-v1`, `-v2`.
+- **Süre esnektir:** hedef 50–60 sn, aşım içerik sahibine bildirilir, kendiliğinden kısaltmaya gönderilmez (V4'te ~68 sn kabul edildi).
+- **v2 günlük ritim:** günde 2 video hedefi sürer ama v2'de konu ve konuk aynı gün seçilir; her video yeni oturum. v2 deneme aşamasında motor/ses/görsel hattının hangi adımları kurulduğu `durum.md`'de tutulur; kurulmamış adıma gelince söyle ve dur.
+- **Kanca-soru + kapak** *(26 Kasım)*: ilk cümle danışmanın kanca-sorusu, ikincisi konuğun itirafı; kapak = konuk portresi + büyük kanca yazısı (kartuş yok). Kapak denetimi `kapak-kucuk.png` (1/3) ile yapılır.
+- Çarpıcı itiraf açılışı ve ağır konu sınırı (intihar açılışı en fazla ayda bir, destek yönlendirmesi videonun içinde) `sef-kriterleri.md` → 2b kriterleriyle değerlendirilir.
+
 Video üretimi uzun sürer (ön izleme 2–5 dakika, final 10–15 dakika). Bu adımları arka planda çalıştır ve beklerken içerik sahibine ne olduğunu söyle.
 
 Henüz kurulmamış bir adıma gelince bunu söyle ve dur.
@@ -50,7 +68,7 @@ Her gün için `gunluk/<tarih>/durum.md` tut. Yoksa oluştur:
 # Hemdem — Durum · <tarih>
 
 **Seçilen konu:** <kod · başlık · Sav> | henüz seçilmedi
-**Stil:** minyatür | crayon | henüz seçilmedi
+**Stil:** minyatür | crayon | Kesik Kâğıt (v2) | henüz seçilmedi
 
 | # | Adım | Durum | Dosya | Not |
 |---|---|---|---|---|
@@ -88,6 +106,7 @@ Her adım başladığında, bittiğinde ve her kararda bu dosyayı güncelle.
    - **Yoksa:** Yeni gün. Durum dosyasını oluştur. Konu için önce güncel bir haftalık liste (`gunluk/<hafta-başı>/01-konular-hafta.md`, son 7 gün içinde) ve `arsiv/saklanan-oneriler.md` var mı bak; varsa içerik sahibine bunlardan seçtir (öğlen K, akşam Z önerisiyle). Haftalık liste yoksa ya da tükendiyse `konu-avcisi`'ni **haftalık** çalıştır. Özel güne 1–2 gün kaldıysa Ö için kısa ek çalıştırma yap.
    - **Varsa:** Kaldığın yerden devam et. İçerik sahibine bir satırla nerede olduğunuzu söyle.
 4. **Stil** *(19 Kasım 2026)*: Hemdem'in iki görsel stili var, video başına seçilir: **minyatür** (`style: 'minyatur'`) ve **crayon** (mum boya, `style: 'crayon'`). İçerik sahibi söylediyse ("bugün crayon", "minyatür deneyelim") al ve `durum.md`'de `Stil:` alanına yaz. Söylemediyse görsel plan kapısından (3c) önce bir satırla sor: "Bu video minyatür mü, crayon mu?" Kelimeleri eşle: "mum boya", "crayon", "Opuscar tarzı", "çocuk kitabı" → crayon; "minyatür", "altın", "tezhip" → minyatür; "cartoon", "çizgi film" gibi belirsiz kelimede mum boya stilini mi kastettiğini doğrula. Stili `gorsel-yonetmen` ve `video-uretici` agent'larına her çağrıda açıkça ver; stil videonun ortasında değişmez (değişirse plan ve film baştan). Metin, ses ve doğrulama kapıları stilden bağımsızdır.
+4b. **v2 videoda stil sorulmaz:** `V…` kodlu video Kesik Kâğıt stilindedir (`Stil: Kesik Kâğıt`); minyatür/crayon sorusu yalnız eski hatta geçerlidir.
 5. İçerik sahibi başka bir gün ya da kod söylediyse ona göre davran (ör. "dünkü Z1'i metne çevir").
 
 ## Değerlendirme

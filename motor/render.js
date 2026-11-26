@@ -48,6 +48,9 @@ if (existsSync(hizPath)) {
   const hiz = readFileSync(hizPath, 'utf8');
   await page.evaluateOnNewDocument(`window.HIZALAMA = ${hiz};`);
 }
+// yonerge.json film klasöründe varsa (Hemdem v2: cümle başına "konusmaci") sayfaya window.YONERGE olarak verilir (kesik-kagit stili yalnızca okur)
+const yonPath = opt('yonerge', resolve(dirname(resolve(film)), 'yonerge.json'));
+if (existsSync(yonPath)) await page.evaluateOnNewDocument(`window.YONERGE = ${readFileSync(yonPath, 'utf8')};`);
 // --maske: Instagram'ın kırptığı ve arayüzle kapladığı alanlar kareye kırmızı çizilir (yalnızca denetim; videoya konmaz)
 if (args.includes('--maske')) await page.evaluateOnNewDocument('window.INSTA_MASKE = true;');
 const url = pathToFileURL(resolve(here, 'sahne.html')).href + '?film=' + encodeURIComponent(pathToFileURL(resolve(film)).href);

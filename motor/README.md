@@ -115,6 +115,81 @@ Crayon `crayon.js`'te minyatürün üstüne ince bir katmandır: `M.shape`'i `M.
 
 Örnek: `ornekler/crayon-deneme.js` (tek çekim, sessiz); kareler `../tasarim/crayon-deneme/` (`kare-son-v2.png` düzeltilmiş hâli). Henüz crayon ile tam film (çekimli, sesli) yapılmadı; ilk deneyim Z11.
 
+## Kesik Kâğıt (v2) — `style: 'kesik-kagit'` (24 Kasım 2026)
+
+Hemdem v2: **sabit terapi odası + sabit kadın danışman + her videoda yeni konuk**; düz, temiz kenarlı kâğıt parçaları (yalnızca çok hafif kesim sapması; oda ve koltuklarda dalga yok), yumuşak gölge, düz sıcak renkler. Kod: `kesik-kagit.js` (`window.KK`, minyatür motorunun `M`'sine yaslanır). Çizim yolu: oda, koltuklar, gövdeler ve kafalar SVG olarak (kâğıt kenarı + gölge filtresiyle) açılışta bir kez büyük çözünürlükte tuvale çevrilir; her karede yalnızca kamera, kafa, göz, ağız ve kol seçimi çizilir. Kâğıt görünümü kareler arasında sabit kalır. Referans çizim: `../tasarim/cutout-deneme/oda-frontal.html`; test kareleri: `../tasarim/kesik-kagit-test/`; örnek film: `ornekler/kesik-kagit/film.js` (V4'ün konuğu Kaan; zamanlar yanındaki **sentetik** `hizalama.json`'dan).
+
+```bash
+# motor/ klasöründen
+node render.js ornekler/kesik-kagit/film.js --still 2.0 --out kare.png
+node render.js <film.js> --scale 0.5 --fps 24 --out onizleme.mp4 --voice ses.wav --music muzik.mp3   # ön izleme (yarım çözünürlük)
+node render.js <film.js> --out final.mp4 --voice ses.wav --music muzik.mp3                          # final
+```
+
+Süre: yarım çözünürlükte 1 sn video ≈ 3 sn üretim. Açılışta katmanlar çizilir (~3–5 sn); her `render.js` çalıştırması bunu bir kez öder (parça parça üretimde her parça).
+
+### film.js şeması
+
+```js
+window.FILM = {
+  style: 'kesik-kagit',
+  subs: 'ses', kapanis: 2.5, subKapat: false,   // altyazı bandı minyatürle ortak (M.drawSubs, subY 1440)
+  konuk: { ... },                                // aşağıdaki parametreler
+  plan: 'oto',                                   // ya da elle: [{ t0, t1?, kadraj, yaklas?, giris?, gecis? }, ...]
+  el: [{ kim: 'danisman', t0: 14, t1: 17 }],     // isteğe bağlı: elle, bilinçli ve az el jesti (varsayılan: jest yok)
+  tepki: [{ kim: 'konuk', t0: 20, t1: 22, agiz: 'gulumse' }, { kim: 'konuk', t0: 30, t1: 30.6, tur: 'ege' }],
+  overlay(g, t, M, KK) { KK.kartus(g, ['Satır 1', { text: 'satır 2', italic: true }], M.prog(t, 0.5, 1)); },   // kapak kartuşu (y 300–470)
+  // isteğe bağlı: acilis: 'dogrudan' (geniş plan itmesi yok), kapanisGenis: false, planUzunluk: 9, cozunurluk: 4
+  // katmanlar her zaman 4 px/birim çözünürlükte rasterlanır (en yakın zoom ve yarım çözünürlük ön izleme keskin kalır)
+};
+```
+
+**Konuşmacı** her cümle ve kelime kaydından gelir: `hizalama.json`'da `konusmaci: 'danisman' | 'konuk'`. Yoksa sırayla `yonerge.json`'daki cümlenin `konusmaci`'sı (render.js dosyayı `window.YONERGE` olarak verir), sonra `film.konusmaci[]` dizisi. Hiçbiri yoksa motor hata verir. Ses olmadan (yalnızca resim denemesi) `film.cumleler` aynı biçimde elle verilebilir.
+
+### Konuk parametreleri (`konuk: {}`)
+
+| Alan | Değerler | Not |
+|---|---|---|
+| `ad`, `cinsiyet` | `'erkek'` \| `'kadin'` | kadın varsayılan saçı **uzun açık saç**; başörtüsü yok (MARKA.md kuralı) |
+| `ten` | `'acik' 'bugday' 'esmer' 'koyu'` ya da `#hex` | |
+| `yuz` | `'yuvarlak'` (varsayılan, eski kafa) `'oval-uzun'` `'kare-cene'` `'ucgen-cene'` `'genis-yanak'` | 26 Kasım: kafa/çene silüeti. Göz, kaş, ağız, kulak, yanak allığı, küpe, kulaklık ve gözlük şekle göre yerleşir (ağız animasyonu ve `basEgim` değişmeden çalışır). Varsayılan çıktısı eskisiyle piksel piksel aynıdır (V4/V13/V15 etkilenmez). Erkek konuklar arasında ayrışmak için kullan: Kaan ve Arda yuvarlak, Emre (V17) `kare-cene` |
+| `sac` | `{ stil, renk }`; stil: `kisa` `kisa-dagin` `kisa-kivircik` (kısa kıvırcık erkek saçı, bukleler kafaya yakın, kulak açık) **`kisa-yan-kisa`** (yanlar çok kısa/tıraşlı soluk ton, üstü kısa ve dik blok) **`yandan-ayrik`** (sol ayrık, saç sağa taranmış, perçem şakağa sarkar) **`arkaya-tarali`** (yüksek saç çizgisi, tarak izleri arkaya akar) `kare` `uzun` `kivircik` `topuz` `kel` (yeni stiller 26 Kasım; saç yüz şekline göre oturur) | renk adı (`'koyu-kahve'`, `'siyah'`, `'kestane'`, `'sari'`, `'kizil'`, `'gri'`…) ya da `#hex`. Saç arkası gövdenin gerisinde kalır |
+| `ust` | `{ tur, renk, ic, kol }`; tur: `tisort` `kazak` `kapusonlu` `bomber` `gomlek` `bluz` `elbise` **`tulum`**; `kol`: `'uzun'` \| `'kisa'` | `bomber`: fermuar yarı açık, `ic` altındaki tişört rengi, rib yaka ve etek. **`tulum`** (26 Kasım): göğüs önlüğü + cep, iki omuz askısı, sol askıda tek yuvarlak düğme (`dugme`, varsayılan bakır `#B87333`); `renk` tulum rengi, `ic` altındaki tişört (kol rengi de bu; kısa/uzun kollu); bacaklar otomatik tulum renginde **iki ayrı bacak** (etek yok), `alt` yazmana gerek yok |
+| `alt` | `{ tur: 'pantolon' \| 'etek', renk, corap, bacak }`, `ayakkabi`, `bacakSallan: true` | **Pantolon = koltukta iki ayrı bacak** (kalça/uyluk, diz kıvrımı, dizden aşağı iki ayrı baldır ve paça, ayakkabılar; arada boşluk) — **erkek konukta varsayılan** (26 Kasım: "erkeklere etek giydiriyorsun"); etek/çan görünümü yalnız `tur: 'etek'`/`elbise` ve kadın pantolonunda (eski davranış korunur; kadın pantolonu için `bacak: 'ayri'` ile açılır, erkekte `bacak: 'eski'` ile kapanır). `kargo` değişmedi. `bacakSallan: true`: sağ baldır ve ayakkabı dizden hafifçe sallanır (±3°) |
+| `aksesuar` | `'kulaklik-boyun' 'kulaklik-kulak' 'telefon-diz' 'okul-cantasi-yer' 'gozluk' 'kupe' 'atki'` **`'biyik'`** (ince, ağızın üstünde) **`'sakal-kisa'`** (çene hattı boyunca kısa sakal, ağız çevresi ten) | yüz kılı rengi `kilRenk` (varsayılan saç rengi);  `kulaklik-kulak`: sağ kulakta tek beyaz kablosuz kapsül (kafa katmanında, kafayla döner). `okul-cantasi-yer`: koltuğun sol dibinde yerde kömür siyahı okul sırt çantası (el çantası `canta` ayrı, değişmedi). Kapüşonlu üstte iplikler artık boyun bandıyla "M" oluşturmaz (halka kapüşon + ayrı sarkan iplikler); kapüşon omuzlara düşmüş görünür. Notlar: | `gozlukTur: 'kare'`, `atkiRenk` |
+| `poz` | `'rahat'` (eller dizde) \| `'one-egik'` (öne eğik, dirsekler dizde, iki elle tutulan telefon) \| `'cokuk'` \| **`'cepte'`** (çökük gövde; kollar gövdeye yakın iner, uçları ön ceple örtülür, **el çizilmez**; kapüşonlu/sweatshirt için) | |
+| `kas`, `agiz` | `'duz' \| 'kaygili'`; dinlenme ağzı `'duz' 'dusuk' 'gulumse'` | |
+
+Renk adları `kesik-kagit.js` başındaki `COL` tablosundadır; ekleme oraya yapılır. Yeni giysi türü ya da saç stili gerekirse `konukGovde` / `sacArka` / `sacOn` içine eklenir. Danışman sabittir (parametresi yok): küçük topuz, yuvarlak gözlük, krem hırka, teal bluz, lacivert etek, not defteri, terracotta koltuk. Konuk her videoda koltukta **oturarak başlar**; giriş sahnesi yoktur. Koltuklar aynı boy ve genişliktedir.
+
+### Kadraj ve kamera kuralları
+
+- **Kadrajlar:** `'genis'` (bütün oda), `'danisman'` (kutu 597,838 360×640; danışman kadrajın **sağında**), `'konuk'` (kutu 133,864 360×640; konuk **solunda**). Soneklerle: `'konuk-yakin'` (kutu ×0,82, yüz aynı yerde kalır), `'danisman-genis'` (×1,25); **`'danisman-konuk-arka'`** (ara kadraj, kutu 200,560 700×1244: danışman sağda yakın-orta planda, konuk solda kenarda, yüzü okunur; konuk `tepki` ile `agiz: 'uzgun'` verilir, `gecis: 'zoom-out'` ile girilir, `'danisman'` + `'zoom-in'` ile çıkılır). Konuşana kesilir; tek karakterli yüz zoom'u budur.
+- **Her planda yavaş yaklaşma:** `yaklas` (varsayılan 0,07; geniş planda 0,04) plan boyunca kutunun küçülme oranı.
+- **Geçiş:** `gecis: 'kesme'` (sert), `'zoom-kesme'` (varsayılan: ilk 0,22 sn'de %7 geniş başlayıp oturur) ya da **`'zoom-out'` / `'zoom-in'`** (akıcı kamera: önceki planın son kadrajından bu planın kadrajına yavaş ease ile akar; `gecisSure` varsayılan 1,5 sn, kapanışta 2,5–3 sn; genişlik/yükseklik geometrik, algısal olarak düzgün zoom). `zoom-out`: genişe aç (kapanış, nadir nefes); `zoom-in`: tekrar konuşana yaklaş. Örnek: `{ t0: 70.5, kadraj: 'genis', gecis: 'zoom-out', gecisSure: 2.8, yaklas: .03 }`.
+- **`giris: [a, b]`:** geniş plandan o kadraja yumuşak itme (otomatik planda ilk planda `[0.3, 1.2]`: geniş açılış, sonra konuğa).
+- **Otomatik plan (`plan: 'oto'`):** cümlelerin konuşmacısından türer. Konuşmacı değişince cümleden 0,12 sn önce kesilir; aynı konuşmacının uzun bloğu (>9 sn) cümle sınırında bölünür ve kadraj normal/yakın dönerek zoom-kesme yapar; son cümleden 0,35 sn sonra geniş plana kapanış kesmesi. Elle `plan` verilirse `t1` yazılmayan planın sonu bir sonrakinin başıdır.
+- **Ağız:** ayrı parça (kapalı / yarı / açık), `hizalama.json`'daki kelime aralıklarına göre oynar (kelime dışında kapalı). Konuşan kafa kelimede hafif sallanır; **konuşmayan** karakter göz kırpar (dinlerken daha sık) ve karşı cümle bitince küçük bir baş eğme yapar. Elle tepki için `tepki`. **Boşta yüz düzdür:** danışman konuştuktan sonra gülümsemeye dönmez (`danismanAgiz` varsayılan `'duz'`); konuk dinlenme ağzı `konuk.agiz` (varsayılan `'dusuk'`). Gülümseme yalnızca bilinçli ve seyrek: `tepki: [{ kim, t0, t1, agiz: 'gulumse' }]`; dinleyen konuk için `agiz: 'uzgun'` (derin düşük ağız + hafif eğilme) da verilebilir.
+- **El jesti:** otomatik jest YOKTUR (25 Kasım: danışman gereksiz el kaldırıp indiriyordu). Jest yalnızca `el: [{ kim: 'danisman', t0, t1 }]` ile, anahtar cümlede ve az verilir; kalkış/iniş .35 sn'lik yumuşak solmadır. Konukta jest (el göğüste) de yalnızca `el: [{ kim: 'konuk', ... }]` ile.
+- **Kartuş:** `KK.kartus(g, satırlar, p)` kapakta kartuşu y 300–470'e koyar. Zoom planlarında yüz de bu bantta durabilir; kapak karesi için geniş plan kullan ya da kartuş zamanını geniş plana denk getir.
+
+### Hayal bulutu (`kesik-kagit-hayal.js`, 24 Kasım 2026)
+
+```js
+hayal: [{ t0: 31.95, t1: 35.7, kim: 'danisman', sahne: 'tatil' }, { t0: 35.7, t1: 37.2, kim: 'danisman', sahne: 'tartisma' }, ...]
+```
+Konuşanın yanında açılan kesik kâğıt bulut balonu (kabarcıklı kuyruk konuşanın yüzüne uzanır; `t0`'da büyüyerek açılır, `t1`'de solar) ve içinde mini sahne. `kim` hayali kuran/anlatan karakter; bulut kadrajın **boş tarafında** durur (danışmanda yüzün solu-üstü, konukta sağ-üst; geniş planda iki karakterin arası-üstü, plan geçişinde yumuşak taşınır) ve yüzü kapatmaz. Bitişik girdiler (aralık < 0,3 sn, aynı `kim`) tek bulutta sahne değişimidir; `t0`'ı cümledeki ilgili kelimenin `hizalama.json` zamanına koy. Danışmanda bulut en geniş `'danisman-genis'`te, en küçük `'danisman-yakin'`te görünür; hayal anlarında `'danisman'`/`'danisman-genis'` kullan. **Hayalin hayal olduğu belli olsun diye ortak hayal paleti (`KK.HP`):** bulut içi soluk pastel (krem-lavanta zemin `#ECE6F6`, pastel mavi/gül/nane/tereyağı/lila, en koyu ton tozlu mor `#7E7699`; siyah ve koyu kahve yok), üstüne lavanta buğu ve kenarda vinyet; bulut kenarı yumuşak beyazımsı, parıltı halesi ve küçük yıldız noktaları vardır. Oda paleti (hardal, terracotta, koyu mavi) bulut içine girmez; yeni sahne yazarken yalnız `HP` renklerini kullan. Sahneler (yerel kutu ±50×±40 birim, `(g, e, t)`): `tatil` (plaj, palmiye, güneş, bavul), `tartisma` (iki konuşma balonu, yüzsüz iki siluet), `terfi` (masa, evrak, yıldız, tebrik kutusu), `pazartesi` (yorgun figür, kahve, saat 8:00), `yeniev` (ev, sallanan anahtar), `taksit` (takvim, fatura, düşen paralar), `telefon` (ekranda yüzük/yıldız/ev/kalp kartları kayar), `siralar`, `yollar`, `cay`, `dertler`, `yanyana`, `yemek`, `yuzler`, `arkakoltuk` (25 Kasım; V4/V13/V14 için), **`vida`** (26 Kasım, V17: gri bisiklet zincir dişlisinin yakını, üç cıvatadan biri gevşek ve kalkık (beyaz rondelalı, lila, soketi yavaş döner), yanında yatan L alyan anahtarı; şeftali zemin, yazı yok), **`raflar`** (26 Kasım, V17: arka depo rafı; üst rafta beş sıralı kutu, orta rafta zincir dişlisi + iç lastik halkası + iki kutu, alt raf boş ve tozlu, havada süzülen toz; yazı ve simge yok). Yeni sahne `KK.hayalSahneler`'e eklenir. Figür çizilirse el kuralı: sahnelerde **el çizilmez**; kollar gizli, yüzler sade.
+
+### El kuralı (MARKA.md 8)
+
+Açık elde **5 parmak** (dört parmak + başparmak, yuvarlak uçlu, ince çizgili: `hand5`); kapalı, tutan ya da kenetli elde dört parmak çizgisi, **başparmak çizilmez** (`fist5`); düz daire el yok. Yeni poz eklerken yalnız bu iki parçayı kullan.
+
+### Bilinen sınırlar
+
+- Danışman ve konuk kolları sabit parçalar (dinlenme / jest); iki arası geçiş .35 sn'lik yumuşak solmadır.
+- Konuğun ayakta ya da giriş animasyonu yok (karar gereği). Çocuk/yaşlı konuk için ayrı gövde ölçüsü yok; yetişkin gövdesi, saç/giysi ile ayrışır.
+- Gerçek v2 sesi (Mia + konuk sesi) ile henüz denenmedi; örnek test sentetik zamanlarla yapıldı.
+
 ## Eskiz (eski)
 
 Gerekenler: Node 20+, ffmpeg, Chrome ya da Edge. Kurulum: bu klasörde `npm install`.
@@ -160,6 +235,29 @@ node muzik-uret.js <klasor> --sure 48 [--istem "slightly melancholic, a hint of 
 node ses-uret.js <yonerge.json> <klasor> --dene        # yalnızca harcanacak karakteri ve kalan kotayı gösterir
 node ses-uret.js <yonerge.json> <klasor>               # değişen ya da eksik cümleleri üretir, birleştirir
 node ses-uret.js <yonerge.json> <klasor> --sadece 4,7  # bu cümleleri aynı ayarla yeniden dener
+```
+
+**Netlik filtresi (26 Kasım 2026, isteğe bağlı):** yönergeye `"netlik": { "konuk": "konusma" }` yazılırsa o konuşmacının cümlelerine (API'ye gitmeden, kredi harcamadan) EQ + hafif kompresyon uygulanır (boğuk/"arkadan gelen" ses için; ayar `ses-uret.js` içindeki `NETLIK`). Alan yoksa çıktı eskisiyle aynıdır; cümlede `"netlik": false` o cümle için kapatır.
+
+**İki sesli yönerge (Hemdem v2: danışman + konuk).** Üst düzeyde `sesler` ve her cümlede `konusmaci` ('danisman' | 'konuk') varsa `ses-uret.js` iki sesli çalışır; yoksa tek sesli akış (`ses`) aynen sürer. Ses kimliği sırası: cümlede `ses` > `sesler[konusmaci].id` > üst düzey `ses`. `durak` boşsa konuşmacı değişiminde 0.6 sn, aynı konuşmacıda 0.4 sn; "danışman kısa bir an durur" gibi uzun durak cümlede `"durak": 1.5`.
+
+```json
+{
+  "sesler": { "danisman": { "id": "PdYVUd1CAGSXsTvZZTNn", "ad": "Mia" },
+              "konuk":    { "id": "tILIOdKERNNbBHVEXk7I", "ad": "Hasan Yasin" } },
+  "model": "eleven_v4", "basSessizlik": 0.3, "sonPay": 0.6,
+  "cumleler": [
+    { "konusmaci": "konuk",    "metin": "Ben ne yapıyorum?", "etiket": "[quietly, uncertain]" },
+    { "konusmaci": "danisman", "metin": "Sanki ...", "etiket": "[warm, calm]", "durak": 1.5 }
+  ]
+}
+```
+
+**`kesBas` (cümle başı kesik çıkarsa).** Cümleyi kırpma başlangıcıdır: ElevenLabs hizalaması ilk kelimenin başını varsayılan olarak `ilk kelime başı − 0.04 sn`'ye keser. Hizalama cümle başındaki kısa kelimeyi geç gösteriyorsa (ilk kelime ≲0.1 sn ya da dinlemede başı duyulmuyor) kesik çıkar; yeniden üretmek çözmez, çünkü hizalama yine aynı yanılır. Yönergede o cümleye `"kesBas": <sn>` verilir (cümle ses dosyasındaki saniye; kırpma oradan başlar, ilk kelimenin başı da buna çekilir). Örnekler: Z11 "Ya" (`kesBas: 0.06`); V13 c14 "Buna" (hizalamada 0.06 sn, gerçekte ~0.36 sn; `kesBas: 0.04` ile çözüldü). Kod: `ses-uret.js` 152. satır civarı.
+
+`hizalama.json`'da her cümle kaydında ve her kelime kaydında `konusmaci` ('danisman' | 'konuk'; cümlede ayrıca `ses` adı) bulunur; ağız senkronu hangi karakterin konuştuğunu buradan okur. `dinleme.md`'ye "Kim" sütunu eklenir. Örnek: `gunluk/2026-11-24/04-video-V4/yonerge.json`.
+
+```bash
 
 # (eski) insan kaydını çözümle
 node ses-analiz.js ses.wav --json ses-analiz.json

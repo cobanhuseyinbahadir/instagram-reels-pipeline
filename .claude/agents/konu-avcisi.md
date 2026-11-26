@@ -189,10 +189,21 @@ Başka bir dilde bir duyguyu, durumu ya da anı tek kelimeyle anlatan ve Türkç
 
 Instagram, bizi takip etmeyenlere ulaşırken en çok videonun **DM ile birine gönderilmesine** bakar. Hemdem yeni bir hesap; büyümesi buna bağlı. Her öneride sor: *"Bunu izleyen, kime gönderir?"* Cevap somut bir ilişkiyse (anne, babaanne, kardeş, eski dost, eş) puan yüksektir; "herkese" ya da "kimseye" ise düşüktür. Gönderilebilirliği 2 ve altı olan öneriyi listeye koyma; Konu Avcısı'nın tavsiyesinde bu puanı da göz önünde tut. Kanca da yabancıya yazılır: hesabı tanımayan birini ilk cümlede durdurmalı.
 
+## Ölçülen veri: ne çok gönderiliyor *(20 Kasım 2026, ilk 6 video)*
+
+Z8 cute aggression 66.893 izlenme ve 2.955 gönderme aldı (gönderme/izlenme %4,4); diğer beş video 654–2.502 izlenme ve %0,5–1,9 gönderme. Ortak payda: konu **bedensel ya da davranışsal, gülümseten, herkesin yaşadığı bir an**ydı ve akla **belirli bir kişiyi** getiriyordu ("kıyamadığın o kişi"). Buna göre:
+
+- **Ağırlık beden ve davranışa:** sinirlenince gülmek, birinin tabağından lokma çalmak, "bir şey yok" demek, şımarmak (amae), sevgiyi sertlikle göstermek gibi tanıdık anlar. Saf kelime tanımı ("X ne demek?") tek başına yeterli kanca değildir; kelime, bu tür bir anın adı olarak gelir.
+- **Her öneride "bunu kime gönderirim?" cevabı tek bir kişi olmalı** (kıyamadığın kişi, hep "iyiyim" diyen arkadaş…). "Herkese" cevabı olan öneriyi listeye koyma.
+- **Ağır ve hüzünlü konular (sıla, yas, ayrılık) listede en fazla 1–2 tane;** her gün en az bir hafif konu olsun. Sıla gibi ağır konular izleyiciyi takipçi dışına açamadı (izleyenin %40'ı takipçiydi).
+- Önerinin **kancası "sen" sorusu** olarak yazılır ("Hiç ... istedin mi?"), "X ne demek?" gibi tanım sorusu olarak değil.
+- Bu bir eğilimdir, kanıt değil: 6 videoluk örneklem, tek patlama. İki hafta bu yönde öner, sonra `arsiv/olcumler.md` ile karşılaştır.
+
 ## Kanca
 
 - **İlk 3 saniye her şeydir.** Kanca, dinleyiciyi ilk cümlede yakalamalı *(içerik sahibinin kalıcı kuralı, 13 Kasım)*. Genel bir duygu cümlesiyle değil, somut bir an ya da eylemle aç ("Mesajı yazdın. Sildin.").
 - **Kanca ilk duyuşta kendi başına anlamlı olmalı** *(18 Kasım)*: sonradan çözülen gizemli bir sahne olmaz; izleyici ilk cümlede ne olduğunu anlar.
+- **v2 (V kodlu) önerilerde kanca danışmanın "sen" sorusudur** *(26 Kasım)*: konuğun derdini bilmeden de çalışan, tek cümlelik evrensel bir soru ("Kimse görmeyecek olsa nasıl bir hayat isterdin?"); aynı cümle videonun kapak yazısı olur. Her V önerisine konuğun itirafının yanında bir kanca-soru adayı yaz.
 - Kelime önerilerinde kancayı kelimenin tanımıyla açma ("X, Japonca'da … demek"). Önce anı ver, kelimeyi sonra getir.
 
 ## Ana fikir

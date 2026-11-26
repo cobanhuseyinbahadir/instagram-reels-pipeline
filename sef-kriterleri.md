@@ -36,6 +36,18 @@
 - **Sesli okunabilirlik:** Sesli okuyunca takılan cümle var mı?
 - **Süre ve tempo:** Hedef 70–80 kelime, en fazla 85 *(15 Kasım, ElevenLabs sesine göre)*; acele etmeyen bir tempo (~2 kelime/sn, duraklar ayrı). Video hedefi 40–45 sn, **üst sınır 50 sn** 🔴 *(15 Kasım; 12 Kasım'daki "süre aşılabilir" kuralının yerini aldı)*. Sınırın içinde anlam yoğunluğu öncelikli: önce boş ve tekrar eden cümleler çıkar, güçlü bir sahne en son. Güçlü sahneyi çıkarmak gerekiyorsa içerik sahibine sorulur.
 
+## 2b. Hemdem v2: konuk kartı ve metin *(24 Kasım 2026; v2 videolarda bu bölüm 2'nin yerine geçer, eski Sav, 70–80 kelime ve 50 sn kriterleri uygulanmaz; yargılamama, havada kalan yok, sesli okunabilirlik, ton ve revizyon kuralı geçerli kalır)*
+Şef kartı ve metni **birlikte** değerlendirir ve içerik sahibine birlikte tasvir eder.
+- **Kart tam ve kısa:** Kim, dert ve ilk cümle, kavram, görünüm, duruş ve ses, kırmızı çizgi notu var mı; kart kısa ve net mi?
+- **Konuk farklılığı:** Konuk öncekinden belirgin farklı mı (yaş, cinsiyet, meslek, giysi silüeti ve rengi, ses)? Danışmandan ve mavi koltuk/hardal duvardan ayrışıyor mu? Kadın saç ve el kuralları gözetilmiş mi?
+- **Kanca-soru + itiraf açılışı** *(26 Kasım)*: İlk cümle danışmanın kısa "sen" kanca-sorusu mu, konuğu bilmeden anlaşılıyor, bizi tanımayanı durduruyor, kapak yazısı olarak da tek başına çarpıcı mı? İkinci cümle konuğun çarpıcı itirafı mı? Kapanış kancayı aynen tekrar etmiyor mu? 🔴 Ağır konuysa (intihar, kendine zarar, istismar) seyrek mi (intihar açılışı ayda en fazla bir), danışmanın cevabı ve profesyonel destek yönlendirmesi videonun içinde mi? 🔴
+- **Kavram sona:** Kavramın adı ve kısa tanımı son üçte birde, kapanıştan hemen önce mi? Danışmanın ilk cümleleri terimi vermiyor, önce yansıtıp örnekle açıyor mu?
+- **Danışman tanı koymaz:** Tanı, tedavi, ilaç, öğüt, "sende şu var" yok mu; hissi ve kavramı açıklıyor mu? 🔴
+- **Etiket ve denge:** Her cümlede KONUK/DANIŞMAN etiketi, konuşmacı değişimleri ve duraklar var mı; konuk ~12–15, danışman ~35–40, kapanış ~4–5 sn dengesi kabaca tutuyor mu?
+- **Süre esnek:** Hedef 50–60 sn; aşım hata değil bildirimdir (kelime ÷ 2 + duraklar hesabı sunulur). İçerik sahibi aşımı kabul edebilir (V4: ~68 sn); Şef kendiliğinden kısaltmaya göndermez, güçlü sahneyi çıkarmaz.
+- **Konuk koltukta başlar:** Metinde giriş/oturma sahnesi yok.
+- **Doğrulama:** Doğrulayıcı v2 denetimini ✅ verdi mi? 🔴 Onay sırası: kart + metin (içerik sahibi) → doğrulama → ses/görsel.
+
 ### Revizyon kuralı (içerik sahibinin dersi, 12 Kasım)
 - Bir metni geri gönderirken **sadece sorunlu yeri** düzelttir; metni baştan yazdırma. İçerik sahibinin sevdiği sahneler ve cümleler korunur.
 - Revize metni sunarken **eskisiyle yan yana** göster: ne çıktı, ne girdi, ne değişti. Bir sahne ya da güçlü bir cümle çıktıysa bunu açıkça söyle.
@@ -64,6 +76,7 @@
 - **Ölü kare yok:** Kapanış hariç 1 sn'den uzun boş/öznesiz kare ya da 1.5 sn'den uzun altyazısız ve hareketsiz an yok mu? Kurgu tablosunda "Ölü kare" satırı var mı? *(16 Kasım; K1'de ~20. sn'deki boş parşömen sayfası)*
 - **Okunurluk:** Altyazı, kartuş ve resmin içindeki yazılar telefonda okunuyor mu, çerçevelerine sığıyor mu?
 - **Kör nokta:** Instagram'ın kör noktalarında (sağdaki beğeni/yorum/gönder sütunu, alttaki kullanıcı adı/açıklama, üst köşelerdeki simgeler) özne, yüz ya da yazı yok mu? Bordür telefonda dört kenardan görünüyor mu? Video Üretici'nin `--maske` karelerine ve kurgu tablosundaki "Kör nokta" satırına bakılır. *(17 Kasım; K1'de bordür kırpıldı, altyazı arayüzün altında kaldı)*
+- **v2 kapağı** *(26 Kasım)*: konuk portresi + büyük kanca yazısı; `kapak-kucuk.png`'de (1/3) yazı okunuyor, yüz kırpılmıyor, yazı önceki kapakla aynı bölgede mi? Kartuş ve anlam satırı yok. Aşağıdaki kartuş kriteri yalnız eski stiller (minyatür/crayon) için.
 - **Kapak ızgarada:** `kapak-yan-yana.png`'de kartuş 3:4 ızgara alanında (y ≈ 240–1680) tam okunuyor mu, öncekiyle aynı yükseklikte ve aynı biçimde mi (kelime/söz + italik anlam satırı)? *(17 Kasım; K4 kartuşu ızgarada kesildi, anlam satırı yoktu)*
 - **Stile uygunluk:** `film.js`'teki `style` `durum.md`'deki Stil ile aynı mı? Crayonda: yıkama kenarı nesneyi şeritle bölmüyor mu, ışık halka/ışın değil yıkama mı, beyaz mum çizgileri yıkamayla beliriyor mu, tarama okunurluğu bozmuyor mu? 🔴 *(19 Kasım)*
 - **Estetik (minyatür):** Hemdem Minyatür'e sadık mı (düz pigment, kalın kontur, üstübeç noktalar, kare kare varak)? Karmaşık, çocuksu ya da "düz vektör çizim" gibi duran kare var mı? Altın sarı boyaya dönmüş mü?

@@ -1,0 +1,202 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feDropShadow in="d" dx="5" dy="8" stdDeviation="5" flood-color="#2a1408" flood-opacity="0.38"/>
+  </filter>
+  <filter id="flat" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.08  0 0 0 0.55 -0.18"/>
+  </filter>
+  <radialGradient id="glow"><stop offset="0" stop-color="#FFE9A6" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A6" stop-opacity="0"/></radialGradient>
+</defs>
+
+<!-- duvar -->
+<rect width="1080" height="1300" fill="#D9A441" filter="url(#flat)"/>
+<!-- süpürgelik + zemin -->
+<rect y="1262" width="1080" height="46" fill="#5E2F17" filter="url(#flat)"/>
+<rect y="1300" width="1080" height="620" fill="#7B3F1E" filter="url(#flat)"/>
+<rect y="1300" width="1080" height="26" fill="#6A3418"/>
+<!-- halı -->
+<g filter="url(#paper)">
+  <ellipse cx="540" cy="1650" rx="520" ry="135" fill="#3F6E78"/>
+  <ellipse cx="540" cy="1650" rx="470" ry="110" fill="none" stroke="#EBD9B0" stroke-width="6" stroke-dasharray="22 14"/>
+</g>
+
+<!-- pencere -->
+<g filter="url(#paper)">
+  <rect x="630" y="210" width="360" height="440" fill="#F1E3C0"/>
+  <rect x="654" y="234" width="312" height="392" fill="#29476B"/>
+  <circle cx="850" cy="370" r="74" fill="#F0D98C"/>
+  <circle cx="500" cy="500" r="0" fill="none"/>
+  <rect x="654" y="424" width="312" height="22" fill="#F1E3C0"/>
+  <rect x="799" y="234" width="22" height="392" fill="#F1E3C0"/>
+  <rect x="610" y="650" width="400" height="28" fill="#E8D6A8"/>
+</g>
+
+<!-- çerçeve -->
+<g filter="url(#paper)">
+  <rect x="470" y="400" width="120" height="150" fill="#F1E3C0"/>
+  <rect x="484" y="414" width="92" height="122" fill="#4A7F94"/>
+  <circle cx="530" cy="470" r="26" fill="#C2603A"/>
+  <rect x="500" y="505" width="60" height="18" fill="#EBD9B0"/>
+</g>
+
+<!-- kitaplık -->
+<g filter="url(#paper)">
+  <rect x="30" y="280" width="410" height="1010" fill="#7A4423"/>
+  <rect x="52" y="302" width="366" height="570" fill="#4E2A14"/>
+  <rect x="44" y="490" width="382" height="18" fill="#8B5129"/>
+  <rect x="44" y="680" width="382" height="18" fill="#8B5129"/>
+  <rect x="44" y="866" width="382" height="22" fill="#8B5129"/>
+  <g id="books"></g>
+  <!-- küçük vazo -->
+  <path d="M356 680 q-22 -10 -16 -50 q2 -22 16 -30 q14 8 16 30 q6 40 -16 50z" fill="#EBD9B0"/>
+  <!-- dolap kapakları -->
+  <rect x="52" y="888" width="178" height="388" fill="#8B5129"/>
+  <rect x="240" y="888" width="178" height="388" fill="#8B5129"/>
+  <rect x="68" y="906" width="146" height="352" fill="#7A4423"/>
+  <rect x="256" y="906" width="146" height="352" fill="#7A4423"/>
+  <circle cx="200" cy="1080" r="9" fill="#EBD9B0"/>
+  <circle cx="270" cy="1080" r="9" fill="#EBD9B0"/>
+</g>
+
+<!-- vazoda bitki (raf üstü) -->
+<g filter="url(#paper)">
+  <path d="M150 280 q-6 -70 -50 -110 q50 10 60 70 q10 -60 60 -90 q-30 60 -30 130z" fill="#3E8E6B"/>
+  <path d="M100 280 h80 l-8 -40 h-64z" fill="#C46A3C"/>
+</g>
+
+<!-- ayakta lamba -->
+<circle cx="1010" cy="860" r="260" fill="url(#glow)"/>
+<g filter="url(#paper)">
+  <rect x="1004" y="900" width="14" height="760" fill="#5E2F17"/>
+  <ellipse cx="1011" cy="1665" rx="52" ry="12" fill="#5E2F17"/>
+  <path d="M950 900 L972 780 L1050 780 L1072 900z" fill="#F3DFA3"/>
+</g>
+
+<!-- yer bitkisi -->
+<g filter="url(#paper)">
+  <path d="M104 1440 q-60 -140 -40 -300 q40 90 50 170 q10 -150 60 -250 q10 140 -20 260 q50 -80 100 -90 q-40 100 -110 210z" fill="#3E8E6B"/>
+  <path d="M60 1450 h150 l-18 150 h-114z" fill="#C46A3C"/>
+</g>
+
+<!-- misafir koltuğu (boş) -->
+<g filter="url(#paper)">
+  <rect x="210" y="1140" width="240" height="420" rx="54" fill="#3B6E85"/>
+  <rect x="236" y="1166" width="188" height="330" rx="36" fill="#4A7F94"/>
+  <rect x="196" y="1450" width="268" height="130" rx="26" fill="#3B6E85"/>
+  <rect x="196" y="1450" width="268" height="60" rx="26" fill="#4A7F94"/>
+  <rect x="190" y="1330" width="44" height="250" rx="20" fill="#34627A"/>
+  <rect x="426" y="1330" width="44" height="250" rx="20" fill="#34627A"/>
+  <rect x="226" y="1580" width="22" height="66" fill="#5E2F17"/>
+  <rect x="412" y="1580" width="22" height="66" fill="#5E2F17"/>
+  <!-- koltukta küçük yastık -->
+  <rect x="270" y="1330" width="120" height="110" rx="20" fill="#EBD9B0" transform="rotate(-6 330 1385)"/>
+</g>
+
+<!-- yan masa: mendil kutusu + bardak -->
+<g filter="url(#paper)">
+  <ellipse cx="552" cy="1510" rx="66" ry="16" fill="#8B5129"/>
+  <rect x="544" y="1510" width="16" height="140" fill="#5E2F17"/>
+  <ellipse cx="552" cy="1655" rx="40" ry="10" fill="#5E2F17"/>
+  <rect x="510" y="1450" width="70" height="52" rx="8" fill="#EBD9B0"/>
+  <path d="M530 1450 q8 -34 20 -4 q4 -16 12 4z" fill="#FFF8E5"/>
+  <rect x="588" y="1456" width="34" height="46" rx="6" fill="#C2603A"/>
+  <path d="M598 1446 q-8 -18 2 -28 M612 1446 q-8 -18 2 -28" stroke="#F1E3C0" stroke-width="6" fill="none" stroke-linecap="round"/>
+</g>
+
+<!-- danışmanın koltuğu: arka -->
+<g filter="url(#paper)">
+  <rect x="650" y="1000" width="320" height="520" rx="60" fill="#B5532F"/>
+  <rect x="680" y="1030" width="260" height="450" rx="40" fill="#C2603A"/>
+</g>
+
+<!-- DANIŞMAN -->
+<g filter="url(#paper)">
+  <!-- kol arkası / gövde -->
+  <rect x="790" y="1068" width="40" height="52" fill="#D9A07A"/>
+  <path d="M728 1125 q82 -28 164 0 l18 262 h-200z" fill="#4A7F94"/>
+  <!-- hırka panelleri -->
+  <path d="M728 1125 q24 -10 50 -14 l22 276 h-60z" fill="#EBD9B0"/>
+  <path d="M892 1125 q-24 -10 -50 -14 l-22 276 h60z" fill="#EBD9B0"/>
+  <!-- etek -->
+  <path d="M706 1380 h208 l40 190 h-288z" fill="#2F4F6B"/>
+  <!-- kollar -->
+  <path d="M745 1140 L714 1322 L776 1396" stroke="#EBD9B0" stroke-width="46" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M875 1140 L906 1322 L844 1396" stroke="#EBD9B0" stroke-width="46" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- not defteri -->
+  <rect x="750" y="1380" width="120" height="86" rx="6" fill="#F5EBD0" transform="rotate(-4 810 1420)"/>
+  <path d="M762 1400 h96 M762 1420 h96 M762 1440 h70" stroke="#C9B98E" stroke-width="4" transform="rotate(-4 810 1420)"/>
+  <circle cx="780" cy="1396" r="22" fill="#E8B48C"/>
+  <circle cx="842" cy="1396" r="22" fill="#E8B48C"/>
+  <!-- saç arkası + topuz -->
+  <circle cx="810" cy="900" r="42" fill="#3A2418"/>
+  <circle cx="810" cy="1012" r="70" fill="#3A2418"/>
+  <!-- yüz -->
+  <circle cx="810" cy="1024" r="58" fill="#E8B48C"/>
+  <!-- kâkül -->
+  <path d="M742 1010 q10 -66 68 -66 q58 0 68 66 q-40 -34 -68 -30 q-34 4 -68 30z" fill="#3A2418"/>
+  <!-- gözlük -->
+  <circle cx="787" cy="1034" r="19" fill="none" stroke="#5A3A22" stroke-width="5"/>
+  <circle cx="833" cy="1034" r="19" fill="none" stroke="#5A3A22" stroke-width="5"/>
+  <path d="M806 1033 h8" stroke="#5A3A22" stroke-width="5"/>
+  <ellipse cx="787" cy="1036" rx="5" ry="6" fill="#2B1A12"/>
+  <ellipse cx="833" cy="1036" rx="5" ry="6" fill="#2B1A12"/>
+  <path d="M794 1064 q16 14 32 0" stroke="#A8453A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="768" cy="1058" r="9" fill="#E07A6A" opacity=".45"/>
+  <circle cx="852" cy="1058" r="9" fill="#E07A6A" opacity=".45"/>
+</g>
+
+<!-- koltuk önü + kolçaklar -->
+<g filter="url(#paper)">
+  <rect x="650" y="1552" width="320" height="76" rx="22" fill="#A34A2A"/>
+  <rect x="726" y="1520" width="44" height="166" fill="#2B2320"/>
+  <rect x="796" y="1520" width="44" height="166" fill="#2B2320"/>
+  <path d="M681 1500 h258 l15 70 h-288z" fill="#2F4F6B"/>
+  <path d="M726 1686 h-40 q-26 6 -14 26 h84 v-26z" fill="#3A2418"/>
+  <path d="M796 1686 h-40 q-26 6 -14 26 h84 v-26z" fill="#3A2418"/>
+  <rect x="624" y="1370" width="62" height="230" rx="26" fill="#B5532F"/>
+  <rect x="938" y="1370" width="62" height="230" rx="26" fill="#B5532F"/>
+  <rect x="650" y="1600" width="24" height="70" fill="#5E2F17"/>
+  <rect x="946" y="1600" width="24" height="70" fill="#5E2F17"/>
+</g>
+
+<!-- kâğıt dokusu -->
+<rect width="1080" height="1920" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+
+<script>
+// kitaplık kitapları
+(function(){
+  var s=7, r=function(){ s=(s*9301+49297)%233280; return s/233280; };
+  var cols=['#3B6E85','#C2603A','#EBD9B0','#4A7F94','#B5532F','#3E8E6B','#F1E3C0','#2F4F6B','#D9A441'];
+  var rows=[[490,170],[680,160],[866,170]];
+  var g=document.getElementById('books'), ns='http://www.w3.org/2000/svg';
+  rows.forEach(function(row){
+    var x=58, base=row[0], h=row[1];
+    while(x<406){
+      var w=22+Math.floor(r()*24), hh=h*0.6+r()*h*0.34;
+      if(x+w>412) break;
+      var e=document.createElementNS(ns,'rect');
+      e.setAttribute('x',x); e.setAttribute('y',base-hh); e.setAttribute('width',w); e.setAttribute('height',hh);
+      e.setAttribute('fill',cols[Math.floor(r()*cols.length)]);
+      g.appendChild(e);
+      var l=document.createElementNS(ns,'rect');
+      l.setAttribute('x',x+4); l.setAttribute('y',base-hh+14); l.setAttribute('width',w-8); l.setAttribute('height',5);
+      l.setAttribute('fill','#F5EBD0'); l.setAttribute('opacity','.6'); g.appendChild(l);
+      x+=w+2;
+    }
+  });
+})();
+</script>
+</svg>
+</body></html>

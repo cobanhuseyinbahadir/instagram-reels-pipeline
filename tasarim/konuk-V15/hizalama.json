@@ -1,0 +1,171 @@
+{
+ "not": "SENTETIK zamanlar: V15 konuk önizleme çizimi, gerçek ses değil",
+ "toplamSure": 15,
+ "cumleler": [
+  {
+   "no": 1,
+   "konusmaci": "danisman",
+   "metin": "Sen de üzülmene rağmen şakaya gülüyor musun?",
+   "bas": 0.3,
+   "son": 3,
+   "kelimeler": [
+    {
+     "k": "Sen",
+     "bas": 0.3,
+     "son": 0.64,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "de",
+     "bas": 0.69,
+     "son": 1.02,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "üzülmene",
+     "bas": 1.07,
+     "son": 1.41,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "rağmen",
+     "bas": 1.46,
+     "son": 1.79,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "şakaya",
+     "bas": 1.84,
+     "son": 2.18,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "gülüyor",
+     "bas": 2.23,
+     "son": 2.56,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "musun?",
+     "bas": 2.61,
+     "son": 2.95,
+     "konusmaci": "danisman"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "konusmaci": "konuk",
+   "metin": "Herkes güldü, ben de güldüm; en çok da ona bozuldum.",
+   "bas": 3.6,
+   "son": 7,
+   "kelimeler": [
+    {
+     "k": "Herkes",
+     "bas": 3.6,
+     "son": 3.89,
+     "konusmaci": "konuk"
+    },
+    {
+     "k": "güldü,",
+     "bas": 3.94,
+     "son": 4.23,
+     "konusmaci": "konuk"
+    },
+    {
+     "k": "ben",
+     "bas": 4.28,
+     "son": 4.57,
+     "konusmaci": "konuk"
+    },
+    {
+     "k": "de",
+     "bas": 4.62,
+     "son": 4.91,
+     "konusmaci": "konuk"
+    },
+    {
+     "k": "güldüm;",
+     "bas": 4.96,
+     "son": 5.25,
+     "konusmaci": "konuk"
+    },
+    {
+     "k": "en",
+     "bas": 5.3,
+     "son": 5.59,
+     "konusmaci": "konuk"
+    },
+    {
+     "k": "çok",
+     "bas": 5.64,
+     "son": 5.93,
+     "konusmaci": "konuk"
+    },
+    {
+     "k": "da",
+     "bas": 5.98,
+     "son": 6.27,
+     "konusmaci": "konuk"
+    },
+    {
+     "k": "ona",
+     "bas": 6.32,
+     "son": 6.61,
+     "konusmaci": "konuk"
+    },
+    {
+     "k": "bozuldum.",
+     "bas": 6.66,
+     "son": 6.95,
+     "konusmaci": "konuk"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "konusmaci": "danisman",
+   "metin": "Neye bozuldun? Anlat bana biraz daha.",
+   "bas": 9.5,
+   "son": 12.5,
+   "kelimeler": [
+    {
+     "k": "Neye",
+     "bas": 9.5,
+     "son": 9.95,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "bozuldun?",
+     "bas": 10,
+     "son": 10.45,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "Anlat",
+     "bas": 10.5,
+     "son": 10.95,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "bana",
+     "bas": 11,
+     "son": 11.45,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "biraz",
+     "bas": 11.5,
+     "son": 11.95,
+     "konusmaci": "danisman"
+    },
+    {
+     "k": "daha.",
+     "bas": 12,
+     "son": 12.45,
+     "konusmaci": "danisman"
+    }
+   ]
+  }
+ ]
+}
