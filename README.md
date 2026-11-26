@@ -1,10 +1,10 @@
 <div align="center">
 
-# Hemdem
+# instagram-reels-pipeline
 
 **Psikoloji ve felsefeyi Türkçe, sıcak ve kısa reels'lere dönüştüren, bir yapay zekâ ekibiyle çalışan üretim sistemi**
 
-*Hemdem* (Osmanlıca): sırdaş, can yoldaşı; kelime anlamıyla "aynı nefesi paylaşan".
+Sistemin ilk ve örnek markası **Hemdem**'dir. *Hemdem* (Osmanlıca): sırdaş, can yoldaşı; kelime anlamıyla "aynı nefesi paylaşan".
 
 > *"Bunu yaşayan tek kişi sen değilsin."*
 
@@ -16,7 +16,7 @@
 
 ## Bu nedir?
 
-Hemdem, Türkçe Instagram reels'lerini **baştan sona** üreten bir sistemdir: konuyu bulur, metni yazar, doğrular, iki ya da tek sesle seslendirir, müziği seçer ya da besteler, sahneleri kurgular ve videoyu **kodla çizer**. Hiçbir adım bir video düzenleyicide yapılmaz.
+**instagram-reels-pipeline**, Türkçe Instagram reels'lerini **baştan sona** üreten bir sistemdir: konuyu bulur, metni yazar, doğrular, iki ya da tek sesle seslendirir, müziği seçer ya da besteler, sahneleri kurgular ve videoyu **kodla çizer**. Hiçbir adım bir video düzenleyicide yapılmaz.
 
 Sistem, [Claude Code](https://claude.com/claude-code) üzerinde çalışan **bir Şef ve yedi uzman agent**'tan oluşur. Her agent tek bir işi yapar; bir sonraki adıma ancak içerik sahibi onay verince geçilir. İçerik sahibi yalnızca Şef'le konuşur.
 
@@ -282,7 +282,7 @@ window.FILM = {
 ## Klasör yapısı
 
 ```
-Hemdem/
+instagram-reels-pipeline/
 ├── CLAUDE.md               proje talimatı (ana oturum her zaman Şef'tir)
 ├── MARKA.md                marka rehberi
 ├── sef-kriterleri.md       değerlendirme kriterleri
@@ -305,8 +305,8 @@ Hemdem/
 Gerekenler: [Claude Code](https://claude.com/claude-code), Node.js 20+, Google Chrome (ya da Edge), ffmpeg, bir ElevenLabs hesabı (seslendirme ve müzik için).
 
 ```bash
-git clone https://github.com/cobanhuseyinbahadir/Hemdem.git
-cd Hemdem/motor
+git clone https://github.com/cobanhuseyinbahadir/instagram-reels-pipeline.git
+cd instagram-reels-pipeline/motor
 npm install
 ```
 
