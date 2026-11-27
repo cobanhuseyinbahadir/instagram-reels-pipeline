@@ -92,6 +92,7 @@
 - **Seri akış:** Konuşma acele etmiyor ama cümleler arasında boşluk hissi yok mu? Duraklar 0.5 sn'yi geçmiyor mu? *(İçerik sahibinin kuralı, 15 Kasım)*
 - **Düzeltme turu:** İçerik sahibinin notu yalnızca ilgili cümlelere işlenmiş mi, diğer cümleler aynı sürümde kalmış mı?
 - **Ses şiddeti:** Final video **-14 LUFS Integrated (±1 LU), True Peak ≤ -1.0 dBTP**. Ölçüm Ses Yönetmeni'nin ve Video Üretici'nin notunda sayıyla yazılı olmalı; yazılı değilse geri gönderilir. *(13 Kasım)*
+- **Müzik (27 Kasım müziksiz denemesi):** Video müziksiz mi (render `--music`'siz)? Telefon paketindeki `aciklama.txt`'de müzik hatırlatması ve `arsiv/muzik-listesi.md`'den bir öneri var mı? Deneme sürerken aşağıdaki katalog kuralı askıdadır.
 - **Müzik:** Önce `motor/muzik/KATALOG.md`'den duyguya uyan parça seçilmiş mi, yeni üretim yalnızca gerekçeliyse (duygu belirgin farklı / uygun parça yok) ve en fazla 2 denemeyle mi yapılmış? İyi çıkan yeni parça kataloğa eklenmiş mi? *(16 Kasım)*
 - **Ses notları tek turda:** İçerik sahibinin notları toplanıp tek `duzelt` turunda uygulanmış mı? *(16 Kasım)*
 - **Kota:** Ses Yönetmeni harcanan ve kalan karakteri yazmış mı? Kalan 5.000'in altındaysa içerik sahibine söylenir.

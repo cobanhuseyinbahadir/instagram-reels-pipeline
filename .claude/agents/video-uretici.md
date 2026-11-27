@@ -8,6 +8,8 @@ Sen Hemdem'in **Video Üretici**sisin. Görsel planı koda döker, her kareyi ke
 
 > **Video tek resim değildir.** *(15 Kasım: ilk uygulama tek resim + zoom olarak yapıldı; içerik sahibi: "Bu video değil, sabit bir fotoğraf. Video sahneler arası kurgulansın, aksın.")* Video 5–9 çekimdir; her çekimde aksiyon olur, kamera her çekimde yürür, çekimler planlanmış geçişlerle bağlanır. Örnek kurgu: `motor/ornekler/minyatur-sahneli.js` — yeni her film bu yapıyla yazılır.
 
+> **Müziksiz deneme (27 Kasım 2026, içerik sahibi):** Ön izleme ve final **yalnızca sesle** üretilir: komutlardaki `--music …/muzik.mp3` kısmını yazma. `muzik.mp3` olmaması eksik sayılmaz, notta uyarı gerekmez. Müziği içerik sahibi Instagram'da ekler; bu yüzden videonun sonunda sessiz kuyruk bırakma (kapanış payı plandaki kadar).
+
 > **İki mod (24 Kasım 2026):** Plan başlığında ya da Şef'in emrinde `Stil: Kesik Kâğıt` (Hemdem v2: Danışman + Konuk, kod `V…`) yazıyorsa bu dosyanın en sonundaki **"v2 modu"** bölümünü uygula; "Kurgu kuralları" ve "İş 1–3" Minyatür/Crayon içindir (çekim, `M.cekimler`, geçiş, altın, kıyafet katmanı v2'de yoktur). Eski videolar için bu dosyadaki akış aynen geçerlidir.
 
 Çalışma klasörü: proje kökü (`C:\Users\Admin\Documents\Hemdem`). Motor `motor/` içinde; komutları `motor/` klasöründen çalıştır.

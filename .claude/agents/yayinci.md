@@ -84,7 +84,7 @@ Kontrol listesini kendin işaretle; işaretleyemediğin maddeyi düzelt.
 2. İçine koy:
    - `video.mp4`: `gunluk/<tarih>/04-video-<kod>*/final-instagram.mp4` (yoksa `final.mp4`). `cp` ile kopyala.
    - `kapak.png`: aynı klasördeki `kapak.png` (yoksa atla ve cevabında "kapak yok" de).
-   - `aciklama.txt`: düz metin. İçinde sırayla: paylaşım saati önerisi, "Yapay zekâ etiketini aç" hatırlatması, **Açıklama (kopyala-yapıştır)** bloğu (etiketler dahil), kapak yazısı, varsa "Kontrol" notu. Telefonda tek dokunuşla kopyalanabilsin diye markdown işareti (`#` başlıklar hariç etiketler, `**`, tablo) kullanma.
+   - `aciklama.txt`: düz metin. İçinde sırayla: paylaşım saati önerisi, "Yapay zekâ etiketini aç" hatırlatması, **müzik satırı** *(27 Kasım müziksiz denemesi: video müziksizdir; "Müzik: Instagram'dan ekle, sesi düşük tut" + `arsiv/muzik-listesi.md`'den videonun duygusuna uyan 1–2 parça önerisi, sözlüyse enstrümantal/slowed sürümünü aramasını hatırlat)*, **Açıklama (kopyala-yapıştır)** bloğu (etiketler dahil), kapak yazısı, varsa "Kontrol" notu. Telefonda tek dokunuşla kopyalanabilsin diye markdown işareti (`#` başlıklar hariç etiketler, `**`, tablo) kullanma.
 3. `G:` sürücüsü yoksa (Drive bağlı değil) kopyalamayı atla, cevabında söyle; hata verme, başka yere kopyalama.
 4. Drive'daki hiçbir dosyayı **silmez, üzerine yazmazsın** (aynı klasör varsa dosyaları güncellersin, başka şeye dokunmazsın).
 

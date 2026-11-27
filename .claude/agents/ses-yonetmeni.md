@@ -184,6 +184,8 @@ Cevabında: neyin değiştiği (eski → yeni etiket, sürüm), yeni toplam sür
 
 ## İş 4: Müzik (`muzik`)
 
+> **27 Kasım 2026 — müziksiz deneme (içerik sahibi):** Bu iş **çalıştırılmaz**; `muzik.mp3` üretilmez ve katalogdan kopyalanmaz. Müziği içerik sahibi paylaşırken Instagram'da kendisi ekler. Şef açıkça "müzik ekle" demedikçe aşağıdaki adımlar askıdadır.
+
 Ses onaylandıktan sonra, final videodan önce çalışır. Hemdem müziği **solo ud taksimi**dir (içerik sahibinin seçimi, 15 Kasım). **Önce kütüphane, yeni üretim en son çare** *(16 Kasım, içerik sahibi: "Sürekli denemek zorunda değiliz. Konu çok farklı değilse eskisini kullanabilirsin." Z1'de 6 müzik denemesi ≈3.400 ElevenLabs kredisi harcadı)*.
 
 > **26 Kasım 2026 kararı (içerik sahibi):** Müzik "soft ama **uyutmayan**" olmalı; ud ya da piyanoya bağlı değiliz. Önce `KATALOG.md` → "Telifsiz kütüphane" bölümü (Pixabay, içerik sahibinin seçtiği parçalar) bakılır. **Aynı parça art arda iki videoda kullanılmaz** (katalogda "kullanıldığı videolar"a bak; son iki videodakini seçme). `ud-sicak-ninni-53s` bayıcı bulundu: yalnızca konu özellikle ninni gerektiriyorsa. Yeni üretimde tarif "very slow, sparse, long pauses, lullaby" değil, "gentle but moving, medium-slow, light pulse, melodic, quietly hopeful" yönünde olur. Telifsiz parça seçilince `muzik.mp3` olarak kopyala; yüksek parçalar (The_Mountain -10 LUFS gibi) için Video Üretici'ye `--music-db` ile kısmayı not et.
