@@ -52,6 +52,7 @@
 //
 // NETLİK FİLTRESİ (isteğe bağlı, 26 Kasım 2026; yalnızca yönergede varsa çalışır, yoksa çıktı eskisiyle aynıdır):
 //   "netlik": { "konuk": "konusma" }   // konuşmacı -> hazır ayar adı (aşağıda NETLIK) ya da doğrudan ffmpeg -af zinciri
+//   AYAR (isteğe bağlı, 30 Kasım 2026): cümlede "ayar": { "stability": 0.75, "similarity": 0.85, "style": 0, "speakerBoost": true } ses ayarlarını o cümle için geçersiz kılar; yoksa istek eskisiyle aynıdır (mevcut cümleler yeniden üretilmez).
 //   KAZANÇ (isteğe bağlı, 26 Kasım 2026): cümlede "kazanc": -1.5 (dB) loudnorm'dan SONRA yalnızca o cümlenin zaman aralığında seviyeyi ayarlar (loudnorm dinamik kipte cümle seviyelerini eşitlediği için önce uygulanamaz); yeniden üretim yok, kredi yok. Yönergede yoksa çıktı eskisiyle aynıdır.
 //   Filtre, API'ye gitmeden cümle dosyasına (mp3) kırpmadan önce uygulanır; kredi harcamaz, zamanlar değişmez.
 //   Ayar yönergede değişince birleştirme yenilenir (cümleler yeniden üretilmez). Cümlede "netlik": false filtreyi o cümle için kapatır.
@@ -94,7 +95,8 @@ const istek = (c) => ({
   ...(IKI ? { voice_id: sesId(c) } : {}),   // yalnızca kayıtta; API gövdesine gitmez (aşağıda ayrılır)
   text: `${c.etiket ? c.etiket.trim() + ' ' : ''}${(c.soyle || c.metin).trim()}`,
   model_id: c.model || Y.model || 'eleven_v4',
-  voice_settings: { stability: c.stability ?? Y.stability ?? 0.5, similarity_boost: Y.similarity ?? 0.75,
+  voice_settings: { stability: c.ayar?.stability ?? c.stability ?? Y.stability ?? 0.5, similarity_boost: c.ayar?.similarity ?? Y.similarity ?? 0.75,
+    ...(c.ayar?.style != null ? { style: c.ayar.style } : {}), ...(c.ayar?.speakerBoost != null ? { use_speaker_boost: c.ayar.speakerBoost } : {}),
     ...((c.hiz ?? Y.hiz) ? { speed: c.hiz ?? Y.hiz } : {}) },
 });
 const surumler = (no) => fs.readdirSync(CDIR).map((f) => f.match(new RegExp(`^c${pad(no)}-v(\\d+)\\.json$`))).filter(Boolean).map((m) => +m[1]).sort((a, b) => a - b);

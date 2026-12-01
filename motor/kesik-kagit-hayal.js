@@ -1,5 +1,5 @@
 // Hemdem v2 — Kesik Kâğıt: HAYAL BULUTU ve mini sahne kütüphanesi. (24 Kasım 2026)
-// film.js: hayal: [{ t0, t1, kim: 'konuk'|'danisman', sahne: 'tatil'|'tartisma'|'terfi'|'pazartesi'|'yeniev'|'taksit'|'telefon'|'siralar'|'yollar'|'cay'|'dertler'|'yanyana'|'yemek'|'yuzler'|'arkakoltuk'|'vida'|'raflar' }]
+// film.js: hayal: [{ t0, t1, kim: 'konuk'|'danisman', sahne: 'tatil'|'tartisma'|'terfi'|'pazartesi'|'yeniev'|'taksit'|'telefon'|'siralar'|'yollar'|'cay'|'dertler'|'yanyana'|'yemek'|'yuzler'|'arkakoltuk'|'vida'|'raflar'|'mesaj'|'mesajSessiz'|'gece' }]
 // Bulut dünya koordinatında (kamerayla birlikte) çizilir: konuşanın yüzünü kapatmayan boş tarafta (geniş planda iki karakterin arasında/üstünde).
 // Bitişik girdiler (aralık < .3 sn, aynı kişi) tek bulutta sahne değişimi olur.
 // HAYAL PALETİ: bulut içi renkler odanın doygun hardal/terracotta paletinden bilerek ayrı; hepsi HP'den gelir (soluk, pastel, lavanta-krem, buğulu).
@@ -424,6 +424,50 @@
       const k = ((t * .22 + i * .2) % 1), x = -30 + i * 15 + Math.sin(t * .8 + i * 2) * 2.5;
       C(g, x, 24 - k * 46, 1 + (i % 2) * .5, 'rgba(184,179,204,' + (.55 * Math.sin(k * Math.PI) * dp) + ')', false);
     }
+  };
+
+  // mesaj (27 Kasım, V26): tek balonlu telefon; balonda "tamam", altında üç nokta sırayla yanar (yazıyor...). Nesneler: telefon, balon, 3 nokta.
+  const mesajCiz = (g, e, t, nokta) => {
+    R(g, -52, -42, 104, 84, 0, HP.zemin, false);
+    const p = pop(e, 0);
+    g.save(); g.translate(0, 2); g.scale(p, p);
+    R(g, -19, -37, 38, 74, 6, HP.murekkep);
+    R(g, -16, -33, 32, 66, 3.5, HP.beyaz, false);
+    R(g, -5, -35, 10, 1.6, .8, HP.gri, false);
+    const bp = pop(e, .25);
+    g.save(); g.translate(-13.5, -6); g.scale(bp, bp);
+    R(g, 0, -13, 27, 15, 5, HP.lila);
+    P(g, [[2, 1], [0, 5.5], [7, 1.5]], HP.lila, false);
+    g.fillStyle = '#463F66'; g.font = 'bold 6.2px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('tamam', 13.5, -5.4);
+    g.restore();
+    for (let i = 0; i < (nokta ? 3 : 0); i++) {
+      const ph = (e - .9) * 1.5 - i * .22, on = e > .9 ? Math.max(0, Math.sin(ph * Math.PI * 2)) : 0;
+      C(g, -5 + i * 5, 18, 1.5, 'rgba(126,118,153,' + (.3 + .6 * on) + ')', false);
+    }
+    g.restore();
+  };
+
+  S.mesaj = (g, e, t) => mesajCiz(g, e, t, true);
+  S.mesajSessiz = (g, e, t) => mesajCiz(g, e, t, false);   // aynı telefon ve balon, nokta yok (V26 kapanış: halka)
+
+  // gece (27 Kasım, V26): yuvarlak pencere, içinde hilal ay yukarı kayar; 3 açık krem yıldız teker teker solar. Nesneler: 1 pencere, 1 ay, 3 yıldız.
+  S.gece = (g, e, t) => {
+    R(g, -52, -42, 104, 84, 0, '#C9C3E6', false);
+    const p = pop(e, 0), kr = '#FFF6DE';
+    g.save(); g.scale(p, p);
+    C(g, 0, 0, 33, HP.toprak);
+    C(g, 0, 0, 29.5, '#8F8BC4', false);
+    g.save(); g.beginPath(); g.arc(0, 0, 29.5, 0, Math.PI * 2); g.clip();
+    const k = clamp(e / 2.6), ay = lerp(10, -10, ease(k));
+    C(g, -6, ay, 11, kr, false);
+    C(g, -1.5, ay - 2.5, 9.6, '#8F8BC4', false);
+    [[14, -14, .3], [-18, -8, .6], [16, 10, .9]].forEach(([x, y, d], i) => {
+      const a = pop(e, d - .25) * (1 - ease((e - (1.6 + i * .5)) / .5));
+      g.save(); g.globalAlpha *= clamp(a); star(g, x, y, 3.4, kr, 0, false); g.restore();
+    });
+    g.restore();
+    g.restore();
   };
 
   KK.hayalSahneler = S;

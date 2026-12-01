@@ -120,20 +120,22 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
   // yüz şekilleri (yerel koordinat: kafa merkezi 0,0). el(attr) = yüz silüeti elemanı; gx/gy = göz x/y; my = ağız y;
   // ear = kulak merkezi; ck = yanak allığı; fw = alın hizasında (y≈-20) yarı genişlik; ty = tepe y (saç stilleri buna göre oturur)
   const YUZ = {
-    'yuvarlak': { el: (a) => `<circle cx="0" cy="0" r="58" ${a}/>`, gx: 20, gy: 10, my: 46, ear: [58, 10], ck: [38, 32], fw: 54, ty: -58 },
-    'oval-uzun': { el: (a) => `<ellipse cx="0" cy="5" rx="51" ry="65" ${a}/>`, gx: 18, gy: 10, my: 53, ear: [51, 11], ck: [34, 38], fw: 47, ty: -60 },
-    'kare-cene': { el: (a) => `<path d="M-58 -6 C-58 -44 -34 -58 0 -58 C34 -58 58 -44 58 -6 L58 34 Q58 62 30 62 L-30 62 Q-58 62 -58 34z" ${a}/>`, gx: 21, gy: 9, my: 47, ear: [58, 12], ck: [41, 30], fw: 57, ty: -58 },
-    'ucgen-cene': { el: (a) => `<path d="M-58 -8 C-58 -44 -34 -58 0 -58 C34 -58 58 -44 58 -8 C58 20 34 52 12 64 Q0 68 -12 64 C-34 52 -58 20 -58 -8z" ${a}/>`, gx: 21, gy: 8, my: 46, ear: [58, 6], ck: [40, 27], fw: 55, ty: -58 },
-    'genis-yanak': { el: (a) => `<ellipse cx="0" cy="4" rx="65" ry="55" ${a}/>`, gx: 24, gy: 8, my: 44, ear: [65, 10], ck: [46, 29], fw: 59, ty: -52 },
+    'yuvarlak': { el: (a) => `<circle cx="0" cy="0" r="58" ${a}/>`, gx: 20, gy: 10, my: 46, ear: [58, 10], ck: [38, 32], fw: 54, ty: -58, cy: 58 },
+    'oval-uzun': { el: (a) => `<ellipse cx="0" cy="5" rx="51" ry="65" ${a}/>`, gx: 18, gy: 10, my: 53, ear: [51, 11], ck: [34, 38], fw: 47, ty: -60, cy: 70 },
+    'kare-cene': { el: (a) => `<path d="M-58 -6 C-58 -44 -34 -58 0 -58 C34 -58 58 -44 58 -6 L58 34 Q58 62 30 62 L-30 62 Q-58 62 -58 34z" ${a}/>`, gx: 21, gy: 9, my: 47, ear: [58, 12], ck: [41, 30], fw: 57, ty: -58, cy: 62 },
+    'ucgen-cene': { el: (a) => `<path d="M-58 -8 C-58 -44 -34 -58 0 -58 C34 -58 58 -44 58 -8 C58 20 34 52 12 64 Q0 68 -12 64 C-34 52 -58 20 -58 -8z" ${a}/>`, gx: 21, gy: 8, my: 46, ear: [58, 6], ck: [40, 27], fw: 55, ty: -58, cy: 66 },
+    'genis-yanak': { el: (a) => `<ellipse cx="0" cy="4" rx="65" ry="55" ${a}/>`, gx: 24, gy: 8, my: 44, ear: [65, 10], ck: [46, 29], fw: 59, ty: -52, cy: 59 },
   };
   // Parametreler (film.konuk):
   //  cinsiyet: 'erkek'|'kadin'   ten: 'acik'|'bugday'|'esmer'|'koyu' ya da #hex
   //  yuz: 'yuvarlak' (varsayılan, eski kafa) | 'oval-uzun' | 'kare-cene' | 'ucgen-cene' | 'genis-yanak'   (kafa/çene silüeti; göz, kaş, ağız, kulak şekle göre yerleşir)
-  //  sac: { stil: 'kisa'|'kisa-dagin'|'kisa-kivircik'|'kisa-yan-kisa'|'yandan-ayrik'|'arkaya-tarali'|'kare'|'uzun'|'kivircik'|'topuz'|'kel', renk }   (kadın varsayılan: 'uzun' açık saç; başörtüsü yok)
+  //  sac: { stil: 'kisa'|'kisa-dagin'|'kisa-duzgun-dagin'|'kisa-kivircik'|'kisa-yan-kisa'|'yandan-ayrik'|'arkaya-tarali'|'kare'|'uzun'|'kivircik'|'topuz'|'kel', renk }   (kadın varsayılan: 'uzun' açık saç; başörtüsü yok)
   //  ust: { tur: 'tisort'|'kazak'|'kapusonlu'|'bomber'|'gomlek'|'bluz'|'elbise'|'tulum', renk, ic (bomber altı / tulum altındaki tişört), kol: 'uzun'|'kisa', dugme (tulum askı düğmesi) }
+  //  30 Kasım: ust.desen 'kareli' + ust.desenRenk (isteğe bağlı; ekose, renk = zemin, desenRenk = bantlar; yalnız gömlek/tişört gibi düz gövdelerde denendi)
   //  yüz kılı: aksesuar 'biyik' | 'sakal-kisa' (renk: kilRenk, varsayılan saç rengi)
   //  alt: { tur: 'pantolon'|'etek', renk, corap, bacak: 'ayri'|'eski' }  (erkekte pantolon = iki ayrı bacak; kadın pantolonu için bacak:'ayri' isteğe bağlı)
 //  bacakSallan: true (sağ baldır hafifçe sallanır; yalnızca ayrı bacakta)   ayakkabi: renk   corapAlt: renk (isteğe bağlı; bacağın alt ucunu boyar, ayakkabi ile birlikte çorap görünümü)
+  //  28 Kasım (hepsi isteğe bağlı): sac.stil 'geri-dalgali', sac.beyaz 'sakak'|'yaygin', yasCizgi 'hafif'|'orta'|'belirgin', burun, kas 'kalin'|'ince-kavis'|'yay'|'dusuk-dis' (+kasRenk), aksesuar 'sakal-dolgun'|'keci'|'biyik-kalin', gozlukTur 'yarim'|'oval'|'ince'|'kalin-kare'|'ince-kare' (+gozlukRenk), alt.kesim 'duz'|'dar'|'bol'|'klasik' (yeni pantolon; verilmezse eski)
   //  aksesuar: ['kulaklik-boyun','kulaklik-kulak','telefon-diz','okul-cantasi-yer','gozluk','kupe','atki']   (atki rengi: atkiRenk)
   //  poz: 'rahat' | 'one-egik' (öne eğik, dirsekler dizde) | 'cokuk' | 'cepte' (çökük + eller ön cepte, kollar gövdeye yakın, el çizilmez)   kas: 'duz'|'kaygili'   agiz: 'duz'|'dusuk'|'gulumse' (dinlenme ağzı)
   function konukNormalize(k = {}) {
@@ -143,13 +145,14 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     const ust = Object.assign({ tur: 'tisort', renk: kadin ? 'yesil' : 'koyu-yesil', kol: 'uzun', ic: 'tisort-beyaz' }, k.ust || {});
     const alt = Object.assign({ tur: kadin ? 'pantolon' : 'pantolon', renk: 'lacivert' }, k.alt || {});
     if (ust.tur === 'tulum') { alt.tur = 'pantolon'; alt.renk = ust.renk; alt.bacak = 'ayri'; }   // tulum: bacaklar tulum renginde, iki ayrı bacak
+    if (alt.kesim && !['duz', 'dar', 'bol', 'klasik'].includes(alt.kesim)) throw new Error(`kesik-kagit: bilinmeyen alt.kesim '${alt.kesim}' (duz, dar, bol, klasik)`);
     const yuz = k.yuz || 'yuvarlak';
     if (!YUZ[yuz]) throw new Error(`kesik-kagit: bilinmeyen yuz '${yuz}' (${Object.keys(YUZ).join(', ')})`);
     const sacRenk = col(sac.renk);
     return {
       ad: k.ad || 'Konuk', kadin, ten, tenGolge: shade(ten, .82), yuz, F: YUZ[yuz], kilRenk: col(k.kilRenk, sac.stil === 'kel' ? '#3B2416' : sacRenk),
-      sac: { stil: sac.stil, renk: sacRenk }, ust: { tur: ust.tur, renk: col(ust.renk), kol: ust.kol, ic: col(ust.ic), dugme: col(ust.dugme, '#B87333') },
-      alt: { tur: alt.tur, renk: col(alt.renk), corap: col(alt.corap, shade(col(alt.renk), .9)), ayri: alt.bacak ? alt.bacak === 'ayri' : (!kadin && alt.tur === 'pantolon') }, bacakSallan: !!k.bacakSallan, ayakkabi: col(k.ayakkabi, '#E8DCC0'), corapAlt: k.corapAlt ? col(k.corapAlt) : null,
+      sac: { stil: sac.stil, renk: sacRenk, beyaz: sac.beyaz || null, beyazRenk: col(sac.beyazRenk, '#ECE9E2') }, yasCizgi: ({ hafif: 1, orta: 2, belirgin: 3 })[k.yasCizgi] || (typeof k.yasCizgi === 'number' ? k.yasCizgi : 0), burun: k.burun || 'yok', kasRenk: col(k.kasRenk, '#2B1A12'), gozlukRenk: col(k.gozlukRenk, '#3A2A20'), ust: { tur: ust.tur, renk: col(ust.renk), desen: ust.desen || null, desenRenk: col(ust.desenRenk, '#1E1612'), kol: ust.kol, ic: col(ust.ic), dugme: col(ust.dugme, '#B87333') },
+      alt: { tur: alt.tur, renk: col(alt.renk), corap: col(alt.corap, shade(col(alt.renk), .9)), kesim: alt.kesim || null, ayri: alt.bacak ? alt.bacak === 'ayri' : ((!kadin || !!alt.kesim) && alt.tur === 'pantolon') }, bacakSallan: !!k.bacakSallan, ayakkabi: col(k.ayakkabi, '#E8DCC0'), corapAlt: k.corapAlt ? col(k.corapAlt) : null,
       aks: k.aksesuar || [], atkiRenk: col(k.atkiRenk, '#C2603A'), tokaRenk: col(k.tokaRenk, '#F1E6C8'), poz: k.poz || 'rahat', elAcik: !!k.elAcik, kas: k.kas || 'duz', agiz: k.agiz || 'dusuk', gozluk: k.gozlukTur || 'yuvarlak', basEgim: k.basEgim == null ? -4 : k.basEgim,
     };
   }
@@ -173,7 +176,13 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
         pts.push([-66, 8, 15], [66, 8, 15]);
         return `<circle cx="0" cy="-14" r="62" fill="${c}"/>` + pts.map(a => `<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="${a[2]}" fill="${c}"/>`).join('');
       }
-      case 'kisa-dagin': return `<circle cx="0" cy="-12" r="66" fill="${c}"/>`;
+      case 'kisa-dagin': case 'kisa-duzgun-dagin': return `<circle cx="0" cy="-12" r="66" fill="${c}"/>`;
+      case 'geri-dalgali': {   // orta uzun, dalgalı, geriye taranmış: kafaya yakın kütle, yanlarda kulak hizasında dalgalı uç (kule/kask gibi yükselmez)
+        const w = F.fw + 6, n = 4, wb = w - 6, dx = -2 * wb / n, t = F.ty - 16;
+        let d = `M${-w} 4 C${-w - 2} ${t + 6} ${-w + 14} ${t} 0 ${t} C${w - 14} ${t} ${w + 2} ${t + 6} ${w} 4 Q${w + 1} 18 ${wb} 30`;
+        for (let i = 0; i < n; i++) d += ` q${dx / 2} 14 ${dx} 0`;
+        return `<path d="${d}z" fill="${c}"/>`;
+      }
       case 'dalgali': return `<path d="M-76 -10 q0 -104 76 -104 q76 0 76 104 v26 h-152z" fill="${c}"/>` + [[-70, 22], [-62, 40], [70, 22], [62, 40]].map(a => `<circle cx="${a[0]}" cy="${a[1]}" r="17" fill="${c}"/>`).join('');   // kulak altına inen dalgalı kısa kesim
       default: return `<circle cx="0" cy="-14" r="68" fill="${c}"/>`;
     }
@@ -182,6 +191,7 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     const kaka = `<path d="M-68 -14 q10 -66 68 -66 q58 0 68 66 q-40 -34 -68 -30 q-34 4 -68 30z" fill="${c}"/>`;
     switch (s) {
       case 'kel': return `<path d="M-60 -6 q-4 -30 8 -44 q-14 4 -18 24z M60 -6 q4 -30 -8 -44 q14 4 18 24z" fill="${c}"/>`;
+      case 'kisa-duzgun-dagin': return `<path d="M-66 -14 q-4 -44 18 -60 q10 -8 20 -4 q10 -16 24 -4 q12 -14 24 0 q12 -8 20 6 q18 14 22 62 q-24 -30 -60 -26 q-30 -4 -64 26z" fill="${c}" stroke="${c}" stroke-width="6" stroke-linejoin="round"/>`;
       case 'kisa-dagin': return `<path d="M-66 -14 q-6 -50 20 -66 l8 12 l12 -26 l12 22 l14 -26 l10 24 l14 -14 q26 24 22 60 q-24 -30 -60 -26 q-38 -2 -52 40z" fill="${c}"/><path d="M-30 -52 l-12 -18 M26 -56 l10 -16" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`;
       case 'kivircik-uzun': return `<path d="M-60 -20 q8 -54 60 -54 q52 0 60 54 q-30 -22 -60 -20 q-34 -2 -60 20z" fill="${c}"/>` + [[-44, -52, 14], [-16, -68, 15], [14, -68, 15], [42, -52, 14], [-62, -24, 12], [62, -24, 12]].map(a => `<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${c}" stroke="${shade(c, .72)}" stroke-width="2"/>`).join('') + `<path d="M-58 -8 q-14 24 -6 52 q10 18 18 -6 q4 -26 -2 -46z M58 -8 q14 24 6 52 q-10 18 -18 -6 q-4 -26 2 -46z" fill="${c}"/>`;
       case 'kivircik': return `<path d="M-60 -18 q10 -56 60 -56 q50 0 60 56 q-30 -22 -60 -20 q-32 -2 -60 20z" fill="${c}"/>`;
@@ -211,6 +221,13 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
           `<path d="M-34 -42 C-38 ${ty + 4} -26 ${ty - 8} -14 ${ty - 16} M-14 -47 C-18 ${ty + 2} -6 ${ty - 8} 2 ${ty - 18} M10 -48 C8 ${ty + 2} 18 ${ty - 8} 22 ${ty - 16} M32 -42 C32 ${ty + 6} 38 ${ty - 4} 40 ${ty - 12}" stroke="${shade(c, .78)}" stroke-width="3" fill="none" stroke-linecap="round"/>` +
           `<path d="M-22 ${ty - 12} Q0 ${ty - 20} 22 ${ty - 12}" stroke="${shade(c, 1.35)}" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/>`;
       }
+      case 'geri-dalgali': {   // arkaya-tarali tabanı + geriye akan hafif dalgalı tarak izleri (hacim kafaya yakın)
+        const fw = F.fw, ty = F.ty, sd = shade(c, .74), hl = shade(c, 1.25);
+        const dalga = (x0, x1) => `M${x0} -44 C${x0 - 6} -52 ${x0 + 4} ${(ty - 20)} ${x1} ${ty - 12}`;
+        return sacOn('arkaya-tarali', c, F, skin) +
+          [[-34, -30], [-14, -8], [8, 12], [28, 32]].map(a => `<path d="${dalga(a[0], a[1])}" stroke="${a[0] % 2 ? sd : hl}" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".75"/>`).join('') +
+          `<path d="M${-fw + 2} -24 q-5 6 -1 14 M${fw - 2} -24 q5 6 1 14" stroke="${sd}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      }
       case 'topuz': return kaka;
       case 'dalgali': return `<path d="M-68 -8 q-6 -78 68 -78 q74 0 68 78 q-8 -10 -14 -22 q-22 -26 -54 -34 q-26 8 -40 26 q-14 14 -28 30z" fill="${c}"/>` +
         `<path d="M-68 -6 q-14 24 -2 46 q10 14 16 -8 q4 -26 -2 -52z M68 -6 q14 24 2 46 q-10 14 -16 -8 q-4 -26 2 -52z" fill="${c}"/>` +
@@ -219,7 +236,12 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     }
   }
   function kasSVG(k) {
-    const c = '#2B1A12', F = k.F, r = F.gx / 20, dy = F.gy - 10;
+    const c = k.kasRenk, F = k.F, r = F.gx / 20, dy = F.gy - 10;
+    // yeni kaş türleri (isteğe bağlı): kalin | ince-kavis | yay | dusuk-dis
+    if (k.kas === 'kalin') return `<path d="M${-38 * r} ${-9 + dy} L${-8 * r} ${-13 + dy} M${8 * r} ${-13 + dy} L${38 * r} ${-9 + dy}" stroke="${c}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+    if (k.kas === 'ince-kavis') return `<path d="M${-37 * r} ${-4 + dy} Q${-22 * r} ${-17 + dy} ${-8 * r} ${-9 + dy} M${8 * r} ${-9 + dy} Q${22 * r} ${-17 + dy} ${37 * r} ${-4 + dy}" stroke="${c}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+    if (k.kas === 'yay') return `<path d="M${-38 * r} ${-6 + dy} Q${-22 * r} ${-15 + dy} ${-7 * r} ${-10 + dy} M${7 * r} ${-10 + dy} Q${22 * r} ${-15 + dy} ${38 * r} ${-6 + dy}" stroke="${c}" stroke-width="5.5" stroke-linecap="round" fill="none"/>`;
+    if (k.kas === 'dusuk-dis') return `<path d="M${-38 * r} ${-1 + dy} L${-8 * r} ${-10 + dy} M${8 * r} ${-10 + dy} L${38 * r} ${-1 + dy}" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"/>`;
     if (k.kas === 'kaygili') return `<path d="M${-38 * r} ${-2 + dy} L${-10 * r} ${-12 + dy} M${10 * r} ${-12 + dy} L${38 * r} ${-2 + dy}" stroke="${c}" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
     return `<path d="M${-36 * r} ${-8 + dy} L${-8 * r} ${-12 + dy} M${8 * r} ${-12 + dy} L${36 * r} ${-8 + dy}" stroke="${c}" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
   }
@@ -231,10 +253,65 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
       const ex = F.ear[0] + 12;
       s += `<clipPath id="yuzKlip">${F.el('')}</clipPath><g clip-path="url(#yuzKlip)"><path fill-rule="evenodd" fill="${kc}" d="M${-ex} ${F.ear[1] - 6} L${-ex + 8} ${F.ear[1] + 2} Q${-F.ck[0]} ${my - 26} -20 ${my - 22} Q0 ${my - 28} 20 ${my - 22} Q${F.ck[0]} ${my - 26} ${ex - 8} ${F.ear[1] + 2} L${ex} ${F.ear[1] - 6} L${ex} 90 L${-ex} 90z M-21 ${my - 1} a21 13 0 1 0 42 0 a21 13 0 1 0 -42 0z"/></g>`;
     }
+    if (P.aks.includes('sakal-dolgun')) {   // çene altına uzanan dolgun sakal (yan favoriler kulaktan, ağız çevresi ten)
+      const ex = F.ear[0] + 4, ey = F.ear[1], cy = F.cy;
+      s += `<path fill-rule="evenodd" fill="${kc}" d="M${-ex} ${ey - 8} L${-ex + 6} ${ey + 6} Q${-ex + 2} ${cy + 6} -28 ${cy + 16} Q0 ${cy + 26} 28 ${cy + 16} Q${ex - 2} ${cy + 6} ${ex - 6} ${ey + 6} L${ex} ${ey - 8} L${ex - 8} ${ey + 2} Q${F.ck[0]} ${my - 26} 20 ${my - 22} Q0 ${my - 28} -20 ${my - 22} Q${-F.ck[0]} ${my - 26} ${-ex + 8} ${ey + 2}z M-22 ${my - 1} a22 14 0 1 0 44 0 a22 14 0 1 0 -44 0z"/>`;
+    }
+    if (P.aks.includes('keci')) {   // keçi sakal: çene ve ağız altı
+      const cy = F.cy;
+      s += `<path d="M-19 ${my + 8} Q-24 ${cy} -10 ${cy + 10} Q0 ${cy + 14} 10 ${cy + 10} Q24 ${cy} 19 ${my + 8} Q0 ${my + 14} -19 ${my + 8}z" fill="${kc}"/>`;
+    }
+    if (P.aks.includes('biyik-kalin')) {   // dolgun, uçları aşağı sarkan bıyık
+      s += `<path d="M-34 ${my - 4} Q-30 ${my - 22} -10 ${my - 22} Q0 ${my - 17} 10 ${my - 22} Q30 ${my - 22} 34 ${my - 4} Q26 ${my - 12} 8 ${my - 11} Q0 ${my - 9} -8 ${my - 11} Q-26 ${my - 12} -34 ${my - 4}z" fill="${kc}" stroke="${kc}" stroke-width="1.5" stroke-linejoin="round"/>`;
+    }
     if (P.aks.includes('biyik')) {
       s += `<path d="M-26 ${my - 14} Q-13 ${my - 24} 0 ${my - 19} Q13 ${my - 24} 26 ${my - 14} Q14 ${my - 20} 0 ${my - 15} Q-14 ${my - 20} -26 ${my - 14}z" fill="${kc}" stroke="${kc}" stroke-width="1.2" stroke-linejoin="round"/>`;
     }
     return s;
+  }
+  // yaş çizgileri (yasCizgi 1–3): göz kenarı, burun-ağız, göz altı, alın (alın çizgisi saçın altında kalır; saçtan ÖNCE çizilir)
+  function yasAlin(P) {
+    if (P.yasCizgi < 2) return '';
+    const c = shade(P.ten, .66), n = P.yasCizgi >= 3 ? 3 : 2, ys = [-30, -23, -16].slice(0, n), w = P.yasCizgi >= 3 ? 3 : 2.4;
+    return ys.map((y, i) => `<path d="M${-30 + i * 3} ${y} Q0 ${y - 5} ${30 - i * 3} ${y}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${.5 + P.yasCizgi * .1}"/>`).join('');
+  }
+  function yasYuz(P) {
+    const L = P.yasCizgi; if (!L) return '';
+    const F = P.F, c = shade(P.ten, .66), gx = F.gx, gy = F.gy, my = F.my, op = .45 + L * .12, w = L >= 3 ? 3 : 2.4;
+    let s = '';
+    for (const sx of [-1, 1]) {
+      const ex = sx * (gx + 14), fan = [[10, -5], [11, 2], [9, 9]].slice(0, L >= 2 ? 3 : 2);
+      s += fan.map(f => `<path d="M${ex} ${gy + 1} L${ex + sx * f[0]} ${gy + 1 + f[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`).join('');
+      if (L >= 2) s += `<path d="M${sx * (gx - 9)} ${gy + 14} Q${sx * gx} ${gy + 19} ${sx * (gx + 9)} ${gy + 14}" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".38"/>`;   // göz altı torbası
+      if (L >= 2) s += `<path d="M${sx * 17} ${my - 20} Q${sx * (L >= 3 ? 30 : 26)} ${my - 11} ${sx * (L >= 3 ? 27 : 24)} ${my + 1}" stroke="${c}" stroke-width="${L >= 3 ? 3.4 : 2.6}" fill="none" stroke-linecap="round" opacity="${op}"/>`;
+      else s += `<path d="M${sx * 24} ${my - 12} Q${sx * 26} ${my - 6} ${sx * 24} ${my + 1}" stroke="${c}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".4"/>`;   // burun-ağız çizgisi
+      if (L >= 3) s += `<path d="M${sx * 20} ${my + 8} Q${sx * 22} ${my + 20} ${sx * 12} ${my + 26}" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".5"/>`;   // ağız köşesi
+    }
+    return s;
+  }
+  // burun (isteğe bağlı; varsayılan yok): küçük gölge biçimleri, ışık sağdan → gölge sol yanda
+  function burunSVG(P) {
+    if (P.burun === 'yok') return '';
+    const F = P.F, my = F.my, ny = my - 24, c = shade(P.ten, .74), c2 = shade(P.ten, .86), t = F.gy + 4;
+    switch (P.burun) {
+      case 'kucuk': return `<path d="M-6 ${ny} Q0 ${ny + 7} 6 ${ny}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      case 'iri': return `<path d="M-9 ${t + 2} L-12 ${ny - 2}" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/><path d="M-13 ${ny + 1} Q-9 ${ny + 8} 0 ${ny + 7} Q9 ${ny + 8} 13 ${ny + 1}" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="${ny - 3}" rx="10" ry="6" fill="${c2}" opacity=".55"/>`;
+      case 'kemerli': return `<path d="M-3 ${t} Q-8 ${t + 6} -5 ${ny - 5} Q-9 ${ny} -3 ${ny + 4}" stroke="${c2}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-9 ${ny + 1} Q0 ${ny + 9} 9 ${ny + 1}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      case 'sivri': return `<path d="M-4 ${t} L-7 ${ny}" stroke="${c2}" stroke-width="3" stroke-linecap="round"/><path d="M-7 ${ny + 2} Q0 ${ny + 6} 7 ${ny + 2}" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+      default: return `<path d="M-5 ${t} L-8 ${ny - 2}" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/><path d="M-10 ${ny + 1} Q0 ${ny + 9} 10 ${ny + 1}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`;   // orta
+    }
+  }
+  // şakaklarda ('sakak') ya da dağınık ('yaygin') beyaz saç teli; yalnız saç şeklinin içinde kalır
+  function beyazSac(P, onSvg) {
+    const z = P.sac.beyaz; if (!z) return '';
+    const F = P.F, fw = F.fw, bc = P.sac.beyazRenk, c = P.sac.renk;
+    let g = '';
+    for (const sx of [-1, 1]) {
+      g += `<path d="M${sx * (fw - 14)} -52 Q${sx * (fw + 4)} -40 ${sx * (fw + 8)} -4 L${sx * (fw - 2)} -2 Q${sx * (fw - 8)} -22 ${sx * (fw - 14)} -52z" fill="${bc}"/>` +
+        `<path d="M${sx * (fw - 6)} -44 Q${sx * (fw - 1)} -30 ${sx * (fw - 4)} -12" stroke="${shade(bc, .8)}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    }
+    if (z === 'yaygin') g += [[-30, -46], [-14, -52], [4, -54], [20, -50], [34, -44], [-42, -34], [44, -32], [-8, -40], [12, -42], [28, -52], [-22, -55]].map(a => `<path d="M${a[0]} ${a[1]} l${a[0] < 0 ? 5 : -5} -10" stroke="${bc}" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>`).join('');
+    return `<clipPath id="sacKlip">${onSvg}</clipPath><g clip-path="url(#sacKlip)">${g}</g>`;
   }
   function headSVG(P) { // konuk
     const skin = P.ten, c = P.sac.renk, F = P.F;
@@ -244,14 +321,26 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     s += `<circle cx="${-ex}" cy="${ey}" r="11" fill="${P.tenGolge}"/><circle cx="${ex}" cy="${ey}" r="11" fill="${P.tenGolge}"/>`;
     if (P.aks.includes('kupe')) s += `<circle cx="${-ex}" cy="${ey + 16}" r="6" fill="#D9A441"/><circle cx="${ex}" cy="${ey + 16}" r="6" fill="#D9A441"/>`;
     s += F.el(`fill="${skin}"`);
-    s += sacOn(P.sac.stil, c, F, skin);
+    if (P.yasCizgi >= 2) s += `<clipPath id="yuzKlipY">${F.el('')}</clipPath><g clip-path="url(#yuzKlipY)">${yasAlin(P)}</g>`;
+    const onSac = sacOn(P.sac.stil, c, F, skin);
+    s += onSac + beyazSac(P, onSac);
     if (P.aks.includes('toka')) s += `<g transform="rotate(-28 -50 -30)"><rect x="-66" y="-38" width="34" height="12" rx="6" fill="${P.tokaRenk}" stroke="#9A7A4A" stroke-width="2"/><path d="M-58 -36 v8 M-49 -36 v8 M-40 -36 v8" stroke="#9A7A4A" stroke-width="1.6"/></g>`;
     if (P.aks.includes('kulaklik-kulak')) s += kay(`<rect x="60" y="12" width="5" height="17" rx="2.5" fill="#F4F4F2" stroke="#C4C4C0" stroke-width="1.2"/><ellipse cx="62" cy="10" rx="6.5" ry="7.5" fill="#F8F8F6" stroke="#C4C4C0" stroke-width="1.3"/>`);   // tek kablosuz kapsül, sağ kulakta
-    s += kasSVG(P);
+    s += kasSVG(P) + yasYuz(P) + burunSVG(P);
     s += `<circle cx="${-F.ck[0]}" cy="${F.ck[1]}" r="9" fill="#E07A6A" opacity=".4"/><circle cx="${F.ck[0]}" cy="${F.ck[1]}" r="9" fill="#E07A6A" opacity=".4"/>`;
     s += yuzKili(P);
     if (P.aks.includes('gozluk')) {
-      const gy = F.gy - 10, g = P.gozluk === 'kare'
+      const gy = F.gy - 10, gr = P.gozlukRenk, g = P.gozluk === 'yarim'
+        ? `<path d="M-42 7 Q-42 -9 -24 -9 Q-5 -9 -5 7" fill="none" stroke="${gr}" stroke-width="5"/><path d="M5 7 Q5 -9 24 -9 Q42 -9 42 7" fill="none" stroke="${gr}" stroke-width="5"/><ellipse cx="-23" cy="9" rx="17" ry="14" fill="none" stroke="${gr}" stroke-width="1.6" opacity=".7"/><ellipse cx="23" cy="9" rx="17" ry="14" fill="none" stroke="${gr}" stroke-width="1.6" opacity=".7"/><path d="M-5 -2 h10" stroke="${gr}" stroke-width="4"/>`
+        : P.gozluk === 'oval'
+        ? `<ellipse cx="-23" cy="9" rx="20" ry="15" fill="none" stroke="${gr}" stroke-width="4"/><ellipse cx="23" cy="9" rx="20" ry="15" fill="none" stroke="${gr}" stroke-width="4"/><path d="M-3 6 h6" stroke="${gr}" stroke-width="4"/>`
+        : P.gozluk === 'ince'
+        ? `<circle cx="-23" cy="9" r="19" fill="none" stroke="${gr}" stroke-width="2.4"/><circle cx="23" cy="9" r="19" fill="none" stroke="${gr}" stroke-width="2.4"/><path d="M-4 8 h8" stroke="${gr}" stroke-width="2.4"/>`
+        : P.gozluk === 'kalin-kare'
+        ? `<rect x="-44" y="-7" width="38" height="29" rx="5" fill="none" stroke="${gr}" stroke-width="8"/><rect x="6" y="-7" width="38" height="29" rx="5" fill="none" stroke="${gr}" stroke-width="8"/><path d="M-6 5 h12" stroke="${gr}" stroke-width="7"/>`
+        : P.gozluk === 'ince-kare'
+        ? `<rect x="-44" y="-3" width="38" height="26" rx="7" fill="none" stroke="${gr}" stroke-width="2.6"/><rect x="6" y="-3" width="38" height="26" rx="7" fill="none" stroke="${gr}" stroke-width="2.6"/><path d="M-6 6 h12" stroke="${gr}" stroke-width="2.6"/>`
+        : P.gozluk === 'kare'
         ? `<rect x="-42" y="-8" width="34" height="30" rx="7" fill="none" stroke="#3A2A20" stroke-width="5"/><rect x="8" y="-8" width="34" height="30" rx="7" fill="none" stroke="#3A2A20" stroke-width="5"/><path d="M-8 6 h16" stroke="#3A2A20" stroke-width="5"/>`
         : `<circle cx="-23" cy="9" r="19" fill="none" stroke="#3A2A20" stroke-width="5"/><circle cx="23" cy="9" r="19" fill="none" stroke="#3A2A20" stroke-width="5"/><path d="M-4 8 h8" stroke="#3A2A20" stroke-width="5"/>`;
       s += gy ? `<g transform="translate(0 ${gy})">${g}</g>` : g;
@@ -290,6 +379,55 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     const L = tek(false), R = tek(true), sal = !!P.bacakSallan;
     return { ust: L.thigh + R.thigh, on: L.knee + R.knee + L.shin + (sal ? '' : R.shin), sallan: sal ? R.shin : '' };
   }
+  // YENİ pantolon (alt.kesim: 'duz' | 'dar' | 'bol' | 'klasik'; 28 Kasım 2026): koltukta oturan iki ayrı bacak, kâğıt kesim katmanlarıyla.
+  // uyluk (gövde arkası) → diz kapağı + diz katı (kıvrım kamaları) → baldır (kesime göre ince/bol, dışa hafif açık) → paça → ayakkabı (burun kapağı, taban).
+  // Her parça kendi kâğıt gölgesini taşır (nested PG). Eski bacakAyri ile aynı dönüş şekli: { ust, on, sallan }.
+  function bacakYeni(P) {
+    const c = P.alt.renk, ks = P.alt.kesim, sh = P.ayakkabi, cr = P.corapAlt, m = (x) => 540 - x;
+    const hi = mix(c, '#FFF1D6', .16), hi2 = mix(c, '#FFF1D6', .08), dk = mix(c, '#150E0A', .38), dk2 = mix(c, '#150E0A', .2), dk3 = mix(c, '#150E0A', .3);
+    // baldır ölçüleri [üst sol, üst sağ, alt sol, alt sağ] (sol bacak, dünya x); paça: bol'da geniş ve ayakkabıya biner
+    const G = {
+      duz: { sh: [186, 244, 186, 232], cuff: 11, fold: 0 },
+      klasik: { sh: [186, 244, 184, 233], cuff: 14, fold: 1 },
+      dar: { sh: [194, 238, 192, 226], cuff: 0, fold: 0 },
+      bol: { sh: [176, 252, 166, 246], cuff: 12, fold: 2 },
+    }[ks];
+    const shoeColorDk = shade(sh, .55), shoeHi = mix(sh, '#FFFFFF', .22);
+    const tek = (sag) => {
+      const X = (x) => sag ? m(x) : x, pt = (...a) => a.map((v, i) => i % 2 === 0 ? X(v) : v).join(' ');
+      // uyluk (arka katman): kalçadan dize hafif daralır; iç kenarda koyu, dış üstte açık şerit
+      const thigh = `<path d="M${pt(176, 1384)} L${pt(266, 1384)} L${pt(262, 1570)} L${pt(168, 1570)}z" fill="${c}"/>` +
+        `<path d="M${pt(252, 1384)} L${pt(266, 1384)} L${pt(262, 1570)} L${pt(248, 1570)}z" fill="${dk2}"/>` +
+        `<path d="M${pt(176, 1384)} L${pt(194, 1384)} L${pt(184, 1570)} L${pt(168, 1570)}z" fill="${hi2}"/>`;
+      // diz kapağı (ön katman): yuvarlak diz, üstünde kıvrım kamaları (düz renk, kâğıt gibi) ve diz katı hilali
+      const kneeFold = `<path d="M${pt(170, 1500)} Q${pt(198, 1506, 214, 1528)} Q${pt(190, 1522, 170, 1518)}z" fill="${dk3}"/>` +
+        `<path d="M${pt(260, 1496)} Q${pt(238, 1506, 228, 1528)} Q${pt(246, 1524, 260, 1514)}z" fill="${dk3}"/>` +
+        (ks === 'bol' ? `<path d="M${pt(172, 1530)} Q${pt(198, 1538, 208, 1560)} Q${pt(188, 1556, 172, 1550)}z" fill="${dk3}"/>` : '');
+      const kneeCap = `<path d="M${pt(168, 1568)} Q${pt(166, 1530, 198, 1522)} Q${pt(236, 1516, 258, 1536)} L${pt(260, 1580)} Q${pt(236, 1598, 210, 1598)} Q${pt(176, 1596, 168, 1568)}z" fill="${c}"/>` +
+        `<path d="M${pt(178, 1544)} Q${pt(208, 1530, 248, 1542)} Q${pt(214, 1538, 180, 1556)}z" fill="${hi}"/>` +
+        kneeFold +
+        `<path d="M${pt(178, 1578)} Q${pt(214, 1598, 252, 1578)} Q${pt(214, 1588, 178, 1578)}z" fill="${dk}"/>`;
+      // baldır
+      const g = G.sh, w0 = (g[0] + g[1]) / 2, w1 = (g[2] + g[3]) / 2;
+      const shin = `<path d="M${pt(g[0], 1586)} L${pt(g[1], 1586)} L${pt(g[3], 1684)} L${pt(g[2], 1684)}z" fill="${c}"/>` +
+        `<path d="M${pt(g[1] - 8, 1590)} L${pt(g[1], 1586)} L${pt(g[3], 1684)} L${pt(g[3] - 8, 1684)}z" fill="${dk2}"/>` +
+        `<path d="M${pt(g[0], 1586)} L${pt(g[0] + 7, 1592)} L${pt(g[2] + 6, 1684)} L${pt(g[2], 1684)}z" fill="${hi2}"/>` +
+        (ks === 'duz' || ks === 'klasik' ? `<path d="M${pt(w0 + 1, 1604)} L${pt(w1 + 1, 1676)}" stroke="${hi}" stroke-width="3" stroke-linecap="round"/>` : '') +
+        (cr && ks === 'dar' ? `<path d="M${pt(g[2] + 2, 1664)} L${pt(g[3] - 2, 1664)} L${pt(g[3], 1690)} L${pt(g[2], 1690)}z" fill="${cr}"/>` : '') +
+        (G.cuff ? `<path d="M${pt(g[2] - 2, 1684 - G.cuff)} L${pt(g[3] + 2, 1684 - G.cuff)} L${pt(g[3] + 2, 1688)} L${pt(g[2] - 2, 1688)}z" fill="${dk2}"/>` : '') +
+        (G.fold ? `<path d="M${pt(g[2] + 2, 1658)} Q${pt(w1, 1670, g[3] - 2, 1656)} Q${pt(w1, 1662, g[2] + 2, 1658)}z" fill="${dk3}"/>` : '') +
+        (G.fold === 2 ? `<path d="M${pt(g[2] + 6, 1636)} Q${pt(w1, 1648, g[3] - 4, 1634)} Q${pt(w1, 1642, g[2] + 6, 1636)}z" fill="${dk3}"/>` : '');
+      // ayakkabı: yuvarlak burun kapağı, koyu taban, iki bağ izi
+      const sx0 = w1 - 30, shoe = `<path d="M${pt(sx0 - 6, 1706)} Q${pt(sx0 - 8, 1682, sx0 + 18, 1680)} L${pt(sx0 + 44, 1680)} Q${pt(sx0 + 62, 1694, sx0 + 58, 1712)} Q${pt(sx0 + 48, 1726, sx0 + 22, 1726)} Q${pt(sx0 - 2, 1724, sx0 - 6, 1706)}z" fill="${sh}"/>` +
+        `<path d="M${pt(sx0 - 6, 1708)} Q${pt(sx0 + 22, 1734, sx0 + 58, 1714)} L${pt(sx0 + 57, 1724)} Q${pt(sx0 + 24, 1742, sx0 - 4, 1720)}z" fill="${shoeColorDk}"/>` +
+        `<ellipse cx="${X(sx0 + 22)}" cy="1708" rx="17" ry="8" fill="${shoeHi}" opacity=".55"/>` +
+        `<path d="M${pt(sx0 + 14, 1690)} L${pt(sx0 + 34, 1690)} M${pt(sx0 + 12, 1697)} L${pt(sx0 + 36, 1697)}" stroke="${shade(sh, .72)}" stroke-width="2.6" stroke-linecap="round"/>`;
+      return { thigh, knee: kneeCap, shin: PG(shin) + PG(shoe) };
+    };
+    const A = tek(false), B = tek(true), sal = !!P.bacakSallan;
+    return { ust: A.thigh + B.thigh, on: PG(A.knee) + PG(B.knee) + A.shin + (sal ? '' : B.shin), sallan: sal ? B.shin : '' };
+  }
+  const bacak = (P) => P.alt.kesim ? bacakYeni(P) : bacakAyri(P);
   function okulCantasiYer() {   // ayak dibinde, koltuk yanında yerde duran kömür siyahı okul sırt çantası
     const c = '#2C2B30', c2 = '#3A393F', c3 = '#1E1D22';
     return `<g transform="rotate(-3 150 1736)"><path d="M126 1646 q24 -34 48 0" stroke="${c3}" stroke-width="8" fill="none" stroke-linecap="round"/>` +
@@ -301,13 +439,17 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     const dy = P.poz === 'one-egik' ? 26 : 0, hy = 1056 + (P.poz === 'one-egik' ? 66 : (P.poz === 'cokuk' || P.poz === 'cepte') ? 40 : 0), cok = P.poz === 'cokuk' || P.poz === 'cepte', cepte = P.poz === 'cepte';
     const u = P.ust, SK = P.ten, SL = P.tenGolge, dark = shade(u.renk, .78), light = shade(u.renk, 1.18);
     let body = '';
+    // isteğe bağlı desen (ust.desen:'kareli', ust.desenRenk): gövde dolgusu ve kol çizgisi ekose deseniyle boyanır
+    const ekDefs = u.desen === 'kareli' ? `<defs><pattern id="kkEkose" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="${u.renk}"/><rect width="28" height="56" fill="${u.desenRenk}" opacity=".5"/><rect width="56" height="28" fill="${u.desenRenk}" opacity=".5"/></pattern></defs>` : '';
+    const ustDolgu = ekDefs ? 'url(#kkEkose)' : u.renk;
+    if (ekDefs) body += ekDefs;
     // boyun
     body += `<rect x="250" y="${hy + 36}" width="40" height="${1176 + dy - hy - 36}" fill="${SK}"/>`;
     // kapüşon arka
     if (u.tur === 'kapusonlu') body += `<ellipse cx="270" cy="${1166 + dy}" rx="74" ry="30" fill="${shade(u.renk, .66)}"/>`;   // omuzlara düşmüş kapüşonun arka içi
     // bacaklar (uyluk) gövdeden önce
     const alt = P.alt;
-    const AY = bacakAyri(P);
+    const AY = bacak(P);
     const legs = P.alt.ayri && alt.tur !== 'etek' && u.tur !== 'elbise' ? AY.ust
       : alt.tur === 'etek' || u.tur === 'elbise'
       ? `<path d="M170 1385 h200 l44 190 h-288z" fill="${u.tur === 'elbise' ? u.renk : alt.renk}"/>`
@@ -319,7 +461,7 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     if (u.tur === 'bluz') bodyShape = `M186 1160 q84 -34 168 0 l30 244 q-114 18 -228 0z`;   // bol kesim
     if (u.tur === 'sweatshirt') bodyShape = `M176 1166 q94 -40 188 0 l38 262 q-132 14 -264 0z`;   // oversize, düşük omuz
     if (u.tur === 'elbise') bodyShape = `M192 1160 q78 -34 156 0 l34 250 h-224z`;
-    torso += `<path d="${bodyShape}" fill="${u.tur === 'tulum' ? u.ic : u.renk}"/>`;
+    torso += `<path d="${bodyShape}" fill="${u.tur === 'tulum' ? u.ic : ustDolgu}"/>`;
     if (u.tur === 'tulum') {
       // iş tulumu: altta tişört (yaka + kollar), üstünde göğüs önlüğü, iki omuz askısı, sol askıda tek düğme; belden aşağısı bacaklarla aynı renk
       const tc = u.renk, st = shade(tc, 1.75), dg = u.dugme, icd = shade(u.ic, .8);
@@ -374,7 +516,7 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     const kolL = cepte ? [[208 + sx, sy], [182, 1300], [234, 1348]] : egik ? [[208, sy], [182, 1372], [252, 1398]] : [[208 + sx, sy], [184 + sx, 1322], [248, 1394]];
     const kolR = cepte ? [[332 - sx, sy], [358, 1300], [306, 1348]] : egik ? [[332, sy], [358, 1372], [288, 1398]] : [[332 - sx, sy], [354 - sx, 1322], [292, 1394]];
     const el = (x, y, r, m) => fist5(x, y, r, m, .9, SK, SL);
-    const slv = u.tur === 'tulum' ? u.ic : u.renk;   // kol rengi (tulumda iç tişört)
+    const slv = u.tur === 'tulum' ? u.ic : ustDolgu;   // kol rengi (tulumda iç tişört)
     const sw = u.tur === 'sweatshirt', lp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     // sweatshirt kolu: bol (54), manşet rib; bileklik varsa kol bilekten yukarı sıyrılır, ten görünür
     const kolSw = (pts, sivri) => {
@@ -405,7 +547,7 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     const restArm = kolRest + (cepte ? '' : el(286, 1398, -12, true));
     // el göğüste jesti (sağ kol)
     const jestArm = armKol([[332, sy], [366, 1310], [324, 1250]], u.kol, slv, SK) + hand5(332, 1260, -65, false, .85, SK, SL);
-    return { body, restArm, jestArm, hy, dy, sy };
+    return { body, restArm: ekDefs + restArm, jestArm: ekDefs + jestArm, hy, dy, sy };
   }
   // kargo pantolon: dizde yan cepler ve paça bağı (açık tonda dikiş)
   function kargoCep(c) {
@@ -417,7 +559,7 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
   }
   function konukOn(P) {
     if (P.alt.ayri && P.alt.tur !== 'etek' && P.ust.tur !== 'elbise') {
-      const AY = bacakAyri(P);
+      const AY = bacak(P);
       return PG(`<rect x="110" y="1552" width="320" height="76" rx="22" fill="#34627A"/>${AY.on}
         <rect x="84" y="1370" width="62" height="230" rx="26" fill="#3B6E85"/><rect x="394" y="1370" width="62" height="230" rx="26" fill="#3B6E85"/>
         <rect x="110" y="1600" width="24" height="70" fill="#5E2F17"/><rect x="406" y="1600" width="24" height="70" fill="#5E2F17"/>${P.aks.includes('okul-cantasi-yer') ? okulCantasiYer() : ''}`);
@@ -539,7 +681,7 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     // iki katman: taban0 (oda + koltuk arkaları), sonra saç arkası (boynun arkasında), sonra taban1 (gövdeler + koltuk önleri)
     KK.taban0 = await raster(roomSVG() + koltukArka(110, '#3B6E85', '#4A7F94') + koltukArka(650, '#B5532F', '#C2603A'), SAHNE, S);
     KK.taban1 = await raster(PG(gG.body) + konukOn(P) + gD.body + danismanOn(), SAHNE, S);
-    if (P.bacakSallan && P.alt.ayri) KK.sallan = await raster(PG(bacakAyri(P).sallan), [270, 1540, 130, 210], S); else KK.sallan = null;
+    if (P.bacakSallan && P.alt.ayri) KK.sallan = await raster(PG(bacak(P).sallan), [270, 1540, 130, 210], S); else KK.sallan = null;
     KK.kol = {
       konuk: { dinlen: await raster(PG(gG.restArm), [100, 1100, 340, 400], S), jest: await raster(PG(gG.jestArm), [100, 1100, 340, 400], S), omuz: [332, gG.sy] },
       danisman: { dinlen: await raster(gD.restArm, [680, 1060, 340, 420], S), jest: await raster(gD.jestArm, [680, 1060, 340, 420], S), omuz: [875, 1145] },
@@ -674,8 +816,9 @@ ${PG(`<ellipse cx="540" cy="1510" rx="50" ry="14" fill="#8B5129"/><rect x="532" 
     for (const kim of ['konuk', 'danisman']) {
       const K = KK.kol[kim], j = aralikta(KK.jest, kim, t), konusuyor = sp.kim === kim;
       // jest kolu dinlenme kolunun yerine geçer (aynı omuz): ikisi birden çizilirse 3 kol görünür
-      const aj = j ? Math.min(ease((t - j.t0) / .35), ease((j.t1 - t) / .35)) : 0;
-      if (aj < 1) { g.save(); g.globalAlpha = 1 - aj; drawL(g, K.dinlen); g.restore(); }
+      const gs = (j && j.gecis) || .35;   // film.el[].gecis (sn); j.opak: dinlenme kolu tam opak (saydamlık yok)
+      const aj = j ? Math.min(ease((t - j.t0) / gs), ease((j.t1 - t) / gs)) : 0;
+      if (aj < 1) { g.save(); g.globalAlpha = (j && j.opak) ? 1 : 1 - aj; drawL(g, K.dinlen); g.restore(); }
       if (j) {   // yumuşak geçiş: kalkış/iniş .35 sn'de çapraz solma
         const a = aj;
         const [ox, oy] = K.omuz, sal = Math.sin(t * 2) * .01 * (konusuyor ? 1 : .4);

@@ -160,6 +160,33 @@ window.FILM = {
 | `poz` | `'rahat'` (eller dizde) \| `'one-egik'` (öne eğik, dirsekler dizde, iki elle tutulan telefon) \| `'cokuk'` \| **`'cepte'`** (çökük gövde; kollar gövdeye yakın iner, uçları ön ceple örtülür, **el çizilmez**; kapüşonlu/sweatshirt için) | |
 | `kas`, `agiz` | `'duz' \| 'kaygili'`; dinlenme ağzı `'duz' 'dusuk' 'gulumse'` | |
 
+#### Çeşitlilik seçenekleri (28 Kasım 2026; hepsi isteğe bağlı, eski konuk blokları değişmeden aynı çizilir)
+
+| Alan | Değerler | Not |
+|---|---|---|
+| `sac.stil` | **`'geri-dalgali'`** | orta uzun, dalgalı, geriye taranmış: yanlarda ve ensede kulak hizasına inen dalgalı kütle + tepede dalga hacmi (erkek/kadın) |
+| `sac.beyaz` | `'sakak'` \| `'yaygin'`; `sac.beyazRenk` (varsayılan `#ECE9E2`) | `sakak`: iki şakakta ince beyaz yaprak (36–50 yaş); `yaygin`: şakak + tepede dağınık beyaz teller (tuz-biber, 55+). Yalnız saçın içinde kalır; `kel`de etkisiz |
+| `yasCizgi` | `'hafif'` (~36–45) \| `'orta'` (~46–58) \| `'belirgin'` (~60–70) ya da 1–3 | hafif: göz kenarı + ağız kenarı izi; orta: + alın 2 çizgi, göz altı, burun-ağız çizgisi; belirgin: + alın 3 çizgi, derin burun-ağız ve ağız köşesi. Alın çizgisi saçın altında kalır (kel/yüksek alında tam görünür) |
+| `burun` | `'kucuk'` `'orta'` `'iri'` `'kemerli'` `'sivri'` (varsayılan: burun çizilmez) | küçük gölge biçimleri; bıyıkla birlikte bıyık önde |
+| `kas` | `'kalin'` `'ince-kavis'` `'yay'` `'dusuk-dis'` (+ eski `'duz'` `'kaygili'`); `kasRenk` | yaşlıda `kasRenk: '#6A6A68'` gri kaş |
+| `aksesuar` | **`'sakal-dolgun'`** (çene altına uzanan, ağız çevresi ten) **`'keci'`** (çene sakalı) **`'biyik-kalin'`** (dolgun, uçları sarkık) + eski `'biyik'` `'sakal-kisa'` | renk `kilRenk`; beyaz/gri sakal için `kilRenk: '#CFCDC6'` |
+| `gozlukTur` | `'yarim'` (yarım çerçeve) `'oval'` `'ince'` `'kalin-kare'` + eski `'yuvarlak'` `'kare'`; `gozlukRenk` | `aksesuar` içinde `'gozluk'` gerekir |
+| `alt.kesim` | **`'duz'` `'dar'` `'bol'` `'klasik'`** | **YENİ PANTOLON** (aşağıya bak). Verilmezse eski pantolon çizilir |
+
+**Yeni pantolon (`alt: { tur: 'pantolon', renk, kesim }`):** düz renkli kâğıt katmanları; her parça kendi gölgesini taşır. Uyluk hafif daralır, diz kapağı yuvarlak, üstünde iki-üç kıvrım kaması ve altında **diz katı hilali**; baldır dışa hafif açık; ayakkabıda burun kapağı, koyu taban, bağ izi. `duz`: ütü çizgili düz paça + kısa paça bandı; `klasik`: düz + bir paça katı (diz altı); `dar`: ince baldır, paçasız (`corapAlt` ile bilek çorabı görünür); `bol`: geniş baldır, iki paça katı, diz altında ekstra kıvrım. `kesim` verilince kadında da pantolon iki ayrı bacak olur (`bacak: 'eski'` ile eski çan görünüm); etek/elbise etkilenmez. `ayakkabi`, `corapAlt`, `bacakSallan` aynen çalışır. **Varsayılan DEĞİŞMEDİ:** `kesim` yazılmayan konuk (V4–V27) eski pantolonla çizilir; eski videoların yeniden üretimi bozulmaz. Yeni konuklarda `kesim` yazmak önerilir.
+
+Örnek (Selim, 36, muhasebeci):
+```js
+konuk: {
+  ad: 'Selim', cinsiyet: 'erkek', ten: 'bugday', yuz: 'oval-uzun',
+  sac: { stil: 'geri-dalgali', renk: '#9A6B3F', beyaz: 'sakak' }, yasCizgi: 'hafif', burun: 'orta', kas: 'yay',
+  ust: { tur: 'kazak', renk: '#A9502F', kol: 'uzun' }, alt: { tur: 'pantolon', renk: '#3E4147', kesim: 'duz' }, ayakkabi: '#2A2523',
+  poz: 'rahat', agiz: 'duz', basEgim: 4,
+}
+```
+Deneme kareleri: `tasarim/cutout-deneme/konuk-cesitlilik/` (Selim, yaşlı Nuri: `yaygin` + `belirgin` + `sakal-dolgun` + `yarim` gözlük + `bol`; Kerem: `kel` + `keci` + `biyik-kalin` + `dar`; Hale: kadın `klasik` pantolon).
+
+
 Renk adları `kesik-kagit.js` başındaki `COL` tablosundadır; ekleme oraya yapılır. Yeni giysi türü ya da saç stili gerekirse `konukGovde` / `sacArka` / `sacOn` içine eklenir. Danışman sabittir (parametresi yok): küçük topuz, yuvarlak gözlük, krem hırka, teal bluz, lacivert etek, not defteri, terracotta koltuk. Konuk her videoda koltukta **oturarak başlar**; giriş sahnesi yoktur. Koltuklar aynı boy ve genişliktedir.
 
 ### Kadraj ve kamera kuralları
@@ -178,7 +205,7 @@ Renk adları `kesik-kagit.js` başındaki `COL` tablosundadır; ekleme oraya yap
 ```js
 hayal: [{ t0: 31.95, t1: 35.7, kim: 'danisman', sahne: 'tatil' }, { t0: 35.7, t1: 37.2, kim: 'danisman', sahne: 'tartisma' }, ...]
 ```
-Konuşanın yanında açılan kesik kâğıt bulut balonu (kabarcıklı kuyruk konuşanın yüzüne uzanır; `t0`'da büyüyerek açılır, `t1`'de solar) ve içinde mini sahne. `kim` hayali kuran/anlatan karakter; bulut kadrajın **boş tarafında** durur (danışmanda yüzün solu-üstü, konukta sağ-üst; geniş planda iki karakterin arası-üstü, plan geçişinde yumuşak taşınır) ve yüzü kapatmaz. Bitişik girdiler (aralık < 0,3 sn, aynı `kim`) tek bulutta sahne değişimidir; `t0`'ı cümledeki ilgili kelimenin `hizalama.json` zamanına koy. Danışmanda bulut en geniş `'danisman-genis'`te, en küçük `'danisman-yakin'`te görünür; hayal anlarında `'danisman'`/`'danisman-genis'` kullan. **Hayalin hayal olduğu belli olsun diye ortak hayal paleti (`KK.HP`):** bulut içi soluk pastel (krem-lavanta zemin `#ECE6F6`, pastel mavi/gül/nane/tereyağı/lila, en koyu ton tozlu mor `#7E7699`; siyah ve koyu kahve yok), üstüne lavanta buğu ve kenarda vinyet; bulut kenarı yumuşak beyazımsı, parıltı halesi ve küçük yıldız noktaları vardır. Oda paleti (hardal, terracotta, koyu mavi) bulut içine girmez; yeni sahne yazarken yalnız `HP` renklerini kullan. Sahneler (yerel kutu ±50×±40 birim, `(g, e, t)`): `tatil` (plaj, palmiye, güneş, bavul), `tartisma` (iki konuşma balonu, yüzsüz iki siluet), `terfi` (masa, evrak, yıldız, tebrik kutusu), `pazartesi` (yorgun figür, kahve, saat 8:00), `yeniev` (ev, sallanan anahtar), `taksit` (takvim, fatura, düşen paralar), `telefon` (ekranda yüzük/yıldız/ev/kalp kartları kayar), `siralar`, `yollar`, `cay`, `dertler`, `yanyana`, `yemek`, `yuzler`, `arkakoltuk` (25 Kasım; V4/V13/V14 için), **`vida`** (26 Kasım, V17: gri bisiklet zincir dişlisinin yakını, üç cıvatadan biri gevşek ve kalkık (beyaz rondelalı, lila, soketi yavaş döner), yanında yatan L alyan anahtarı; şeftali zemin, yazı yok), **`raflar`** (26 Kasım, V17: arka depo rafı; üst rafta beş sıralı kutu, orta rafta zincir dişlisi + iç lastik halkası + iki kutu, alt raf boş ve tozlu, havada süzülen toz; yazı ve simge yok). Yeni sahne `KK.hayalSahneler`'e eklenir. Figür çizilirse el kuralı: sahnelerde **el çizilmez**; kollar gizli, yüzler sade.
+Konuşanın yanında açılan kesik kâğıt bulut balonu (kabarcıklı kuyruk konuşanın yüzüne uzanır; `t0`'da büyüyerek açılır, `t1`'de solar) ve içinde mini sahne. `kim` hayali kuran/anlatan karakter; bulut kadrajın **boş tarafında** durur (danışmanda yüzün solu-üstü, konukta sağ-üst; geniş planda iki karakterin arası-üstü, plan geçişinde yumuşak taşınır) ve yüzü kapatmaz. Bitişik girdiler (aralık < 0,3 sn, aynı `kim`) tek bulutta sahne değişimidir; `t0`'ı cümledeki ilgili kelimenin `hizalama.json` zamanına koy. Danışmanda bulut en geniş `'danisman-genis'`te, en küçük `'danisman-yakin'`te görünür; hayal anlarında `'danisman'`/`'danisman-genis'` kullan. **Hayalin hayal olduğu belli olsun diye ortak hayal paleti (`KK.HP`):** bulut içi soluk pastel (krem-lavanta zemin `#ECE6F6`, pastel mavi/gül/nane/tereyağı/lila, en koyu ton tozlu mor `#7E7699`; siyah ve koyu kahve yok), üstüne lavanta buğu ve kenarda vinyet; bulut kenarı yumuşak beyazımsı, parıltı halesi ve küçük yıldız noktaları vardır. Oda paleti (hardal, terracotta, koyu mavi) bulut içine girmez; yeni sahne yazarken yalnız `HP` renklerini kullan. Sahneler (yerel kutu ±50×±40 birim, `(g, e, t)`): `tatil` (plaj, palmiye, güneş, bavul), `tartisma` (iki konuşma balonu, yüzsüz iki siluet), `terfi` (masa, evrak, yıldız, tebrik kutusu), `pazartesi` (yorgun figür, kahve, saat 8:00), `yeniev` (ev, sallanan anahtar), `taksit` (takvim, fatura, düşen paralar), `telefon` (ekranda yüzük/yıldız/ev/kalp kartları kayar), `siralar`, `yollar`, `cay`, `dertler`, `yanyana`, `yemek`, `yuzler`, `arkakoltuk` (25 Kasım; V4/V13/V14 için), **`vida`** (26 Kasım, V17: gri bisiklet zincir dişlisinin yakını, üç cıvatadan biri gevşek ve kalkık (beyaz rondelalı, lila, soketi yavaş döner), yanında yatan L alyan anahtarı; şeftali zemin, yazı yok), **`mesaj`** (27 Kasım, V26: tek balonlu telefon, balonda "tamam", altında üç nokta sırayla yanar; `mesajSessiz` aynısı noktasız), **`gece`** (27 Kasım, V26: yuvarlak pencerede hilal ay yukarı kayar, 3 krem yıldız teker teker solar), **`raflar`** (26 Kasım, V17: arka depo rafı; üst rafta beş sıralı kutu, orta rafta zincir dişlisi + iç lastik halkası + iki kutu, alt raf boş ve tozlu, havada süzülen toz; yazı ve simge yok). Yeni sahne `KK.hayalSahneler`'e eklenir. Figür çizilirse el kuralı: sahnelerde **el çizilmez**; kollar gizli, yüzler sade.
 
 ### El kuralı (MARKA.md 8)
 
@@ -189,6 +216,49 @@ Açık elde **5 parmak** (dört parmak + başparmak, yuvarlak uçlu, ince çizgi
 - Danışman ve konuk kolları sabit parçalar (dinlenme / jest); iki arası geçiş .35 sn'lik yumuşak solmadır.
 - Konuğun ayakta ya da giriş animasyonu yok (karar gereği). Çocuk/yaşlı konuk için ayrı gövde ölçüsü yok; yetişkin gövdesi, saç/giysi ile ayrışır.
 - Gerçek v2 sesi (Mia + konuk sesi) ile henüz denenmedi; örnek test sentetik zamanlarla yapıldı.
+
+## Hemdem Işık — `style: 'isik'` (1 Aralık 2026, geçerli v2 stili)
+
+İçerik sahibi Kesik Kâğıt'ın tutmadığını (yakın plan tek yüz, hep aynı koltuk, tek düze kapaklar) görüp yeni dili seçti. İlham: büyük bir Türkçe reels sayfasının en çok izlenen videoları incelendi (ilkeler alındı, çizimleri kopyalanmadı). İlkeler:
+
+- **Oda yalnızca çerçeve** (açılış, kapanış). Videonun çoğu, konuğun anlattığı duyguyu gösteren **görsel benzetme sahnelerinde** geçer; her sahne ayrı bir dünya, kapaklar birbirine benzemez.
+- **Duyguyu yüz değil benzetme taşır:** figürler küçük ve sade (kapalı huzurlu göz, küçük gülümseme), ışık ve nesne anlatır (sırtların değdiği yerden doğan ışık, birleşen buhar).
+- **Işıkla anlatılan tek görsel fikir** (`IS.glow`, `IS.koni`, `IS.gunIsigi`, `IS.dark`), gravür gibi ince tarama (`IS.sh`), kum dokusu (motor her karede ekler).
+- **Vakit serbest, gece zorunlu değil:** `IS.VAKIT` (`gece`, `sabah`, `gunduz`, `aksam`: gök, duvar, yer, ışık rengi, önerilen karanlık), `IS.gok`, `IS.pencere(..., { vakit, cisim, bulut })`, `IS.gunes`, `IS.bulut`. Vakit sahnenin duygusuna göre seçilir, video içinde değişebilir. Gündüz örneği: `ornekler/isik-gunduz.js` (sabah mutfağı).
+- **Örnekler kalıp değildir:** deneme filmlerindeki motifler (gece penceresi, sırt sırta ışık, çay buharı) ilkeyi gösterir; her video görüntüsünü kendi konusundan çıkarır, aynı motif art arda tekrar edilmez.
+- **3–5 sn'de bir yeni görüntü**, çekim içinde kamera yavaşça yaklaşır, kesmede kısa karartma (`IS.cekimler`).
+- **Büyük beyaz altyazı** (Nunito 800, 54 px, en çok 2 satır × 680 px, y 1330), parşömen yok. Kapak sorusu serif (`IS.kapak`, y 330–430).
+
+Kod: `isik.js` (`window.IS`), minyatür motorunun `M`'sine yaslanır (`M.c`, `M.k`, `subs: 'ses'`, `hizalama.json` aynen çalışır). Örnek: `ornekler/isik-deneme.js` (12 sn, sessiz, 3 çekim). İlk el yapımı deneme: `../tasarim/yeni-gorsel-deneme/`.
+
+```js
+window.FILM = {
+  style: 'isik', subs: 'ses', kapanis: 2.5, seed: 3,
+  render(g, t, M, IS) {
+    IS.cekimler(g, t, [
+      { a: 0,          b: M.c(3).bas, ciz: (g, u) => { /* oda: IS.koltuk + IS.kisi (konuk) + IS.danisman */ }, odak: [540, 1000] },
+      { a: M.c(3).bas, b: M.c(6).bas, ciz: (g, u) => { /* benzetme sahnesi */ } },
+      { a: M.c(6).bas, b: 999,        ciz: (g, u) => { /* kapanış */ }, yaklas: .05 },
+    ]);
+  },
+  overlay(g, t, M, IS) { IS.kapak(g, ['Yanında susabildiğin', 'biri var mı?'], IS.ramp(t, M.c(9).bas, .8)); },
+};
+```
+
+| Araç | Ne yapar |
+|---|---|
+| `IS.sh(g, yol, renk, tarama=.16, capraz=0, kontur=3)` | düz renk + tarama gölgesi + çapraz tarama + mürekkep kontur |
+| `IS.glow(g, x, y, r, renk, a)`, `IS.dark(g, x, y, r0, r1, a)`, `IS.koni(...)` | sıcak hale (screen); ışıktan uzaklaştıkça kararma; lamba ışık konisi |
+| `IS.pencere(g, x, y, w, h, { vakit, cisim, bulut, yuvarlak })` | pencere ya da yuvarlak lombar; içinde vakte göre gök (varsayılan gece) |
+| `IS.VAKIT`, `IS.gok(g, yol, x, y, w, h, { vakit, cisim, bulut })`, `IS.gunes`, `IS.bulut`, `IS.gunIsigi(g, noktalar, a)` | vakit paletleri; gök (güneş/ay, bulut, yıldız); pencereden düşen gün ışığı lekesi |
+| `IS.kisi(g, x, y, s, dir, o)` | oturan figür (yandan). `o.yer`: yerde, dizler yukarıda. `sacOn: 'kisa' 'uzun' 'topuz'`, `gozluk`, `gozAcik`, `gulum: false`, `egim`, `kol: [omuz, dirsek, el]`, `elde(g, s)` |
+| `IS.koltuk`, `IS.danisman(g, x, y)`, `IS.yumruk` | yandan koltuk; sabit danışman (topuz, gözlük, teal, defter); kapalı el (el kuralı: başparmak yok) |
+| `IS.cekimler(g, t, [{a, b, ciz(g, u, t), odak, yaklas}], { acilisKarart, kapanisKarart })` | çekim içi yavaş yaklaşma, kesmede .3+.35 sn karartma |
+| `IS.yaz(g, metin, { y, size, alpha })`, `IS.drawSubs` | beyaz altyazı (motor `subs`'u kendisi çizer) |
+| `IS.kapak(g, satırlar, a)`, `IS.imza(g, a)` | kapak sorusu, "hemdem" imzası |
+| `IS.ramp(t, a, d)`, `IS.P(fn)`, `IS.C` | yumuşak rampa, Path2D, palet |
+
+Bilinen sınırlar (ilk sürüm): figür yalnız oturan/yandan (ayakta ve önden yok); yüz ifadesi çok sade; konuk görünümü elle `kisi` seçenekleriyle verilir (Kesik Kâğıt'ın `konuk` kartı parametreleri bu stilde yok). Konuk görseli (`konuk-gorsel.png`) bu stilde `IS.kisi` ile oda karesi olarak çizilir.
 
 ## Eskiz (eski)
 
@@ -408,3 +478,11 @@ Yüz asla çizilmez. Gerçek kişiler portre olarak çizilmez.
 - Kalem sesi ve ortam sesi motor tarafından üretilmez. Müzik `muzik-uret.js` ile üretilir.
 - El ve parmak, kalabalık, yüz ifadesi, hızlı aksiyon çizilmez (görsel planda yedeğe düş).
 - Figürler basit ve sembolik; amaç tanınmak değil, kendini koyabileceğin bir yer bırakmak.
+
+- `film.el[]` girdisine isteğe bağlı `gecis` (sn, varsayılan .35) ve `opak: true` (jest kalkış/inişinde dinlenme kolu tam opak kalır; çapraz solmadaki yarı saydam kol/çift el önlenir). V26 plan 11 için eklendi (27 Kasım); varsayılan davranış değişmedi (V17/V15 karesi önce/sonra özdeş).
+
+> **30 Kasım 2026 (isteğe bağlı, geriye dönük uyumlu):** `ust: { desen: 'kareli', desenRenk }` gövde ve kolları ekose (zemin = `renk`, bantlar = `desenRenk`, yarı saydam; kırmızı + siyah = bufalo ekosesi) yapar.
+> Verilmezse hiçbir şey değişmez. V29 Rıza'da kullanıldı; `sac.stil: 'kel'` ile yanlardaki saç parçası istenmiyorsa `sac.renk` ten rengi verilir.
+
+- 30 Kasım: `sac.stil: 'kisa-duzgun-dagin'` kisa-dagin ailesinin düzgün hali (kısa, yuvarlak uçlu, düzenli tutamlar); `kisa-dagin` değişmedi.
+- 30 Kasım: `gozlukTur: 'ince-kare'` ince (3 px) kare/yuvarlatılmış dikdörtgen çerçeve; `kalin-kare` değişmedi.

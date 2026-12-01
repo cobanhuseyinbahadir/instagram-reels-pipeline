@@ -182,6 +182,22 @@ Dosyayı yazdıktan sonra cevabında şunları ver:
 
 ---
 
+## Işık modu: Hemdem v2, Hemdem Işık (`Stil: Işık`, 1 Aralık 2026; geçerli v2 stili)
+
+`durum.md`'de `Stil: Işık` yazıyorsa (2 Aralık 2026'dan itibaren v2 videolarının varsayılanı) aşağıdaki Kesik Kâğıt modu **yerine** bu çalışır. Danışman + konuk yapısı aynı kalır ama **oda yalnızca çerçevedir**: açılış (konuk derdini söyler) ve kapanış. Videonun çoğu, konuğun anlattığı duyguyu gösteren **görsel benzetme sahnelerinde** geçer. Motor ve ilkeler: `motor/README.md` → "Hemdem Işık"; örnek `motor/ornekler/isik-deneme.js`; ilk deneme `tasarim/yeni-gorsel-deneme/`.
+
+Planın kuralları:
+- **Örnekler kalıp değildir** (1 Aralık 2026, içerik sahibi): deneme filmindeki gece, sırt sırta oturma, aradaki ışık, çay buharı yalnızca ilkeyi gösterir. Her videonun görüntüsü kendi konusundan çıkar; aynı motif (ışık topu, buhar, gece penceresi, sırt sırta) art arda videolarda tekrar edilmez. Bir motifi kullanmadan önce son 3 videonun planına bak. Tek örneğe yaslanmak görsel gücü zayıflatır.
+- **Vakit sahnenin duygusuna göre** seçilir, gece zorunlu değildir: sabah (umut, yeni başlangıç), gündüz (neşe, sıradan sevgi), akşam (buruk tatlılık, kavuşma), gece (sükûnet, sır, yakınlık). Bir video içinde vakit değişebilir. Araçlar: `IS.VAKIT`, `IS.gok`, `IS.pencere({ vakit })`, `IS.gunes`, `IS.bulut`, `IS.gunIsigi`; gündüz örneği `motor/ornekler/isik-gunduz.js`.
+- **6–9 çekim**, her biri cümlelere bağlı (`M.c(n).bas`), her 3–6 sn'de yeni bir görüntü. 1. çekim oda (konuk + danışman, yandan), son çekim kapanış görüntüsü + kapak sorusu; aradakiler benzetme sahneleri. Danışmanın kavramı adlandırdığı an için odaya kısa dönüş olabilir. Odanın ışığı da vakte uyar (gündüz pencere ışığı, gece lamba).
+- **Her çekimde tek bir görsel fikir**; ışık, renk, nesne ya da gölge anlatır. Duygu yüz ifadesine yüklenmez; figürler küçük ve sade.
+- **Her sahne ayrı bir dünya** (oda, sokak, mutfak, park, vapur, balkon, pazar yeri…); aynı mekân iki kez arka arkaya gelmez.
+- Çekim içinde kamera yavaşça yaklaşır (`yaklas` .04–.08), kesmede kısa karartma. Işığın açılması, buharın kıvrılması, gölgenin büyümesi gibi **çekim içi hareket** her çekimde en az bir tane.
+- Altyazı büyük beyaz yazı (y 1330, en çok 2 satır); önemli görüntü y 1250'nin üstünde kalır. Kapak sorusu kapanış çekiminde, y 300–470 bandında.
+- Olumlu duygu turu (1 Aralık 2026): sıcak, gülümseten benzetmeler; son görüntü aydınlık.
+
+Plan biçimi eski moddaki çekim tablosudur (çekim, cümleler, mekân, görsel fikir, ışık, hareket, kamera, geçiş) + başlıkta `Stil: Işık`.
+
 ## v2 modu: Hemdem v2, Kesik Kâğıt (`Stil: Kesik Kâğıt`, 24 Kasım 2026)
 
 v2'de sabit bir terapi odası, sabit kadın danışman ve her videoda yeni bir konuk vardır; **5–9 çekimli kurgu, altın nesne, yürüyen kamera, geçiş türleri ve mekân tasarımı yoktur.** İşin, konuşana kesme/zoom planıdır: kimin ne zaman, hangi kadrajda göründüğü, konuşmayan karakterin ne yaptığı, hangi anda el jesti olduğu. Karar gerekçeleri: `MARKA.md` 8 → "Hemdem v2"; motor şeması: `motor/README.md` → "Kesik Kâğıt (v2)".

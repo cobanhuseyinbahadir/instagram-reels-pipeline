@@ -6,6 +6,11 @@
 <link rel="stylesheet" href="node_modules/@fontsource/caveat/500.css">
 <link rel="stylesheet" href="node_modules/@fontsource/caveat/600.css">
 <link rel="stylesheet" href="node_modules/@fontsource/nunito/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/nunito/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/nunito/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/rozha-one/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/gloock/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/abril-fatface/400.css">
 <link rel="stylesheet" href="node_modules/@fontsource-variable/fraunces/full.css">
 <link rel="stylesheet" href="node_modules/@fontsource-variable/fraunces/full-italic.css">
 <style>
@@ -20,6 +25,7 @@
 <script src="crayon.js"></script>
 <script src="kesik-kagit.js"></script>
 <script src="kesik-kagit-hayal.js"></script>
+<script src="isik.js"></script>
 <script>
   // Film dosyası ?film=<dosya yolu> ile verilir. Dosya window.FILM'i tanımlar:
   // Eskiz:    { duration, fps?, paper, ink, accent, seed?, subs?, setup(E)?, render(g, t, E) }
@@ -39,6 +45,11 @@
           document.fonts.load(`500 64px 'Caveat'`, sample),
           document.fonts.load(`600 64px 'Caveat'`, sample),
           document.fonts.load(`600 46px 'Nunito'`, sample),
+          document.fonts.load(`800 100px 'Nunito'`, sample),
+          document.fonts.load(`900 100px 'Nunito'`, sample),
+          document.fonts.load(`400 100px 'Rozha One'`, sample),
+          document.fonts.load(`400 100px 'Gloock'`, sample),
+          document.fonts.load(`400 100px 'Abril Fatface'`, sample),
           document.fonts.load(`400 92px 'Fraunces Variable'`, 'Hemdem'),
           document.fonts.load(`500 50px 'Fraunces Variable'`, sample),
           document.fonts.load(`italic 500 50px 'Fraunces Variable'`, sample),
@@ -48,6 +59,11 @@
           // Hemdem v2: oda, koltuklar, gövdeler SVG'den bir kez tuvale çevrilir (asenkron)
           M.setup(g, FILM); await KK.setup(g, FILM);
           if (FILM.setup) FILM.setup(M, KK);
+        } else if (FILM.style === 'isik') {
+          // Hemdem Işık (1 Aralık 2026): ses altyazısı büyük beyaz yazıyla bölünür (en çok 2 satır × IS.subW)
+          M.subFont = IS.subFont(); M.SUB_MAXW = IS.subW * 2 - 40 + 110;
+          M.setup(g, FILM); IS.setup(g, FILM.seed || 11);
+          if (FILM.setup) FILM.setup(M, IS);
         } else if (FILM.style === 'crayon') {
           M.setup(g, FILM); CR.setup(g);
           if (FILM.setup) FILM.setup(M, CR);
@@ -83,6 +99,16 @@
       M.subY = FILM.subY ?? 1440; M.subKapat = !!FILM.subKapat;
       M.drawSubs(g, FILM.subs, tp);
       if (FILM.overlay) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); FILM.overlay(g, tp, M, KK); g.restore(); }
+      if (window.INSTA_MASKE || FILM.instaMaske) M.instaMaske(g);
+      return true;
+    }
+    if (FILM.style === 'isik') {
+      // Hemdem Işık: koyu zemin, tarama ve kum dokusu, beyaz altyazı; bordür ve parşömen yok
+      M.lwK = 1; IS.begin(g, tp);
+      g.save(); FILM.render(g, tp, M, IS); g.restore();
+      IS.end(g);
+      IS.drawSubs(g, FILM.subs, tp);
+      if (FILM.overlay) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); FILM.overlay(g, tp, M, IS); g.restore(); }
       if (window.INSTA_MASKE || FILM.instaMaske) M.instaMaske(g);
       return true;
     }
