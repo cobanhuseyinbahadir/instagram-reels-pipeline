@@ -36,6 +36,8 @@
 - **Sesli okunabilirlik:** Sesli okuyunca takılan cümle var mı?
 - **Süre ve tempo:** Hedef 70–80 kelime, en fazla 85 *(15 Kasım, ElevenLabs sesine göre)*; acele etmeyen bir tempo (~2 kelime/sn, duraklar ayrı). Video hedefi 40–45 sn, **üst sınır 50 sn** 🔴 *(15 Kasım; 12 Kasım'daki "süre aşılabilir" kuralının yerini aldı)*. Sınırın içinde anlam yoğunluğu öncelikli: önce boş ve tekrar eden cümleler çıkar, güçlü bir sahne en son. Güçlü sahneyi çıkarmak gerekiyorsa içerik sahibine sorulur.
 
+> **3 Aralık 2026, içerik sahibi: Hemdem v2 (danışman + konuk) SONLANDIRILDI; tek anlatıcıya dönüldü.** Bu dosyadaki v2, Işık ve Kesik Kâğıt (danışman + konuk) bölümleri **artık kullanılmaz**; yalnızca tarihçe olarak durur, silinmedi. Yeni videolar tek anlatıcılı eski hatla yapılır (Z/K/Ö kodları; stil Minyatür, Crayon ya da deneme aşamasındaki Kâğıt Dünyası). Konuk kartı, iki sesli ses, konuk görseli ve `V…` kodu yoktur. Karar: `arsiv/dersler.md` (3 Aralık).
+
 ## 2b. Hemdem v2: konuk kartı ve metin *(24 Kasım 2026; v2 videolarda bu bölüm 2'nin yerine geçer, eski Sav, 70–80 kelime ve 50 sn kriterleri uygulanmaz; yargılamama, havada kalan yok, sesli okunabilirlik, ton ve revizyon kuralı geçerli kalır)*
 Şef kartı ve metni **birlikte** değerlendirir ve içerik sahibine birlikte tasvir eder.
 - **Kart tam ve kısa:** Kim, dert ve ilk cümle, kavram, görünüm, duruş ve ses, kırmızı çizgi notu var mı; kart kısa ve net mi?
@@ -58,6 +60,7 @@
 - **Sahneli akış:** Video 5–9 çekimden mi oluşuyor (her biri 3–7 sn, 1–3 cümleye bağlı)? Her çekimde gerçek bir aksiyon ve hareket eden bir kamera var mı? Çekimler beş geçişten biriyle mi bağlanıyor? Tek resim + zoom kabul edilmez. 🔴 *(15 Kasım: içerik sahibi "bu video değil, sabit bir fotoğraf" dedi)*
 - **İnsan, simge değil:** Duygular simgeyle değil duruşla, mesafeyle, ışıkla anlatılıyor mu? Aynı sahnedeki figürler birbirinden ayırt ediliyor mu? *(İçerik sahibinin kriteri, 12–13 Kasım)*
 - **Tanınabilirlik:** Her çekim sesi kapalıyken tanınıyor mu? Belirsiz şekil, alakasız süs öğesi, sonradan beliren fazladan nesne yok mu? 🔴
+- **Kâğıt Dünyası** *(3 Aralık 2026)*: Mekân pastel kâğıt dünya mı (tahta masa değil)? Çiçek, kalp, yol süsü var mı? Gereksiz nesne (telefon gibi) yok mu? Figürler kadrajda simetrik ortalı mı? İlk cümle altyazıda bölünmüyor mu? Bir cümleye bağlı aynı sahne uzun tutulmamış mı? Doygun kırmızı yalnız motif nesnesi (ip) mi? 🔴
 - **Stile uygunluk:** Plan `durum.md`'deki Stil'e (minyatür | crayon) uyuyor mu? Minyatürde altın varak/lacivert gökyüzü, crayonda yıkama + beyaz mum çizgisi + yumuşak ışık; stile ait olmayan öğe (crayonda altın/parıltı halkası, minyatürde yıkama) yok mu? Kadın figürlerin saç/örtü seçimi yazılı mı? 🔴 *(19 Kasım)*
 - **Altın ve ışık (minyatür):** Tek bir ana altın nesne var mı, ışık gelene kadar sönük mü, ışığın dokunuşu hikâyenin dönüm anına mı denk geliyor?
 - **Altyazı ritmi:** Her altyazı en az 1.2 sn; çok kısa cümleler birleştirilmiş mi? Altyazı koşturmuyor mu? *(İçerik sahibinin kriteri)*
@@ -106,5 +109,6 @@
 - **Son satır:** İzleyiciyi kendi hikâyesini yazmaya davet eden açık bir soru mu?
 - **Gönderme daveti:** Videonun ilişkisine özel, kalıp olmayan bir "ona gönder" daveti var mı, önceki paketlerdekiyle aynı değil mi? *(16 Kasım)*
 - **Paylaşıma hazırlık:** Paket Şef'in kopyalayıp yapıştırabileceği bloklarda mı; `final-instagram.mp4` (10 MB altı) var mı? *(16 Kasım)*
+- **Alt metin ve açıklama videoyla uyumlu mu** *(3 Aralık 2026, Kırmızı ip: alt metin eski sahneyi "ahşap masa" diye anlatıyordu)*: Alt metin videonun gerçek görüntüsünü (stil, mekân) anlatıyor mu? Açıklama videonun metnini baştan sona yeniden anlatmıyor, kısa ve sade mi? Şef sunmadan önce kendisi okur. 🔴
 - **Profil ızgarası:** Paylaşım ekranında kapağın ızgara önizlemesi (3:4) kontrol edildi mi; kartuş kesilmeden ve önceki kapaklarla aynı hizada görünüyor mu? *(17 Kasım)*
 - **Yapay zekâ etiketi ve açık kontroller:** Paket, "Yapay zekâ bilgisi" etiketini ve yayından önce zorunlu açık kontrolleri hatırlatıyor mu?

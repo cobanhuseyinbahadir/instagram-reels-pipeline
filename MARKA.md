@@ -176,6 +176,8 @@ Mum boya ve sulu boya çocuk kitabı sıcaklığı: **grenli kâğıt, tarama iz
 - Zemin kâğıt rengidir; palet sıcak ve doygun ama pastel değil (kırmızımsı kanepe, çam yeşili halı, lacivert gece camı, safran ışık). Neon yok.
 - Tarama ve kâğıt beneği abartılmaz; yüz ve küçük nesnelerde okunurluk önce gelir.
 
+> **3 Aralık 2026, içerik sahibi: Hemdem v2 (danışman + konuk) SONLANDIRILDI; tek anlatıcıya dönüldü.** Bu dosyadaki v2, Işık ve Kesik Kâğıt (danışman + konuk) bölümleri **artık kullanılmaz**; yalnızca tarihçe olarak durur, silinmedi. Yeni videolar tek anlatıcılı eski hatla yapılır (Z/K/Ö kodları; stil Minyatür, Crayon ya da deneme aşamasındaki Kâğıt Dünyası). Konuk kartı, iki sesli ses, konuk görseli ve `V…` kodu yoktur. Karar: `arsiv/dersler.md` (3 Aralık).
+
 ### Hemdem v2: Danışman ve konuk, Kesik Kâğıt *(24 Kasım 2026; deneme aşaması, agent talimatları uyarlandı, motor işleniyor)*
 
 Seri yeni bir kurguya geçiyor: **sabit mekân ve sabit danışman, her videoda yeni konuk.** Karar gerekçesi: takipçi olmayan izleyici %83–99; sabit karakter ve mekân tanınma ve gönderme hissi verir. Eski söz/kelime (Sav) izi taşıması zorunlu değil.

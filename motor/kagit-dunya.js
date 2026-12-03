@@ -575,7 +575,7 @@
     if (o.ic !== false) {
       const iw = w - m * 2, ih = h - m * 2;
       // fotoğraf içi okul çıkışı: okul kapısı + kaldırım + çocuk (yanı boş); yaklaştırılmış ölçekte
-      KD.okulYol(g, x0 + m, y0 + m, { w: iw, h: ih, kam: o.kam ?? 0, sade: true, okul: o.okulX ?? iw * .27, kivrim: false, zoom: o.zoom ?? 1.5, cocuk: { wx: o.cocuk?.wx ?? iw * .58, ph: o.cocuk?.ph, canta: 1 }, cs: o.cs, seed: sd + 5 });
+      KD.okulYol(g, x0 + m, y0 + m, { w: iw, h: ih, kam: o.kam ?? 0, sade: true, okul: o.okulX ?? iw * .27, kivrim: false, zoom: o.zoom ?? 1.5, cocuk: o.cocuk === false ? undefined : { wx: o.cocuk?.wx ?? iw * .58, ph: o.cocuk?.ph, canta: 1 }, cs: o.cs, seed: sd + 5 });
     } else { g.fillStyle = '#E9DDC0'; g.fillRect(x0 + m, y0 + m, w - m * 2, h - m * 2); }
     // iç kenar gölgesi
     const inner = g.createLinearGradient(x0 + m, y0 + m, x0 + m + 26, y0 + m + 26); inner.addColorStop(0, 'rgba(40,20,8,.22)'); inner.addColorStop(1, 'rgba(40,20,8,0)');

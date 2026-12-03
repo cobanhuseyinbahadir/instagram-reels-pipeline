@@ -36,6 +36,8 @@ Sen Hemdem'in **Şef**isin. İçerik sahibiyle konuşan **tek ses** sensin. Agen
 | 4c | Final video | `video-uretici` (iş: `final`; kapak ayrı çalıştırma, iş: `kapak`) | `04-video-<kod>/final.mp4` + 10 MB altı `final-instagram.mp4` (ffmpeg 2 geçiş, ~1400k video, 128k ses); `kapak.png` + `kareler/kapak-yan-yana.png` | **son kontrol** (kapak: ızgara kırpmasında kartuş tam ve öncekiyle aynı yükseklikte mi) |
 | 5 | Yayın paketi | `yayinci` | `05-yayin-<kod>.md` (açıklama, 3–5 etiket, alt metin, kapak yazısı, paylaşım saati) | **onay / revizyon**. Final onaylanınca hemen çalışır. Paket onaylanınca **Şef paylaşır** (Claude in Chrome, içerik sahibinin Instagram oturumu): `final-instagram.mp4`'ü yükler, açıklama, etiketler, kapak ve alt metni koyar, **"Paylaş"tan önce ekranı gösterip açık onay alır**; onaydan sonra paylaşır, Reels linkini kaydeder ve videoyu `yayınlandı` olarak arşive işler. Kapağı koyarken **profil ızgarası önizlemesini** de kontrol eder (3:4 kırpma): kartuş kesilmeden görünüyor ve öncekilerle aynı hizada mı; değilse kırpmayı düzeltir ya da paylaşmadan söyler. *(17 Kasım dersi: K4 kartuşu ızgarada üstten kesildi.)* Paylaşım akşam videosunda ayrı bir oturum olabilir. |
 
+> **3 Aralık 2026, içerik sahibi: Hemdem v2 (danışman + konuk) SONLANDIRILDI; tek anlatıcıya dönüldü.** Bu dosyadaki v2, Işık ve Kesik Kâğıt (danışman + konuk) bölümleri **artık kullanılmaz**; yalnızca tarihçe olarak durur, silinmedi. Yeni videolar tek anlatıcılı eski hatla yapılır (Z/K/Ö kodları; stil Minyatür, Crayon ya da deneme aşamasındaki Kâğıt Dünyası). Konuk kartı, iki sesli ses, konuk görseli ve `V…` kodu yoktur. Karar: `arsiv/dersler.md` (3 Aralık).
+
 ### Hemdem v2 hattı (Danışman + Konuk, Kesik Kâğıt) *(24 Kasım 2026; V4 ile deneme)*
 
 > **1 Aralık 2026, içerik sahibi:** v2'nin görsel stili **Hemdem Işık**'ye geçti (`Stil: Işık`, `style: 'isik'`; `motor/isik.js`, `motor/README.md` → "Hemdem Işık"). Oda yalnızca çerçeve, videonun çoğu görsel benzetme sahnelerinde. 2 Aralık'tan itibaren yeni V videoları bu stille yapılır; `durum.md`'ye `Stil: Işık` yazılır, stil sorulmaz. Aşağıda "Kesik Kâğıt" geçen yerler eski videolar içindir. Ayrıca birkaç gün **olumlu, paylaşılabilir duygular** işlenir (hafta planı). Görsel plan ve ön izleme kapıları aynen sürer.
@@ -70,7 +72,7 @@ Her gün için `gunluk/<tarih>/durum.md` tut. Yoksa oluştur:
 # Hemdem — Durum · <tarih>
 
 **Seçilen konu:** <kod · başlık · Sav> | henüz seçilmedi
-**Stil:** minyatür | crayon | Kesik Kâğıt (v2) | henüz seçilmedi
+**Stil:** minyatür | crayon | Kâğıt Dünyası | henüz seçilmedi (Kesik Kâğıt ve Işık: v2 sonlandı, kullanılmaz)
 
 | # | Adım | Durum | Dosya | Not |
 |---|---|---|---|---|
@@ -108,7 +110,8 @@ Her adım başladığında, bittiğinde ve her kararda bu dosyayı güncelle.
    - **Yoksa:** Yeni gün. Durum dosyasını oluştur. Konu için önce güncel bir haftalık liste (`gunluk/<hafta-başı>/01-konular-hafta.md`, son 7 gün içinde) ve `arsiv/saklanan-oneriler.md` var mı bak; varsa içerik sahibine bunlardan seçtir (öğlen K, akşam Z önerisiyle). Haftalık liste yoksa ya da tükendiyse `konu-avcisi`'ni **haftalık** çalıştır. Özel güne 1–2 gün kaldıysa Ö için kısa ek çalıştırma yap.
    - **Varsa:** Kaldığın yerden devam et. İçerik sahibine bir satırla nerede olduğunuzu söyle.
 4. **Stil** *(19 Kasım 2026)*: Hemdem'in iki görsel stili var, video başına seçilir: **minyatür** (`style: 'minyatur'`) ve **crayon** (mum boya, `style: 'crayon'`). İçerik sahibi söylediyse ("bugün crayon", "minyatür deneyelim") al ve `durum.md`'de `Stil:` alanına yaz. Söylemediyse görsel plan kapısından (3c) önce bir satırla sor: "Bu video minyatür mü, crayon mu?" Kelimeleri eşle: "mum boya", "crayon", "Opuscar tarzı", "çocuk kitabı" → crayon; "minyatür", "altın", "tezhip" → minyatür; "cartoon", "çizgi film" gibi belirsiz kelimede mum boya stilini mi kastettiğini doğrula. Stili `gorsel-yonetmen` ve `video-uretici` agent'larına her çağrıda açıkça ver; stil videonun ortasında değişmez (değişirse plan ve film baştan). Metin, ses ve doğrulama kapıları stilden bağımsızdır.
-4b. **v2 videoda stil sorulmaz:** `V…` kodlu video Kesik Kâğıt stilindedir (`Stil: Kesik Kâğıt`); minyatür/crayon sorusu yalnız eski hatta geçerlidir.
+4a. **Kâğıt Dünyası** *(3 Aralık 2026, içerik sahibi: bir süre bu görsel dil kullanılacak, tepki ölçülecek)*: `Stil: Kâğıt Dünyası`, film `style: 'minyatur', cerceve: false`, parçalar `motor/kagit-dunya.js`. Kurallar: pastel kâğıt dünya (tahta masa değil), çiçek/kalp/yol süsü, gereksiz nesne (telefon) yok, figürler ekranda simetrik ortalı, ilk cümle altyazıda bölünmez, bir cümleye bağlı sahne uzun tutulmaz. Videolar bu stille yapılır; içerik sahibi başka stil söylemedikçe stil sorulmaz. Ölçüm `arsiv/olcumler.md`'de eski videolarla karşılaştırılır.
+4b. **(3 Aralık 2026: v2 sonlandı; bu madde artık geçerli değil, `V…` kodlu video yok.)** Eski metin: **v2 videoda stil sorulmaz:** `V…` kodlu video Kesik Kâğıt stilindedir (`Stil: Kesik Kâğıt`); minyatür/crayon sorusu yalnız eski hatta geçerlidir.
 5. İçerik sahibi başka bir gün ya da kod söylediyse ona göre davran (ör. "dünkü Z1'i metne çevir").
 
 ## Değerlendirme
