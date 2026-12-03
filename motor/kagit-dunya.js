@@ -628,19 +628,71 @@
   KD.bulut = function (g, x, y, s, o = {}) {
     const pts = [[-1.5, 0]]; [[-1.0, .5], [-.35, .8], [.35, .7], [1.0, .45]].forEach(([cx, r]) => { for (let i = 0; i <= 6; i++) { const a = Math.PI + i / 6 * Math.PI; pts.push([cx + Math.cos(a) * r, Math.sin(a) * r]); } });
     pts.push([1.5, 0]);
-    K(g, pts.map(([px, py]) => [x + px * s, y + py * s]), '#F6F2E6', { z: .9, seed: o.seed ?? 3, amp: .8, step: 12, rimW: 3, fiber: .35 });
+    K(g, pts.map(([px, py]) => [x + px * s, y + py * s]), o.renk || '#F6F2E6', { z: .9, seed: o.seed ?? 3, amp: .8, step: 12, rimW: 3, fiber: .35 });
   };
   // KD.arka(g, { gok, yer, ufuk }) — tahta masa yerine pastel kâğıt dünyası: gök, bulut, uzak tepe, çim şeridi. Figür ayakları ufuktan aşağıda (varsayılan ufuk 1130).
+  // KD.arka(g, { vakit: 'gun'|'aksam'|'gece', t, gok, yer, ufuk, bulut }) — tahta masa yerine pastel kâğıt dünya: gök, bulut, uzak tepe, çim şeridi.
+  // 'aksam': leylak-şeftali gök, alçak güneş; 'gece': lacivert gök, kâğıt yıldızlar, hilal, ateş böcekleri. Figür ayakları ufuktan (varsayılan 1130) aşağıda.
+  // Figür/ağaç/hayvanları çizdikten SONRA KD.tonla(g, vakit) çağır: akşam sıcak, gece mavi ton bindirir.
+  KD.VAKIT = {
+    gun: { top: '#C3D5D3', alt: '#DCE6DC', tepe: '#B4CBA8', yer: '#A9BD90', yer2: '#98AF82', bulut: '#F6F2E6' },
+    aksam: { top: '#8F84AE', alt: '#F2BB92', tepe: '#9AA08C', yer: '#8CA079', yer2: '#7C9368', bulut: '#F4CBB0' },
+    gece: { top: '#1D2848', alt: '#3B4C7E', tepe: '#34456A', yer: '#3E5A55', yer2: '#34504A', bulut: '#56648C' },
+  };
+  KD.yildiz = function (g, x, y, s, o = {}) {
+    const p = []; for (let k = 0; k < 8; k++) { const a = k / 8 * TAU - Math.PI / 2, r = k % 2 ? s * .32 : s; p.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
+    g.save(); g.globalAlpha = o.a ?? 1; K(g, p, o.renk || '#F1DE9C', { z: .3, seed: o.seed ?? 3, amp: .3, step: 6, fiber: .3, rimW: 1.4, rim: '#FFF2C6' }); g.restore();
+  };
+  // KD.ay(g, x, y, r, { hilal }) — hilal (kâğıt, kenarı yırtık) ya da dolunay
+  KD.ay = function (g, x, y, r, o = {}) {
+    // yumuşak ay ışığı
+    { const gr = g.createRadialGradient(x, y, r * .6, x, y, r * 3.2); gr.addColorStop(0, 'rgba(255,244,200,.28)'); gr.addColorStop(1, 'rgba(255,244,200,0)'); g.fillStyle = gr; g.fillRect(x - r * 3.4, y - r * 3.4, r * 6.8, r * 6.8); }
+    if (o.hilal === false) {
+      K(g, circ(x, y, r, r, 30), '#F3E6BC', { z: 1, seed: 7, amp: .7, step: 8, rimW: 2.4, rim: '#FFF6D8' });
+      [[-.3, -.25, .22], [.28, .1, .16], [-.08, .38, .12]].forEach(([cx, cy, rr], i) => K(g, circ(x + cx * r, y + cy * r, rr * r, rr * r, 14), '#E4D4A2', { z: .2, seed: 10 + i, amp: .4, step: 6, rimW: 0, flat: true, fiber: .3 }));
+      return;
+    }
+    // hilal: dış daire eksi kaymış iç daire (kesişim noktaları hesapla, çokgeni birleştir)
+    const r2 = r * .93, cx2 = x + r * .3, cy2 = y - r * .1, N = 96;   // ince hilal
+    const out = [], inn = [];
+    for (let i = 0; i < N; i++) { const a = i / N * TAU, p = [x + Math.cos(a) * r, y + Math.sin(a) * r]; if (Math.hypot(p[0] - cx2, p[1] - cy2) > r2) out.push(p); }
+    for (let i = 0; i < N; i++) { const a = i / N * TAU, p = [cx2 + Math.cos(a) * r2, cy2 + Math.sin(a) * r2]; if (Math.hypot(p[0] - x, p[1] - y) < r) inn.push(p); }
+    // dış parçaları ve iç parçaları döngüsel sıralamaya göre kes (başlangıç boşluğunun sonrasından)
+    const rot = (arr, test) => { let k = arr.findIndex((p, i) => !test(arr[(i + arr.length - 1) % arr.length], p)); return k < 0 ? arr : arr.slice(k).concat(arr.slice(0, k)); };
+    const near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < TAU * r / N * 1.6;
+    const outR = rot(out, near), innR = rot(inn, near);
+    const last = outR[outR.length - 1];
+    const innO = Math.hypot(innR[0][0] - last[0], innR[0][1] - last[1]) < Math.hypot(innR[innR.length - 1][0] - last[0], innR[innR.length - 1][1] - last[1]) ? innR : innR.slice().reverse();
+    K(g, [...outR, ...innO], '#F3E6BC', { z: 1, seed: 7, amp: .5, step: 7, rimW: 2.4, rim: '#FFF6D8' });
+  };
   KD.arka = function (g, o = {}) {
-    const ufuk = o.ufuk ?? 1130, gok = o.gok || '#C3D5D3', yer = o.yer || '#A9BD90';
+    const v = o.vakit || 'gun', P = KD.VAKIT[v], ufuk = o.ufuk ?? 1130, t = o.t ?? 0, gok = o.gok || P.top, yer = o.yer || P.yer;
     K(g, rect(-140, -140, W + 280, H + 280), gok, { flat: true, rimW: 0, amp: 0, step: 60, seed: 2, fiber: .45 });
-    { const gr = g.createLinearGradient(0, -100, 0, ufuk); gr.addColorStop(0, 'rgba(120,150,160,.28)'); gr.addColorStop(1, 'rgba(255,248,230,.28)'); g.fillStyle = gr; g.fillRect(-140, -140, W + 280, ufuk + 140); }
-    if (o.bulut !== false) [[200, 360, 90], [820, 540, 110], [470, 160, 70], [900, 90, 60]].forEach(([x, y, s], i) => KD.bulut(g, x, y, s, { seed: i + 3 }));
-    // uzak tepe
-    { const p = [[-160, ufuk + 40], [-160, ufuk - 120]]; for (let x = -100; x <= W + 160; x += 70) p.push([x, ufuk - 110 + Math.sin(x * .006 + 1) * 60 + Math.sin(x * .017) * 20]); p.push([W + 160, ufuk + 40]); K(g, p, '#B4CBA8', { z: .8, seed: 12, amp: 1.2, step: 14, rimW: 2.6 }); }
-    // çim
-    { const p = [[-160, H + 160], [-160, ufuk]]; for (let x = -100; x <= W + 160; x += 60) p.push([x, ufuk + 8 + Math.sin(x * .008 + 2) * 18]); p.push([W + 160, H + 160]); K(g, p, yer, { z: 1.2, seed: 13, amp: 1.4, step: 14, rimW: 3 }); }
-    { const p = [[-160, H + 160], [-160, 1600]]; for (let x = -100; x <= W + 160; x += 60) p.push([x, 1600 + Math.sin(x * .01 + 4) * 16]); p.push([W + 160, H + 160]); K(g, p, o.yer2 || '#98AF82', { z: 1.2, seed: 14, amp: 1.4, step: 14, rimW: 3 }); }
+    { const gr = g.createLinearGradient(0, -100, 0, ufuk + 20); gr.addColorStop(0, v === 'gun' ? 'rgba(120,150,160,.28)' : 'rgba(0,0,0,0)'); gr.addColorStop(1, P.alt); g.globalAlpha = v === 'gun' ? 1 : 1; g.fillStyle = gr; g.fillRect(-140, -140, W + 280, ufuk + 160); g.globalAlpha = 1; }
+    if (v === 'gun') { const gr = g.createLinearGradient(0, -100, 0, ufuk); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(255,248,230,.28)'); g.fillStyle = gr; g.fillRect(-140, -140, W + 280, ufuk + 140); }
+    if (v === 'gece' || v === 'aksam') {
+      const R = rngf(31), nS = v === 'gece' ? 46 : 14;
+      for (let i = 0; i < nS; i++) { const x = 40 + R() * 1000, y = 60 + R() * (v === 'gece' ? 760 : 380), s = 7 + R() * 10, tw = .7 + .3 * Math.sin(t * 2 + i * 1.7); KD.yildiz(g, x, y, s, { a: tw * (v === 'aksam' ? .55 : 1), seed: i + 9 }); }
+    }
+    if (v === 'gece') KD.ay(g, 820, 300, 62);
+    if (v === 'aksam') {     // alçak güneş: tepenin arkasında yarım kâğıt daire + sıcak hale
+      const gr = g.createRadialGradient(780, ufuk - 190, 40, 780, ufuk - 190, 560); gr.addColorStop(0, 'rgba(255,214,150,.55)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(-140, 400, W + 280, 1000);
+      K(g, circ(780, ufuk - 190, 105, 105, 30), '#F6CE86', { z: .8, seed: 5, amp: .8, step: 8, rimW: 2.6, rim: '#FFE7B8' });
+    }
+    if (o.bulut !== false) [[200, 360, 90], [820, 540, 110], [470, 160, 70], [900, 90, 60]].forEach(([x, y, s], i) => { if (v === 'gece' && i > 1) return; KD.bulut(g, x, y, s, { seed: i + 3, renk: P.bulut }); });
+    { const p = [[-160, ufuk + 40], [-160, ufuk - 120]]; for (let x = -100; x <= W + 160; x += 70) p.push([x, ufuk - 110 + Math.sin(x * .006 + 1) * 60 + Math.sin(x * .017) * 20]); p.push([W + 160, ufuk + 40]); K(g, p, P.tepe, { z: .8, seed: 12, amp: 1.2, step: 14, rimW: 2.6, rim: v === 'gece' ? '#5C6E98' : undefined }); }
+    { const p = [[-160, H + 160], [-160, ufuk]]; for (let x = -100; x <= W + 160; x += 60) p.push([x, ufuk + 8 + Math.sin(x * .008 + 2) * 18]); p.push([W + 160, H + 160]); K(g, p, yer, { z: 1.2, seed: 13, amp: 1.4, step: 14, rimW: 3, rim: v === 'gece' ? '#6C8A82' : undefined }); }
+    { const p = [[-160, H + 160], [-160, 1600]]; for (let x = -100; x <= W + 160; x += 60) p.push([x, 1600 + Math.sin(x * .01 + 4) * 16]); p.push([W + 160, H + 160]); K(g, p, o.yer2 || P.yer2, { z: 1.2, seed: 14, amp: 1.4, step: 14, rimW: 3, rim: v === 'gece' ? '#6C8A82' : undefined }); }
+  };
+  // KD.tonla(g, vakit, a) — figürlerden sonra: akşam sıcak turuncu, gece mavi ton; gecede ateş böcekleri (t)
+  KD.tonla = function (g, vakit, a = 1, t = 0) {
+    if (vakit === 'aksam') { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = `rgba(255,196,150,${(.30 * a).toFixed(3)})`; g.fillRect(-200, -200, W + 400, H + 400); g.restore(); }
+    if (vakit === 'gece') {
+      g.save(); g.globalCompositeOperation = 'multiply'; { const gr = g.createLinearGradient(0, 0, 0, 1150); gr.addColorStop(0, `rgba(120,140,210,${(.06 * a).toFixed(3)})`); gr.addColorStop(1, `rgba(120,140,210,${(.46 * a).toFixed(3)})`); g.fillStyle = gr; g.fillRect(-200, -200, W + 400, 1350); g.fillStyle = `rgba(120,140,210,${(.46 * a).toFixed(3)})`; g.fillRect(-200, 1150, W + 400, H); } g.restore();   // gökte hafif (ay ve yıldız parlak kalır), yerde güçlü
+      g.save(); g.globalCompositeOperation = 'lighter';
+      const R = rngf(77); for (let i = 0; i < 9; i++) { const x = 90 + R() * 900 + Math.sin(t * .8 + i) * 18, y = 1200 + R() * 520 + Math.cos(t * .7 + i * 2) * 14, k = .5 + .5 * Math.sin(t * 2.4 + i * 1.9); const gr = g.createRadialGradient(x, y, 1, x, y, 26); gr.addColorStop(0, `rgba(255,240,150,${(.75 * k * a).toFixed(3)})`); gr.addColorStop(1, 'rgba(255,240,150,0)'); g.fillStyle = gr; g.fillRect(x - 28, y - 28, 56, 56); }
+      g.restore();
+    }
   };
   // =====================================================================
   // DOĞA VE HAYVANLAR (3 Aralık 2026, içerik sahibi isteği: "ağaç, kedi, köpek, kuş çiz"). Hepsi (g, x, y, o): x,y zemin noktası; o.s ölçek, o.dir ±1 (bakış yönü), o.t zaman.
