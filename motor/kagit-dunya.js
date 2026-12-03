@@ -388,7 +388,7 @@
   }
   KD.ipYol = function (a, b, o = {}) {
     const ctrl = [a, ...(o.via || []), b];
-    const r = resample(chaikin(ctrl, o.via && o.via.length ? 3 : 0), 5), P = r.pts, n = P.length, R = rngf(o.seed ?? 11), ph = R() * 6, am = o.gevsek ?? 0;
+    const r = resample(chaikin(ctrl, o.via && o.via.length ? 3 : 0), 5), P = r.pts, n = P.length, R = rngf(o.seed ?? 11), ph = R() * 6, am = Math.min(o.gevsek ?? 0, r.len * .2);   // kısa mesafede gevşek pay sivri kıvrım yapmasın
     // gevşek pay: kanal boyunca yumuşak S kıvrımı; uçlarda sıfır, uzunluğa bağlı kalınlık değişmez
     const out = P.map((p, i) => {
       const u = i / (n - 1), a0 = P[Math.max(0, i - 1)], b0 = P[Math.min(n - 1, i + 1)];
@@ -401,6 +401,7 @@
   // Köşe dolanma yayı: bir nokta etrafında a0→a1 (rad) r yarıçaplı yay noktaları (via'ya eklenir)
   KD.ipKose = function (cx, cy, r, a0, a1, n = 10) { return Array.from({ length: n + 1 }, (_, i) => { const a = lerp(a0, a1, i / n); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }); };
   KD.ip = function (g, a, b, o = {}) {
+    if ((o.p ?? 1) <= .002) return { pts: [], len: 0, ucu: a };   // henüz belirmedi: düğüm de çizilmez
     const w = o.w ?? 8, p = o.p ?? 1, yol = KD.ipYol(a, b, o), P = yol.pts, N = P.length, upto = Math.max(1, Math.round((N - 1) * clamp(p)));
     const dd = P.slice(0, upto + 1);
     if (dd.length < 2) return { pts: P, len: yol.len, ucu: a };
@@ -540,12 +541,18 @@
     K(g, [...roadT, ...upB.slice().reverse()], '#B9AA90', { z: .5, seed: sd + 41, amp: 1, step: 30, rimW: 2, fiber: .4 });
     K(g, [...roadT, ...[...Array(0)], ...roadB.slice().reverse()], '#9C8F7C', { z: .3, seed: sd + 42, amp: 1.2, step: 30, rimW: 2, fiber: .5 });
     K(g, [[-60, roadY - 20 * k], [w + 60, roadY - 20 * k], [w + 60, h + 60], [-60, h + 60]], '#C2B293', { z: .4, seed: sd + 43, amp: 1.2, step: 30, rimW: 2, fiber: .5 });   // ön zemin
+    // süs: kaldırımın arka kenarında kâğıt çiçekler (o.cicek !== false)
+    if (o.cicek !== false) for (let wx = Math.floor((kam - 100) / 210) * 210; wx < kam + w + 210; wx += 210) {
+      const sx = wx - kam, kv = ss((wx - kiv) / 900), i = Math.round(wx / 210);
+      KD.cicek(g, sx + ((i * 37) % 60), topY + 38 * k + (i % 2) * 26 * k - kv * 70 * k, 24 * k * 1.5, { seed: Math.abs(i), sap: 60 * k * 1.5 });
+    }
     // çocuk: kaldırımın arka yarısında, ön yan şerit boş
     if (o.cocuk) {
       const cc = o.cocuk, cs = o.cs ?? 1.45 * k, kv = ss((cc.wx - kiv) / 900), fy = lerp(topY, botY, .52) - kv * 90 * k;
-      const r = KD.yetiskin(g, cc.wx - kam, fy + 0, { kim: 'cocuk', s: cs, dir: 1, yur: cc.ph, t: cc.t ?? 0, canta: cc.canta, kolR: cc.kolR, seed: 12 });
+      const r = KD.yetiskin(g, cc.wx - kam, fy + 0, { kim: 'cocuk', s: cs, dir: 1, yur: cc.ph, t: cc.t ?? 0, canta: cc.canta, kolR: cc.kolR, kolL: cc.kolL, seed: 12 });
       o._cocuk = r;
     }
+    if (o.kalp) { const kp = o.kalp; KD.kalp(g, kp.wx - kam, kp.y ?? h * .46, (kp.s ?? 34) * k * 1.6, { a: kp.a ?? 1, rot: kp.rot ?? .12, seed: 21 }); }
     // sıcak ışık yıkaması (kâğıt)
     { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, 'rgba(255,220,170,.10)'); gr.addColorStop(1, 'rgba(120,70,40,.10)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
     g.restore();
@@ -592,4 +599,53 @@
   // ---------- gökyüzü / anı kâğıdı yardımcıları ----------
   // KD.aniGok(g, x, y, w, h): masa üstünde anı zemini olarak krem-şeftali kâğıt (sarartma/tarih yok)
   KD.aniGok = function (g, x, y, w, h) { K(g, rect(x, y, w, h), C.ANI_GOK, { z: 1.4, seed: 91, amp: 2, step: 16, fiber: .5 }); };
+
+  // =====================================================================
+  // SEMPATİK SÜSLER VE KÂĞIT ARKA PLAN (3 Aralık 2026, içerik sahibi: "arka fon tahta gibi olmasın; çiçek, kalp, yol koy")
+  // Pembe/çiçek tonları bilerek sönük: ipin dışında doygun kırmızı yok.
+  // =====================================================================
+  C.KALP = '#E6A9A4';
+  C.CICEK = ['#EFD36E', '#F5EBD2', '#C8B3D8', '#F1B99C', '#B9D3E6'];
+  // KD.kalp(g, x, y, s, { renk, rot, z, seed, a }) — s yarı genişlik (px)
+  KD.kalp = function (g, x, y, s, o = {}) {
+    const pts = [], n = 30;
+    for (let i = 0; i < n; i++) { const a = i / n * TAU; pts.push([16 * Math.pow(Math.sin(a), 3), -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))]); }
+    g.save(); g.translate(x, y); g.rotate(o.rot ?? 0); g.scale(s / 16, s / 16); g.globalAlpha = o.a ?? 1;
+    K(g, pts.map(([px, py]) => [px, py + 2]), o.renk || C.KALP, { z: o.z ?? .9, seed: o.seed ?? 5, amp: .35, step: 3, rimW: 2.6, fiber: .45 });
+    g.restore();
+  };
+  // KD.cicek(g, x, y, s, { renk, sap, seed }) — x,y çiçek merkezi; sap aşağı uzanır
+  KD.cicek = function (g, x, y, s, o = {}) {
+    const col = o.renk || C.CICEK[(o.seed ?? 0) % C.CICEK.length], sap = o.sap ?? s * 2.6, sd = (o.seed ?? 0) * 7 + 400;
+    g.save(); g.translate(x, y);
+    K(g, strip([[0, s * .3], [s * .12, sap * .5], [0, sap]], [s * .1, s * .1, s * .09], false), '#86A872', { z: .5, seed: sd, amp: .3, step: 6, rimW: 1.6, fiber: .4 });
+    K(g, [[0, sap * .55], [s * .9, sap * .3], [s * .55, sap * .72]], '#8DB078', { z: .5, seed: sd + 1, amp: .3, step: 6, rimW: 1.6 });
+    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU - Math.PI / 2; K(g, circ(Math.cos(a) * s * .62, Math.sin(a) * s * .62, s * .5, s * .5, 12), col, { z: .6, seed: sd + 2 + i, amp: .3, step: 5, rimW: 1.6, fiber: .4 }); }
+    K(g, circ(0, 0, s * .36, s * .36, 12), (o.orta || '#E3B24F'), { z: .7, seed: sd + 9, amp: .2, step: 4, rimW: 1.4, fiber: .3 });
+    g.restore();
+  };
+  // KD.bulut(g, x, y, s, { seed }) — yumuşak kâğıt bulut
+  KD.bulut = function (g, x, y, s, o = {}) {
+    const pts = [[-1.5, 0]]; [[-1.0, .5], [-.35, .8], [.35, .7], [1.0, .45]].forEach(([cx, r]) => { for (let i = 0; i <= 6; i++) { const a = Math.PI + i / 6 * Math.PI; pts.push([cx + Math.cos(a) * r, Math.sin(a) * r]); } });
+    pts.push([1.5, 0]);
+    K(g, pts.map(([px, py]) => [x + px * s, y + py * s]), '#F6F2E6', { z: .9, seed: o.seed ?? 3, amp: .8, step: 12, rimW: 3, fiber: .35 });
+  };
+  // KD.arka(g, { gok, yer, ufuk }) — tahta masa yerine pastel kâğıt dünyası: gök, bulut, uzak tepe, çim şeridi. Figür ayakları ufuktan aşağıda (varsayılan ufuk 1130).
+  KD.arka = function (g, o = {}) {
+    const ufuk = o.ufuk ?? 1130, gok = o.gok || '#C3D5D3', yer = o.yer || '#A9BD90';
+    K(g, rect(-140, -140, W + 280, H + 280), gok, { flat: true, rimW: 0, amp: 0, step: 60, seed: 2, fiber: .45 });
+    { const gr = g.createLinearGradient(0, -100, 0, ufuk); gr.addColorStop(0, 'rgba(120,150,160,.28)'); gr.addColorStop(1, 'rgba(255,248,230,.28)'); g.fillStyle = gr; g.fillRect(-140, -140, W + 280, ufuk + 140); }
+    if (o.bulut !== false) [[200, 360, 90], [820, 540, 110], [470, 160, 70], [900, 90, 60]].forEach(([x, y, s], i) => KD.bulut(g, x, y, s, { seed: i + 3 }));
+    // uzak tepe
+    { const p = [[-160, ufuk + 40], [-160, ufuk - 120]]; for (let x = -100; x <= W + 160; x += 70) p.push([x, ufuk - 110 + Math.sin(x * .006 + 1) * 60 + Math.sin(x * .017) * 20]); p.push([W + 160, ufuk + 40]); K(g, p, '#B4CBA8', { z: .8, seed: 12, amp: 1.2, step: 14, rimW: 2.6 }); }
+    // çim
+    { const p = [[-160, H + 160], [-160, ufuk]]; for (let x = -100; x <= W + 160; x += 60) p.push([x, ufuk + 8 + Math.sin(x * .008 + 2) * 18]); p.push([W + 160, H + 160]); K(g, p, yer, { z: 1.2, seed: 13, amp: 1.4, step: 14, rimW: 3 }); }
+    { const p = [[-160, H + 160], [-160, 1600]]; for (let x = -100; x <= W + 160; x += 60) p.push([x, 1600 + Math.sin(x * .01 + 4) * 16]); p.push([W + 160, H + 160]); K(g, p, o.yer2 || '#98AF82', { z: 1.2, seed: 14, amp: 1.4, step: 14, rimW: 3 }); }
+  };
+  // KD.patika(g, { x, y0, y1, w0, w1, sal, renk }) — çimin üstünde kıvrılan krem yol (ufka doğru daralır)
+  KD.patika = function (g, o = {}) {
+    const x = o.x ?? 540, y0 = o.y0 ?? 1150, y1 = o.y1 ?? 2000, w0 = o.w0 ?? 40, w1 = o.w1 ?? 230, sal = o.sal ?? 120, L = [], R = [];
+    for (let y = y0; y <= y1; y += 40) { const u = (y - y0) / (y1 - y0), cx = x + sal * Math.sin(u * 5.2) * (1 - u * .35), w = lerp(w0, w1, u * u * .7 + u * .3); L.push([cx - w, y]); R.push([cx + w, y]); }
+    K(g, [...L, ...R.reverse()], o.renk || '#EBDDB9', { z: .6, seed: 15, amp: 1.3, step: 30, rimW: 3, fiber: .5 });
+  };
 })();
