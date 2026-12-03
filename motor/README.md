@@ -260,6 +260,26 @@ window.FILM = {
 
 Bilinen sınırlar (ilk sürüm): figür yalnız oturan/yandan (ayakta ve önden yok); yüz ifadesi çok sade; konuk görünümü elle `kisi` seçenekleriyle verilir (Kesik Kâğıt'ın `konuk` kartı parametreleri bu stilde yok). Konuk görseli (`konuk-gorsel.png`) bu stilde `IS.kisi` ile oda karesi olarak çizilir.
 
+## Kâğıt Dünyası parçaları — `kagit-dunya.js` (`window.KD`, 3 Aralık 2026, deneme stili)
+
+Kâğıttan kesilmiş figürler, ahşap masa, yırtık kenar, temas gölgesi, yukarıdan el, tek doygun kırmızı = ip. `sahne.html` dosyayı yükler; film `style: 'minyatur', cerceve: false` kabuğunu kullanır, `render(g, t, M)` içinde `KD.*` çağrılır. Minyatür/crayon/Işık filmlerini etkilemez (yalnızca `window.KD` tanımlar). Kit (lif, masa, kalıp) `ornekler/kagit-dunya-deneme.js` ile aynıdır. Her parça `(g, x, y, o)` alır; kamera dönüşümü çağıranındır.
+
+| Parça | İmza | Not |
+|---|---|---|
+| Zemin | `KD.masa(g)`, `KD.lamba(g, x, y, r, a)`, `KD.vinyet(g, t)`, `KD.zemin(g, x, y, w, h, renk)`, `KD.aniGok(g, x, y, w, h)` | masa kenardan kenara; vinyet kameranın dışında, karenin sonunda |
+| Yetişkin / çocuk | `KD.yetiskin(g, x, y, { kim: 'A'\|'B'\|'cocuk', s, dir, yur, t, bas, don, egim, agiz, kolL, kolR, elL, elR, goz, golge })` | x,y ayak tabanı. `yur` yürüyüş fazı (rad; yoksa ayakta); `don` -1..1 bakış/baş dönüşü; `egim` gövde eğimi (omuz yaklaşma/eğilme); `kolL/kolR` el hedefi (gövde koordinatı, ayak tabanına göre, IK); `elL/elR`: `'ac'` 5 parmak, `'kapali'` 4 boğum başparmaksız, `'serce'` yumruk + serçe uzar. Dönen: `{ serceL, serceR, elL, elR, bas }` (çağıran koordinatı) |
+| Kırmızı ip | `KD.ip(g, a, b, { via, gevsek, p, w, seed, gunes, dugum })` → `{ pts, len, ucu }` | `a,b` = `yetiskin`in `serceL/serceR`'i; `gevsek` gevşek pay (px); `p` 0..1 çizilerek belirme; `w` sabit kalınlık (8); köşe dolanması: `via: [..., ...KD.ipKose(cx, cy, r, a0, a1), ...]`; `gunes` ışık parlaması |
+| Fotoğraf | `KD.fotograf(g, x, y, { w, h, rot, kalk, cocuk: { wx, ph }, zoom, ic })` | sol-üst köşe kalkık; içte okul kapısı + boş kaldırım + çocuk; sarartma/tarih yok |
+| Okul çıkışı / yol | `KD.okulYol(g, x, y, { w, h, kam, kivrim, ev, okul, cocuk: { wx, ph }, cs, zoom, sade })`, `KD.okulKapisi`, `KD.evGirisi`, `KD.yolKivrim` | ayrı katmanlar paralaksla kayar (`kam` = dünya x: gök .1/tepe .15, bina+kapı+ev .85, kaldırım+çocuk 1.0); `kivrim` kıvrımın dünya x'i (`false` = düz); ev terracotta (sönük), okul mavi-yeşil |
+| Telefon | `KD.telefon(g, x, y, { w, h, rot, ses, t })` | füme çerçeve, krem boş ekran, `ses` 0..1 yumuşak halka; yazı/marka yok |
+| Eller | `KD.el(g, x, y, { ang, tip, s })`, `KD.ustEl(g, x, y, { tip: 'ac'\|'kapali', ang })` | `ustEl` yukarıdan uzanan büyük el (varsayılan parmaklar aşağı); açık 5 parmak, kapalıda başparmak yok |
+
+Kurallar kodda: B kadın (açık kestane çene hizası dalgalı açık saç, başörtüsü yok); A nötr, kısa koyu kahve saç; kıyafetler ayrı katmanlı (kazak/ceket, iki ayrı bacak); **ipin dışında doygun kırmızı yok** (terracotta ve yanak tonu sönük). Gelişmiş: yürüyen çocuk için `yur` fazını zamanla artır (`t*9.5`), kamera `kam`'ı çocuğun `wx`'ine bağla; kıvrım ipi için `KD.ipYol` ile yolu önceden al.
+
+Denetim: `ornekler/kagit-dunya-parcalar.js` (t'nin tam kısmı parçayı seçer: 0 A, 1 B, 2 A+B, 3 çocuk, 4 eller, 5 ip, 6 fotoğraf, 7 yol, 8 telefon, 9 masa üstü entegre); kareler `ornekler/parca-denetimi/kd-*.png`. Örnek: `node render.js ornekler/kagit-dunya-parcalar.js --still 9.5 --out kare.png`.
+
+Bilinen sınırlar: figürler önden (yürüyüşte ayaklar yana basar, deneme kızıyla aynı); omuz yaklaşma `egim` ile, başı çevirme `don`/`bas` ile ima edilir (tam profil yok); fotoğraf içi çocuk yalnız yürür/durur; ip `gevsek`/`p` zamanı çağıran tarafından sürülür (otomatik kamera yok).
+
 ## Eskiz (eski)
 
 Gerekenler: Node 20+, ffmpeg, Chrome ya da Edge. Kurulum: bu klasörde `npm install`.
