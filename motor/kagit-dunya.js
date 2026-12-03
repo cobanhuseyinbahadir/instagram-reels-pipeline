@@ -642,6 +642,95 @@
     { const p = [[-160, H + 160], [-160, ufuk]]; for (let x = -100; x <= W + 160; x += 60) p.push([x, ufuk + 8 + Math.sin(x * .008 + 2) * 18]); p.push([W + 160, H + 160]); K(g, p, yer, { z: 1.2, seed: 13, amp: 1.4, step: 14, rimW: 3 }); }
     { const p = [[-160, H + 160], [-160, 1600]]; for (let x = -100; x <= W + 160; x += 60) p.push([x, 1600 + Math.sin(x * .01 + 4) * 16]); p.push([W + 160, H + 160]); K(g, p, o.yer2 || '#98AF82', { z: 1.2, seed: 14, amp: 1.4, step: 14, rimW: 3 }); }
   };
+  // =====================================================================
+  // DOĞA VE HAYVANLAR (3 Aralık 2026, içerik sahibi isteği: "ağaç, kedi, köpek, kuş çiz"). Hepsi (g, x, y, o): x,y zemin noktası; o.s ölçek, o.dir ±1 (bakış yönü), o.t zaman.
+  // =====================================================================
+  const lobed = (cx, cy, r, k, seed, n = 20) => { const R = rngf(seed), ph = R() * 6; return Array.from({ length: n }, (_, i) => { const a = i / n * TAU; return [cx + Math.cos(a) * r * (1 + .09 * Math.sin(a * k + ph)), cy + Math.sin(a) * r * .92 * (1 + .09 * Math.sin(a * k + ph))]; }); };
+  // KD.agac(g, x, y, { s, tur: 'yuvarlak'|'cam', seed, t }) → { dal: [x, y] (kuşun konabileceği dal ucu), tepe }
+  KD.agac = function (g, x, y, o = {}) {
+    const s = o.s ?? 1, sd = (o.seed ?? 1) * 50 + 900, t = o.t ?? 0, sway = Math.sin(t * 1.3) * 3;
+    g.save(); g.translate(x, y); g.scale(s, s);
+    const dal = [235, -392];
+    if (o.tur === 'cam') {
+      K(g, [[-18, 0], [-12, -150], [12, -150], [20, 0]], '#8A6244', { z: 1, seed: sd, amp: .8, step: 9, rimW: 3 });
+      [[0, 190, 150, '#5F8A5A'], [0, 330, 125, '#6B9962'], [0, 450, 100, '#78A76C'], [0, 550, 72, '#86B478']].forEach(([cx, hy, w, col], i) => K(g, [[-w, -hy + 60], [0, -hy - 110 + sway * (i + 1) * .3], [w, -hy + 60], [w * .45, -hy + 40], [-w * .45, -hy + 40]], col, { z: 1.3, seed: sd + 5 + i, amp: 1.2, step: 10, rimW: 3 }));
+      g.restore(); return { dal: [x + 60 * s, y - 420 * s], tepe: [x, y - 700 * s] };
+    }
+    K(g, [[-40, 0], [-48, 6], [-22, -110], [-18, -300], [-12, -430], [14, -430], [20, -300], [30, -110], [58, 6], [48, 0]], '#8A6244', { z: 1.2, seed: sd, amp: 1.0, step: 9, rimW: 3 });
+    K(g, circ(-4, -170, 11, 17, 12), '#5E4029', { z: .2, seed: sd + 2, amp: .4, step: 5, rimW: 1.4, flat: true });
+    [[-96, -500, 124, '#6E965C'], [100, -512, 128, '#6E965C'], [0, -604, 134, '#7FA66A'], [-34, -450, 104, '#7FA66A'], [66, -432, 96, '#8FB878'], [-120, -400, 80, '#8FB878']].forEach(([cx, cy, r, col], i) => K(g, lobed(cx + sway * (i % 3 - 1) * .4, cy, r, 6, sd + 10 + i), col, { z: 1.4, seed: sd + 10 + i, amp: 1.2, step: 10, rimW: 3 }));
+    for (let i = 0; i < 9; i++) { const ax = Math.sin(i * 2.4 + 1) * 140 + 10, ay = -520 - ((i * 53) % 150) + Math.cos(i * 1.7) * 40; K(g, lobed(ax, ay, 14 + (i % 3) * 4, 3, sd + 50 + i, 10), '#A6CC8E', { z: .4, seed: sd + 60 + i, amp: .4, step: 5, rimW: 1.6, flat: true, fiber: .3 }); }
+    K(g, strip([[18, -280], [110, -350], [dal[0], dal[1]]], [11, 9, 6]), '#8A6244', { z: 1.2, seed: sd + 1, amp: .8, step: 8, rimW: 2.6 });   // dal yaprakların önünde
+    g.restore();
+    return { dal: [x + dal[0] * s, y + (dal[1] - 4) * s], tepe: [x, y - 700 * s] };
+  };
+  // KD.kedi(g, x, y, { s, dir, t, renk }) — oturan kedi, kuyruk yavaş sallanır, göz kırpar
+  KD.kedi = function (g, x, y, o = {}) {
+    const s = o.s ?? 1, dir = o.dir ?? 1, t = o.t ?? 0, sd = (o.seed ?? 1) * 40 + 1200, col = o.renk || '#D9A066', dk = '#B97C42', cr = '#F1E3C8', tw = Math.sin(t * 2) * 12;
+    g.save(); g.translate(x, y); g.scale(s * dir, s);
+    g.save(); g.translate(0, 6); g.scale(1, .15); const gr = g.createRadialGradient(0, 0, 4, 0, 0, 90); gr.addColorStop(0, 'rgba(20,8,2,.45)'); gr.addColorStop(1, 'rgba(20,8,2,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 90, 0, TAU); g.fill(); g.restore();
+    K(g, strip([[-58, -12], [-108, -22 + tw * .3], [-122, -78 + tw], [-98, -134 + tw * 1.4]], [13, 12, 11, 8.5]), col, { z: .9, seed: sd, amp: .7, step: 7, rimW: 2.6 });
+    K(g, [[-62, 0], [-74, -52], [-44, -112], [8, -142], [46, -122], [62, -60], [64, 0]], col, { z: 1.2, seed: sd + 1, amp: .9, step: 9, rimW: 3 });
+    K(g, [[10, -100], [44, -112], [56, -60], [52, 0], [20, 0]], cr, { z: .3, seed: sd + 2, amp: .6, step: 8, rimW: 1.4, flat: true });
+    [[-52, -80, -30, -92, -34, -72], [-60, -50, -36, -64, -40, -44], [-48, -22, -28, -34, -32, -14]].forEach(([a, b, c, d, e, f], i) => K(g, [[a, b], [c, d], [e, f]], dk, { z: .2, seed: sd + 3 + i, amp: .4, step: 5, rimW: 0, flat: true, fiber: .3 }));
+    [30, 52].forEach((lx, i) => K(g, strip([[lx, -78], [lx + 1, -38], [lx, -6]], [9, 8.5, 8], false), i ? col : cr, { z: .9, seed: sd + 8 + i, amp: .5, step: 7, rimW: 2.2 }));
+    [30, 52].forEach((lx, i) => K(g, circ(lx + 4, -3, 11, 6, 10), cr, { z: .5, seed: sd + 12 + i, amp: .3, step: 5, rimW: 1.8, flat: true }));
+    K(g, [[10, -216], [12, -276], [46, -236]], col, { z: .9, seed: sd + 14, amp: .5, step: 6, rimW: 2.4 });
+    K(g, [[56, -236], [84, -272], [90, -212]], col, { z: .9, seed: sd + 15, amp: .5, step: 6, rimW: 2.4 });
+    K(g, [[19, -230], [20, -260], [38, -238]], '#E8B7A8', { z: .2, seed: sd + 16, amp: .3, step: 5, rimW: 0, flat: true });
+    K(g, [[62, -232], [80, -256], [82, -224]], '#E8B7A8', { z: .2, seed: sd + 17, amp: .3, step: 5, rimW: 0, flat: true });
+    K(g, circ(46, -186, 46, 42, 26), col, { z: 1, seed: sd + 18, amp: .8, step: 8, rimW: 3 });
+    K(g, [[58, -168], [84, -172], [86, -150], [62, -146]], cr, { z: .2, seed: sd + 19, amp: .5, step: 6, rimW: 0, flat: true });
+    const bl = ((t + 1) % 4) < .12 ? .15 : 1;
+    g.fillStyle = '#2A2118'; [[34, -196], [62, -196]].forEach(([ex, ey]) => { g.beginPath(); g.ellipse(ex, ey, 4.4, 6.8 * bl, 0, 0, TAU); g.fill(); });
+    g.fillStyle = '#D9958F'; g.beginPath(); g.moveTo(66, -178); g.lineTo(76, -178); g.lineTo(71, -171); g.fill();
+    g.strokeStyle = '#4A3024'; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(71, -171); g.lineTo(71, -166); g.moveTo(71, -166); g.quadraticCurveTo(64, -158, 57, -164); g.moveTo(71, -166); g.quadraticCurveTo(80, -158, 86, -164); g.stroke();
+    g.strokeStyle = 'rgba(60,40,30,.55)'; g.lineWidth = 1.4; [[72, -172, 112, -182], [72, -170, 114, -170], [72, -168, 110, -158]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
+    g.restore();
+  };
+  // KD.kopek(g, x, y, { s, dir, t, renk }) — ayakta köpek, kuyruk sallanır, dil dışarıda
+  KD.kopek = function (g, x, y, o = {}) {
+    const s = o.s ?? 1, dir = o.dir ?? 1, t = o.t ?? 0, sd = (o.seed ?? 1) * 40 + 1400, col = o.renk || '#C9A06B', lt = '#E0C597', dk = '#8B6244', wag = Math.sin(t * 9) * 14;
+    g.save(); g.translate(x, y); g.scale(s * dir, s);
+    g.save(); g.translate(0, 8); g.scale(1, .13); const gr = g.createRadialGradient(0, 0, 4, 0, 0, 150); gr.addColorStop(0, 'rgba(20,8,2,.45)'); gr.addColorStop(1, 'rgba(20,8,2,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 150, 0, TAU); g.fill(); g.restore();
+    K(g, strip([[-92, -146], [-122 - wag * .3, -190], [-130 - wag, -250]], [11, 9, 7]), col, { z: .9, seed: sd, amp: .6, step: 7, rimW: 2.6 });
+    [[-62, 0], [-36, 0]].forEach(([lx], i) => K(g, strip([[lx, -96], [lx + 4, -50], [lx, -8]], [15, 12, 10], false), i ? col : lt, { z: .9, seed: sd + 1 + i, amp: .6, step: 8, rimW: 2.4 }));
+    K(g, [[-98, -112], [-80, -168], [-30, -178], [40, -176], [88, -160], [102, -126], [90, -88], [50, -78], [-60, -78], [-96, -92]], col, { z: 1.2, seed: sd + 4, amp: 1, step: 10, rimW: 3 });
+    K(g, [[-50, -168], [10, -174], [14, -140], [-40, -130]], dk, { z: .2, seed: sd + 5, amp: .8, step: 8, rimW: 0, flat: true, fiber: .4 });
+    K(g, [[40, -82], [88, -88], [86, -128], [50, -120]], lt, { z: .2, seed: sd + 6, amp: .6, step: 8, rimW: 0, flat: true });
+    [[64, 0], [40, 0]].forEach(([lx], i) => K(g, strip([[lx, -100], [lx - 2, -52], [lx, -8]], [15, 12, 10], false), i ? lt : col, { z: 1, seed: sd + 7 + i, amp: .6, step: 8, rimW: 2.4 }));
+    [[-62, -4], [-36, -4], [64, -4], [40, -4]].forEach(([px, py], i) => K(g, [[px - 15, py - 8], [px + 20, py - 8], [px + 22, py + 8], [px - 15, py + 8]], lt, { z: .5, seed: sd + 10 + i, amp: .5, step: 7, rimW: 1.8, flat: true }));
+    K(g, [[84, -168], [122, -178], [126, -130], [90, -126]], '#6FA8A0', { z: .5, seed: sd + 14, amp: .4, step: 7, rimW: 1.8 });                // tasma
+    K(g, [[128, -224], [118, -150], [152, -134], [186, -150], [190, -196], [170, -232]], col, { z: 1.1, seed: sd + 15, amp: .9, step: 9, rimW: 3 });
+    K(g, [[150, -192], [206, -182], [210, -150], [150, -138]], lt, { z: .8, seed: sd + 16, amp: .6, step: 8, rimW: 2.6 });
+    K(g, circ(208, -178, 12, 9, 12), '#3A2A22', { z: .5, seed: sd + 17, amp: .3, step: 5, rimW: 1.4, flat: true });
+    K(g, [[190, -132], [212, -140], [214, -112], [196, -108]], '#E5A9A0', { z: .5, seed: sd + 18, amp: .4, step: 6, rimW: 1.6, flat: true });          // dil
+    K(g, [[128, -236], [96, -214], [88, -150], [128, -150], [150, -186]], dk, { z: 1.2, seed: sd + 19, amp: .9, step: 8, rimW: 2.8 });               // sarkık kulak
+    g.fillStyle = '#2A2118'; g.beginPath(); g.ellipse(168, -188, 4.8, 6.4, 0, 0, TAU); g.fill();
+    g.strokeStyle = '#4A3024'; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(196, -156); g.quadraticCurveTo(184, -146, 172, -154); g.stroke();
+    g.restore();
+  };
+  // KD.kus(g, x, y, { s, dir, t, ucus, renk }) — konmuş kuş (y = ayak/dal çizgisi); ucus 0..1 kanat çırpma, 'ucus: true' uçan kuş
+  KD.kus = function (g, x, y, o = {}) {
+    const s = o.s ?? 1, dir = o.dir ?? 1, t = o.t ?? 0, sd = (o.seed ?? 1) * 40 + 1600, col = o.renk || '#8FB3D1', dk = '#6E93B4', cr = '#F3EAD2', fly = !!o.ucus, fl = Math.sin(t * 10);
+    g.save(); g.translate(x, y); g.scale(s * dir, s);
+    if (fly) g.translate(0, -60);
+    if (!fly) [-8, 12].forEach((lx, i) => { K(g, strip([[lx, -22], [lx, -10], [lx + 1, 0]], [2.6, 2.4, 2.2], false), '#7A5A3A', { z: .3, seed: sd + i, amp: .2, step: 5, rimW: 1, flat: true }); K(g, [[lx - 8, 0], [lx + 10, 0], [lx + 10, 3], [lx - 8, 3]], '#7A5A3A', { z: .2, seed: sd + 3 + i, amp: .2, step: 4, rimW: 1, flat: true }); });
+    K(g, strip([[-34, -38], [-72, -32 + (fly ? fl * 6 : 0)], [-104, -22]], [9, 9, 7]), dk, { z: .7, seed: sd + 6, amp: .5, step: 6, rimW: 2.2 });
+    K(g, lobed(0, -48, 40, 3, sd + 7, 20).map(([px, py]) => [px, (py + 48) * .86 - 48]), col, { z: 1, seed: sd + 7, amp: .7, step: 8, rimW: 3 });
+    K(g, [[2, -34], [30, -48], [34, -30], [14, -14], [-6, -16]], cr, { z: .2, seed: sd + 8, amp: .5, step: 6, rimW: 0, flat: true });
+    const wa = fly ? .9 + fl * .5 : -.1 + Math.sin(t * 1.5) * .04;
+    g.save(); g.translate(-6, -56); g.rotate(wa);
+    K(g, [[-2, -8], [-44, -2], [-62, 14], [-30, 20], [-4, 14]], dk, { z: 1, seed: sd + 9, amp: .6, step: 7, rimW: 2.4 });
+    K(g, [[-34, 4], [-60, 12], [-32, 16]], '#587C9C', { z: .2, seed: sd + 10, amp: .3, step: 5, rimW: 0, flat: true });
+    g.restore();
+    K(g, circ(34, -78, 24, 23, 20), col, { z: 1, seed: sd + 11, amp: .6, step: 7, rimW: 2.8 });
+    K(g, [[54, -82], [82, -72], [54, -66]], '#E8B04A', { z: .5, seed: sd + 12, amp: .3, step: 5, rimW: 1.6 });
+    g.fillStyle = '#2A2118'; g.beginPath(); g.arc(42, -84, 3.6, 0, TAU); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(43, -85, 1.1, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(226,160,140,.5)'; g.beginPath(); g.arc(34, -70, 6, 0, TAU); g.fill();
+    g.restore();
+  };
+
   // KD.patika(g, { x, y0, y1, w0, w1, sal, renk }) — çimin üstünde kıvrılan krem yol (ufka doğru daralır)
   KD.patika = function (g, o = {}) {
     const x = o.x ?? 540, y0 = o.y0 ?? 1150, y1 = o.y1 ?? 2000, w0 = o.w0 ?? 40, w1 = o.w1 ?? 230, sal = o.sal ?? 120, L = [], R = [];
